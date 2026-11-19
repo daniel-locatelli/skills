@@ -104,8 +104,104 @@ def test_doctor_connection_refused_names_port(tmp_path, monkeypatch, capsys):
     cfg = tmp_path / "c.json"
     cfg.write_text(json.dumps({"port": 1, "dataDir": str(tmp_path)}), encoding="utf-8")
     monkeypatch.setenv("ZOTERO_CONFIG", str(cfg))
+    monkeypatch.setenv("ZOTERO_AUTOLAUNCH", "0")
     code, res = run(capsys, "doctor")
     assert code == 1 and "Is Zotero running" in res["error"] and "port" in res["error"]
+
+
+
+# --- launching Zotero when it is closed ------------------------------------
+
+def free_port():
+    import socket
+    with socket.socket() as so:
+        so.bind(("127.0.0.1", 0))
+        return so.getsockname()[1]
+
+
+@pytest.fixture
+def closed(tmp_path, monkeypatch):
+    """A config pointing at a port nothing listens on, with launching enabled."""
+    data_dir = tmp_path / "zotero-data"
+    (data_dir / "storage").mkdir(parents=True)
+    port = free_port()
+    cfg = tmp_path / "c.json"
+    cfg.write_text(json.dumps({"port": port, "dataDir": str(data_dir), "launchTimeout": 3}), encoding="utf-8")
+    monkeypatch.setenv("ZOTERO_CONFIG", str(cfg))
+    monkeypatch.delenv("ZOTERO_AUTOLAUNCH", raising=False)
+    monkeypatch.setattr(zot, "_launched", False)
+    servers = []
+    yield {"port": port, "data_dir": data_dir, "cfg": cfg, "servers": servers}
+    for s in servers:
+        s.stop()
+
+
+def test_closed_zotero_is_launched_and_the_call_retried(closed, monkeypatch, capsys):
+    calls = []
+
+    def fake_launch(cfg):
+        calls.append(cfg["port"])
+        server = FakeZotero(closed["data_dir"], port=closed["port"])
+        seed(server.state)
+        closed["servers"].append(server)
+        return ["zotero"]
+
+    monkeypatch.setattr(zot, "launch_zotero", fake_launch)
+    code, res = run(capsys, "search", "Planar")
+    assert code == 0, res
+    assert calls == [closed["port"]]
+    assert res["count"] == 1
+    assert any("launched Zotero" in w for w in res.get("warnings", []))
+
+
+def test_launch_that_never_answers_is_a_json_error(closed, monkeypatch, capsys):
+    monkeypatch.setattr(zot, "launch_zotero", lambda cfg: ["zotero"])
+    code, res = run(capsys, "search", "Planar")
+    assert code == 1
+    assert "launched Zotero" in res["error"] and "did not answer" in res["error"]
+
+
+def test_launch_is_attempted_once_per_run(closed, monkeypatch, capsys):
+    calls = []
+    monkeypatch.setattr(zot, "launch_zotero", lambda cfg: calls.append(1) or ["zotero"])
+    run(capsys, "search", "Planar")
+    run(capsys, "search", "Planar")
+    assert len(calls) == 1
+
+
+def test_autolaunch_off_in_config_keeps_the_refused_error(closed, monkeypatch, capsys):
+    cfg = json.loads(closed["cfg"].read_text(encoding="utf-8"))
+    cfg["autoLaunch"] = False
+    closed["cfg"].write_text(json.dumps(cfg), encoding="utf-8")
+    monkeypatch.setattr(zot, "launch_zotero", lambda cfg: pytest.fail("must not launch"))
+    code, res = run(capsys, "doctor")
+    assert code == 1 and "Is Zotero running" in res["error"]
+
+
+def test_autolaunch_off_by_env(closed, monkeypatch, capsys):
+    monkeypatch.setenv("ZOTERO_AUTOLAUNCH", "0")
+    monkeypatch.setattr(zot, "launch_zotero", lambda cfg: pytest.fail("must not launch"))
+    code, res = run(capsys, "doctor")
+    assert code == 1 and "Is Zotero running" in res["error"]
+
+
+def test_no_zotero_executable_names_the_config_key(closed, monkeypatch, capsys):
+    monkeypatch.setattr(zot, "zotero_command", lambda cfg: (_ for _ in ()).throw(
+        zot.ZotError(1, "no Zotero executable found; set 'zoteroPath'")))
+    code, res = run(capsys, "doctor")
+    assert code == 1 and "zoteroPath" in res["error"]
+
+
+def test_zotero_command_prefers_configured_path(tmp_path):
+    exe = tmp_path / "zotero.exe"
+    exe.write_text("")
+    assert zot.zotero_command({"zoteroPath": str(exe)}) == [str(exe)]
+
+
+def test_zotero_command_missing_configured_path_is_an_error(tmp_path):
+    with pytest.raises(zot.ZotError) as e:
+        zot.zotero_command({"zoteroPath": str(tmp_path / "nope.exe")})
+    assert "zoteroPath" in str(e.value)
 
 
 def test_timeout_talking_to_zotero_is_a_json_error(z, capsys, monkeypatch):

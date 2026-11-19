@@ -376,10 +376,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class FakeZotero:
-    def __init__(self, storage_dir):
+    def __init__(self, storage_dir, port=0):
         self.state = State(storage_dir)
         handler = type("BoundHandler", (Handler,), {"state": self.state})
-        self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        self.httpd = ThreadingHTTPServer(("127.0.0.1", port), handler)
         self.port = self.httpd.server_address[1]
         self.thread = threading.Thread(target=lambda: self.httpd.serve_forever(poll_interval=0.02), daemon=True)
         self.thread.start()

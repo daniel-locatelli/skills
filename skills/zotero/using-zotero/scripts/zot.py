@@ -16,7 +16,10 @@ import json
 import mimetypes
 import os
 import re
+import shutil
+import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -28,6 +31,9 @@ SKILL_ROOT = Path(__file__).resolve().parents[1]
 KEY_RE = re.compile(r"^[A-Z0-9]{8}$")
 IMPORTED = ("imported_file", "imported_url")
 TIMEOUT = 30
+LAUNCH_TIMEOUT = 60
+_launched = False   # one launch attempt per run, never a loop
+_notes: list[str] = []  # surfaced as warnings on the result
 ENABLE_HINT = ("local API is disabled: Zotero → Settings → Advanced → "
                "'Allow other applications on this computer to communicate with Zotero'")
 
@@ -96,8 +102,80 @@ def request(cfg, method, path, *, query=None, data=None, form=None, headers=None
     except TimeoutError as e:  # urllib wraps connect errors only; a read timeout escapes bare
         raise ZotError(1, f"timed out after {timeout}s talking to Zotero on port {cfg['port']}: {e}")
     except urllib.error.URLError as e:
+        local = not path.startswith("http")
+        if local and isinstance(e.reason, ConnectionRefusedError) and autolaunch_enabled(cfg) and not _launched:
+            ensure_running(cfg)
+            return request(cfg, method, path, query=query, data=data, form=form, headers=headers, timeout=timeout)
         raise ZotError(1, f"cannot reach Zotero on port {cfg['port']}: {e.reason}. Is Zotero running on this "
                           f"machine? Is 'port' right in {cfg['_configPath']} (Zotero's default is 23119)?")
+
+
+# --- launching a closed Zotero ---------------------------------------------
+
+def autolaunch_enabled(cfg) -> bool:
+    env = os.environ.get("ZOTERO_AUTOLAUNCH", "").strip().lower()
+    if env in ("0", "false", "no", "off"):
+        return False
+    return bool(cfg.get("autoLaunch", True))
+
+
+def zotero_command(cfg) -> list[str]:
+    """How to start Zotero here: `zoteroPath` from the config, else the platform's usual install."""
+    configured = cfg.get("zoteroPath")
+    if configured:
+        exe = Path(os.path.expanduser(configured))
+        if not exe.exists():
+            raise ZotError(1, f"'zoteroPath' in {cfg.get('_configPath', 'the config')} does not exist: {exe}")
+        return [str(exe)]
+    if sys.platform == "win32":
+        roots = [os.environ.get(v) for v in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA")]
+        for root in filter(None, roots):
+            exe = Path(root) / "Zotero" / "zotero.exe"
+            if exe.exists():
+                return [str(exe)]
+    elif sys.platform == "darwin":
+        if Path("/Applications/Zotero.app").exists() or Path("~/Applications/Zotero.app").expanduser().exists():
+            return ["open", "-g", "-a", "Zotero"]
+    else:
+        found = shutil.which("zotero")
+        if found:
+            return [found]
+    raise ZotError(1, f"Zotero is not running and no Zotero executable was found; set 'zoteroPath' in "
+                      f"{cfg.get('_configPath', 'zotero.config.json')} (or start Zotero by hand)")
+
+
+def launch_zotero(cfg) -> list[str]:
+    """Start Zotero detached, so it outlives this script. Returns the command used."""
+    cmd = zotero_command(cfg)
+    kw = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "close_fds": True}
+    if sys.platform == "win32":
+        kw["creationflags"] = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        kw["start_new_session"] = True
+    subprocess.Popen(cmd, **kw)
+    return cmd
+
+
+def ensure_running(cfg) -> None:
+    """Launch Zotero once and wait until its local server answers /connector/ping."""
+    global _launched
+    _launched = True
+    cmd = launch_zotero(cfg)
+    wait = float(cfg.get("launchTimeout", LAUNCH_TIMEOUT))
+    deadline = time.monotonic() + wait
+    url = f"http://127.0.0.1:{cfg['port']}/connector/ping"
+    while time.monotonic() < deadline:
+        try:
+            with urllib.request.urlopen(url, timeout=2) as r:
+                if r.status == 200:
+                    _notes.append(f"Zotero was not running; launched Zotero ({cmd[0]})")
+                    return
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            pass
+        time.sleep(0.5)
+    raise ZotError(1, f"Zotero was not running; launched Zotero ({' '.join(cmd)}) but it did not answer on port "
+                      f"{cfg['port']} within {wait:g}s. Check that it opened, and that 'port' in "
+                      f"{cfg.get('_configPath', 'the config')} matches its HTTP server port")
 
 
 def get_json_with_headers(cfg, path, query=None, what="request"):
@@ -1109,6 +1187,7 @@ def main(argv: list[str] | None = None) -> int:
         pass
     parser = build_parser()
     args = parser.parse_args(argv)
+    _notes.clear()
     try:
         result = args.func(load_config(), args)
     except ZotError as e:
@@ -1118,6 +1197,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"ok": False, "error": f"{type(e).__name__}: {e}"}, ensure_ascii=False))
         return 1
     code = result.pop("_exit", 0)
+    if _notes and isinstance(result, dict):
+        result["warnings"] = list(result.get("warnings") or []) + _notes
     if args.pretty:
         pretty(result)
     else:

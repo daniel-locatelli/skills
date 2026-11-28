@@ -52,3 +52,15 @@ def test_published_text2bim(capsys):
     assert out["status"] in {"published", "unknown"}   # unknown only if a source refused
     if out["status"] == "published":
         assert "10.1061/jccee5.cpeng-6386" in [c["doi"] for c in out["candidates"] if c["state"] == "confirmed"]
+
+
+@pytest.mark.skipif(os.environ.get("LIT_ZOTERO_LIVE") != "1", reason="set LIT_ZOTERO_LIVE=1 and LIT_ZOTERO_IDS")
+def test_zotero_presence_for_user_supplied_ids():
+    import lit_zotero
+    from lit_ids import parse_seed
+    z, reason = lit_zotero.Zotero.connect()
+    assert reason is None, reason
+    for raw in [s for s in os.environ.get("LIT_ZOTERO_IDS", "").split(",") if s.strip()]:
+        seed = parse_seed(raw.strip())
+        assert z.lookup([seed.doi] if seed.doi else [], seed.arxiv)["status"] == "present", raw
+    assert z.lookup(["10.0000/made-up-searching-literature-test"], None) == {"status": "not_found"}

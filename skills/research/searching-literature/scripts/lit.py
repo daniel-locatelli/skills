@@ -177,7 +177,16 @@ def cmd_snowball(a, http) -> dict:
     return env
 
 
-COMMANDS = {"search": cmd_search, "refs": cmd_refs, "cites": cmd_cites, "snowball": cmd_snowball}
+def cmd_published(a, http) -> dict:
+    import lit_published
+    seed = parse_seed(a.seed)
+    if not seed.arxiv:
+        raise BadInput(f"published takes an arXiv ID; {a.seed} is a DOI")
+    return lit_published.run(http, seed)
+
+
+COMMANDS = {"search": cmd_search, "refs": cmd_refs, "cites": cmd_cites, "snowball": cmd_snowball,
+            "published": cmd_published}
 
 
 def limit_arg(s: str) -> int:

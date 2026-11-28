@@ -116,7 +116,7 @@ Every list command runs the same stages, in order:
      year on the server; Semantic Scholar one page of 1000 in arrival order.
    - `refs`: OpenAlex the seed's `referenced_works`: the first 300 in
      OpenAlex's order, hydrated in batches of 50 as short IDs
-     (`filter=openalex:W1|W2|...`, keeping URLs short); Semantic Scholar one
+     (`filter=ids.openalex:W1|W2|...`, keeping URLs short); Semantic Scholar one
      page of 1000.
 2. **Normalize** each record to the canonical work below.
 3. **Deduplicate** (rules below).

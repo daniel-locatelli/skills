@@ -124,8 +124,69 @@ def test_candidate_dirs_cover_repo_and_sibling_layouts(tmp_path):
                     tmp_path / "skills" / "research" / "using-zotero" / "scripts"]
 
 
-def test_real_zot_module_loads_and_is_compatible():
+def test_real_zot_module_loads_and_is_compatible(monkeypatch, tmp_path):
+    cfg = tmp_path / "zotero.config.json"
+    cfg.write_text('{"port": 23119, "keyFile": "' + (tmp_path / "key").as_posix() + '"}', encoding="utf-8")
+    monkeypatch.setenv("ZOTERO_CONFIG", str(cfg))
     zot = lit_zotero.load_zot()
     assert zot is not None, "repo layout: skills/zotero/using-zotero/scripts/zot.py"
     z, reason = Zotero.connect(zot)
     assert reason is None and z.cfg["autoLaunch"] is False
+
+
+IMPORT_FAILED = "using-zotero incompatible (import failed)"
+
+
+@pytest.mark.parametrize("body", ["import no_such_module_xyz\n", "def broken(:\n"])
+def test_zot_import_failure_is_unavailable_with_fixed_reason(monkeypatch, tmp_path, body):
+    (tmp_path / "zot.py").write_text(body, encoding="utf-8")
+    assert Zotero.connect(dirs=[tmp_path]) == (None, IMPORT_FAILED)
+    monkeypatch.setattr(lit_zotero, "candidate_dirs", lambda file=None: [tmp_path])
+    rows = [row(["10.1234/a"]), row(["10.1234/b"])]
+    enrich(rows, True)
+    assert all(r.zotero == {"status": "unavailable", "reason": IMPORT_FAILED} for r in rows)
+
+
+@pytest.mark.parametrize("loader", [lambda: [], lambda: None, lambda: "x"])
+def test_non_dict_config_is_unavailable(monkeypatch, loader):
+    zot = fake_zot()
+    zot.load_config = loader
+    use(monkeypatch, zot)
+    r = row(["10.1234/a"])
+    enrich([r], True)
+    assert r.zotero == {"status": "unavailable", "reason": "using-zotero config unreadable"}
+
+
+def test_load_config_raising_is_unavailable_with_fixed_reason(monkeypatch):
+    zot = fake_zot()
+
+    def boom():
+        raise RuntimeError("secret /path/detail")
+    zot.load_config = boom
+    use(monkeypatch, zot)
+    r = row(["10.1234/a"])
+    enrich([r], True)
+    assert r.zotero == {"status": "unavailable", "reason": "using-zotero config unreadable"}
+
+
+def test_hit_without_key_is_not_present(monkeypatch):
+    rows = [{"data": {"url": "https://arxiv.org/abs/2408.08054"}}]
+    use(monkeypatch, fake_zot(search_rows=rows))
+    r = row(arxiv="2408.08054")
+    enrich([r], True)
+    assert r.zotero == {"status": "not_found"}
+
+
+def test_lookalike_host_in_search_is_not_found(monkeypatch):
+    rows = [{"key": "K1", "data": {"key": "K1", "url": "https://evil-arxiv.org/abs/2408.08054"}}]
+    use(monkeypatch, fake_zot(search_rows=rows))
+    r = row(arxiv="2408.08054")
+    enrich([r], True)
+    assert r.zotero == {"status": "not_found"}
+
+
+def test_search_failure_after_doi_lookup_is_unavailable(monkeypatch):
+    use(monkeypatch, fake_zot(fail_after=1))   # find_doi ok, search raises
+    r = row(arxiv="2408.08054")
+    enrich([r], True)
+    assert r.zotero["status"] == "unavailable"

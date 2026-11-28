@@ -59,8 +59,12 @@ class Zotero:
         self.zot, self.cfg = zot, cfg
 
     @classmethod
-    def connect(cls, zot=None):
-        zot = load_zot() if zot is None else zot
+    def connect(cls, zot=None, dirs=None):
+        if zot is None:
+            try:
+                zot = load_zot(dirs)
+            except Exception:   # e.g. ModuleNotFoundError, SyntaxError inside zot.py
+                return None, "using-zotero incompatible (import failed)"
         if zot is None:
             return None, "using-zotero not installed"
         missing = [n for n in REQUIRED if not hasattr(zot, n)]
@@ -69,6 +73,8 @@ class Zotero:
         try:
             cfg = zot.load_config()
         except Exception:
+            return None, "using-zotero config unreadable"
+        if not isinstance(cfg, dict):
             return None, "using-zotero config unreadable"
         cfg["autoLaunch"] = False
         return cls(zot, cfg), None
@@ -88,7 +94,9 @@ class Zotero:
                 data = e.get("data") or {}
                 if (arxiv_url_match(data.get("url"), arxiv) or arxiv_text_match(data.get("extra"), arxiv)
                         or arxiv_text_match(data.get("DOI"), arxiv)):
-                    return {"status": "present", "key": data.get("key") or e.get("key")}
+                    key = data.get("key") or e.get("key")
+                    if key:
+                        return {"status": "present", "key": key}
         return {"status": "not_found"}
 
 

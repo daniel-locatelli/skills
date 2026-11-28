@@ -90,7 +90,10 @@ def _data(d, allow_missing=False) -> list:
 # --- OpenAlex ------------------------------------------------------------------
 
 def oa_get_work(http, doi: str) -> dict:
-    return http.get_json("openalex", _doi_path(doi))
+    d = http.get_json("openalex", _doi_path(doi))
+    if not isinstance(d, dict) or not isinstance(d.get("id"), str):
+        raise Failed("unexpected response")
+    return d
 
 
 def _oa_list(http, params) -> Outcome:
@@ -152,7 +155,10 @@ def oa_refs(http, seed_work: dict) -> Outcome:
 # --- Semantic Scholar ---------------------------------------------------------
 
 def ss_get_paper(http, seed) -> dict:
-    return http.get_json("semantic_scholar", _ss_path(ss_seed_id(seed)), {"fields": SS_SEED_FIELDS})
+    d = http.get_json("semantic_scholar", _ss_path(ss_seed_id(seed)), {"fields": SS_SEED_FIELDS})
+    if not isinstance(d, dict) or not isinstance(d.get("paperId"), str):
+        raise Failed("unexpected response")
+    return d
 
 
 def ss_search(http, query: str, from_year) -> Outcome:

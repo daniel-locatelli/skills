@@ -151,6 +151,57 @@ def test_bad_input_exits_2(run, argv):
     assert e.value.code == 2
 
 
+def test_bad_seed_message_names_input(run, capsys):
+    code, _, err = run("cites", "not a seed")
+    assert code == 2 and err.strip() == "unsupported seed: not a seed"
+
+
+@pytest.mark.parametrize("body", [[], {"display_name": "x"}])
+def test_malformed_openalex_seed_fails_that_provider_only(net, run, body):
+    net.route(OA_SEED, body)
+    net.route(SS_SEED + "?", ss_paper("seedss", arxiv="2408.08054", cited=2, refs=2))
+    net.route("/citations", ss_list([ss_paper("c1", doi="10.1234/c")], key="citingPaper"))
+    code, out, _ = run("cites", "2408.08054", "--no-zotero")
+    assert code == 0
+    assert out["providers"]["openalex"]["status"] == "failed"
+    assert out["providers"]["openalex"]["reason"] == "unexpected response"
+    assert out["partial"] is True and out["seed"]["resolved_by"] == ["semantic_scholar"]
+    assert [r["ids"]["dois"] for r in out["results"]] == [["10.1234/c"]]
+
+
+@pytest.mark.parametrize("body", [[], {"title": "x"}, {"paperId": 5}])
+def test_malformed_semantic_scholar_seed_fails_that_provider_only(net, run, body):
+    net.route(OA_SEED, oa_work("W100", doi="10.1234/seed", arxiv="2408.08054"))
+    net.route(SS_SEED + "?", body)
+    net.route("filter=cites", oa_list([oa_work("W7", doi="10.1234/c")]))
+    code, out, _ = run("cites", "2408.08054", "--no-zotero")
+    assert code == 0
+    assert out["providers"]["semantic_scholar"]["status"] == "failed"
+    assert out["providers"]["semantic_scholar"]["reason"] == "unexpected response"
+    assert out["partial"] is True and len(out["results"]) == 1
+
+
+def test_snowball_neither_branch_ok_exits_1(net, run):
+    seed_routes(net)
+    net.route("ids.openalex", status=500).route("/references", status=500)
+    net.route("filter=cites", status=500).route("/citations", status=500)
+    code, _, err = run("snowball", "2408.08054")
+    assert code == 1 and err.strip() == "lookup failed: no provider returned references or citations"
+
+
+def test_snowball_merge_warnings_carry_branch_prefix(net, run):
+    seed_routes(net)
+    # shared arXiv id but different DOIs -> merge conflict warning
+    net.route("ids.openalex", oa_list([oa_work("W1", doi="10.1234/r1", arxiv="2001.00001")]))
+    net.route("/references", ss_list([ss_paper("r1", doi="10.1234/other", arxiv="2001.00001")], key="citedPaper"))
+    net.route("filter=cites", oa_list([])).route("/citations", ss_list([], key="citingPaper"))
+    code, out, _ = run("snowball", "2408.08054", "--no-zotero")
+    assert code == 0
+    merge = [w for w in out["warnings"] if "conflict" in w]
+    assert merge, out["warnings"]
+    assert all(w.startswith(("references: ", "citations: ")) for w in out["warnings"])
+
+
 def test_cites_recent_sort_goes_to_openalex(net, run):
     seed_routes(net, ss=False)
     net.route("filter=cites", oa_list([]))
@@ -173,5 +224,16 @@ def test_keys_never_reach_output(net, run, monkeypatch, capsys):
     net.route("api.openalex.org", status=401).route("api.semanticscholar.org", status=403)
     code, out, err = run("search", "q")
     assert code == 1
+    assert "SECRET" not in json.dumps(out) + err
+    assert all("SECRET" not in u for u in net.urls())
+
+
+def test_keys_never_reach_output_on_success(net, run, monkeypatch, capsys):
+    monkeypatch.setenv("OPENALEX_API_KEY", "oa-SECRET-1")
+    monkeypatch.setenv("SEMANTIC_SCHOLAR_API_KEY", "ss-SECRET-2")
+    net.route("api.openalex.org/works?", oa_list([oa_work("W1", doi="10.1234/a")]))
+    net.route("/paper/search", ss_list([ss_paper("s1", doi="10.1234/b")]))
+    code, out, err = run("search", "q")
+    assert code == 0 and out["results"]
     assert "SECRET" not in json.dumps(out) + err
     assert all("SECRET" not in u for u in net.urls())

@@ -168,7 +168,7 @@ def cmd_snowball(a, http) -> dict:
     for name, kind in (("references", "references"), ("citations", "citations")):
         outs = relation(http, kind, found, failed, "cited", a.from_year)
         b = branch(outs, from_year=a.from_year, limit=a.limit, mode="cited", zotero=not a.no_zotero)
-        warnings += provider_warnings(outs, f"{name}: ") + b.pop("_warnings")
+        warnings += provider_warnings(outs, f"{name}: ") + [f"{name}: {w}" for w in b.pop("_warnings")]
         env[name] = b
     if env["references"]["status"] != "ok" and env["citations"]["status"] != "ok":
         raise LookupFailed("no provider returned references or citations")

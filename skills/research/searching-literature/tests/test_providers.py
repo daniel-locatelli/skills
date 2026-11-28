@@ -169,3 +169,17 @@ def test_outcome_view():
     o = prov.Outcome(status="refused", reason="HTTP 429")
     assert o.view() == {"status": "refused", "fetched": 0, "reported_total": None, "more": None, "reason": "HTTP 429"}
     assert "reason" not in prov.Outcome(status="ok").view()
+
+
+@pytest.mark.parametrize("body", [[], "x", {"display_name": "x"}, {"id": 5}])
+def test_oa_seed_malformed_is_failed(net, http, body):
+    net.route("/works/doi:", body)
+    with pytest.raises(lit_net.Failed, match="unexpected response"):
+        prov.oa_get_work(http, "10.1000/x")
+
+
+@pytest.mark.parametrize("body", [[], "x", {"title": "x"}, {"paperId": None}])
+def test_ss_seed_malformed_is_failed(net, http, body):
+    net.route("/graph/v1/paper/", body)
+    with pytest.raises(lit_net.Failed, match="unexpected response"):
+        prov.ss_get_paper(http, parse_seed("2408.08054"))

@@ -936,7 +936,8 @@ def test_skill_md_is_short_and_references_real_files():
     assert text.startswith("---\nname: using-zotero\ndescription: Use when ")
     body = text.split("---", 2)[2]
     assert len(body.split()) < 500, f"SKILL.md body is {len(body.split())} words"
-    for rel in ("scripts/zot.py", "zotero.config.example.json", "reference/local-api.md"):
+    for rel in ("scripts/zot.py", "zotero.config.example.json", "reference/local-api.md",
+                "reference/setup-and-errors.md", "reference/reading-lists.md"):
         assert rel in text and (SKILL_ROOT / rel).exists()
     for verb in ("doctor", "search", "doi", "item", "collections", "collection", "annotations", "notes", "file",
                  "authorize", "from-doi", "add", "attach", "tag", "file-into", "reading-list"):

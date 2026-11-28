@@ -5,13 +5,13 @@ description: Use before writing any citation — a paper, "Author et al. (year)"
 
 # Citing sources
 
-A citation written from memory is often wrong. In a study of ChatGPT-written
-literature reviews, 18-55 % of the references were fabricated, and 24-43 % of
-the real ones carried substantive errors
+A citation written from memory is often wrong: in ChatGPT-written literature
+reviews, 18-55 % of references were fabricated and 24-43 % of the real ones
+had substantive errors
 ([Walters & Wilder 2023, Sci. Rep. 13](https://doi.org/10.1038/s41598-023-41032-5)).
-A failure that is easy to miss: two real papers by the same author, same year,
-**merged** into one. So: **look up before writing, copy
-every field from the record, link every citation.**
+Easy to miss: two real papers by one author, same year, **merged** into one.
+**Look up before writing, copy every field from the record, link every
+citation.**
 
 ## The rule
 
@@ -28,54 +28,27 @@ every field from the record, link every citation.**
 
 ## Lookup order
 
-1. **Zotero / librarian**, if installed on this machine:
-   `zot.py doi <doi>` (using-zotero), `bib doi <doi>` / `bib search`
-   (searching-librarian). A hit gives the DOI; still run step 2 for fields.
+1. **Zotero / librarian**, if installed: `zot.py doi <doi>` (using-zotero),
+   `bib doi <doi>` / `bib search` (searching-librarian). A hit gives the DOI;
+   still run step 2 for fields.
 2. **`cite.py`** (Python 3.10+, stdlib):
 
        python <skillRoot>/scripts/cite.py doi <doi>
        python <skillRoot>/scripts/cite.py arxiv <id>
        python <skillRoot>/scripts/cite.py find "<author>" <year> [keywords...]
 
-   JSON out: `citation` (full reference with link), `short`
-   (`Pastrana et al. (2023)`), `link`, `record` (every field), `siblings`.
-   `--all` lists every sibling. Exit 1 + `lookup failed: <reason>` on stderr.
-   `find` prints a list of up to 3 OpenAlex authors matching the name, each
-   with `count` and `works` (`title`, `year`, `link`), ranked by keyword
-   overlap. Sibling and `find` entries are pointers from OpenAlex, not
-   citations: look each up with `doi`/`arxiv` before citing it. It is a finder only:
-   no DOI or arXiv ID in hand -> `find` first, then `doi`/`arxiv` on the hit,
-   and cite from that record.
-3. **Web search** — the primary lookup for works with no DOI or arXiv ID:
-   books without a DOI, standards (ISO, EN, IEEE), RFCs, technical reports,
-   software docs. Link the canonical page you fetched (publisher, standards
-   body, rfc-editor.org), not a search result or a mirror.
+   No DOI or arXiv ID in hand → `find` first, then `doi`/`arxiv` on the hit.
+   Cite only from a `doi`/`arxiv` record, never from a `find` or sibling entry.
+3. **Web search** — for works with no DOI or arXiv ID (books, standards, RFCs,
+   reports, software docs). Link the canonical page you fetched, not a search
+   result or a mirror.
 
-## Format
+Prose: `short` plus a linked venue tag,
+`Pastrana et al. (2023, [CAD 155](https://doi.org/10.1016/j.cad.2022.103435))`.
+Lists and docstrings: the `citation` field as printed. No "verified" mark.
 
-- Prose: `Pastrana et al. (2023, [CAD 155](https://doi.org/10.1016/j.cad.2022.103435))`
-  — `short` plus a linked venue tag.
-- Lists, bibliographies, docstrings: the top-level `citation` of a `doi`/`arxiv`
-  lookup, as printed — never a sibling or `find` entry.
-- Do not add a "verified" mark; the working link is the evidence.
-
-## SIBLINGS
-
-`SIBLINGS: n other works by <author> in <y-1>-<y+1>` with up to 5 ranked by
-title overlap. Example: looking up
-[Pastrana et al. (2023), *Computer-Aided Design* 155](https://doi.org/10.1016/j.cad.2022.103435)
-lists
-[*JAX FDM*](https://arxiv.org/abs/2307.12407) (ICML 2023 workshop) — the pair
-that was once merged into a nonexistent "JAX FDM, *Automation in
-Construction* 2023". If the note says `check failed`, run the `find` it
-suggests before citing. Sibling entries are pointers (title, year, link
-from OpenAlex): run `doi`/`arxiv` on one before citing it.
-
-## Optional environment (user-set only)
-
-`CITE_MAILTO` (Crossref/OpenAlex polite pool) and `OPENALEX_API_KEY`
-(OpenAlex gives keyless requests a small budget shared per IP). Never set
-them yourself; without them the script works at the public rate.
+Before you read `cite.py` output fields, a `SIBLINGS` note or `check failed`,
+or advise on `CITE_MAILTO` / `OPENALEX_API_KEY`, read `reference/cite-py.md`.
 
 ## Red flags
 

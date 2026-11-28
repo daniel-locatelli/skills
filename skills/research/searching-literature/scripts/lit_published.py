@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 import lit_providers as prov
 from lit_ids import normalize_doi, split_doi
 from lit_net import Failed, LookupFailed, NotFound, ProviderError
+from lit_work import _int, _str
 
 ATOM = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 PUBLISHED_TYPES = {"journal", "conference"}
@@ -65,8 +66,8 @@ def judge(work: dict, candidate: str) -> dict:
     for loc in locs:
         src = loc.get("source")
         src = src if isinstance(src, dict) else {}
-        t, v = src.get("type"), loc.get("version")
-        info = {"venue": src.get("display_name"), "year": work.get("publication_year"), "source_type": t, "version": v}
+        t, v = _str(src.get("type")), _str(loc.get("version"))
+        info = {"venue": _str(src.get("display_name")), "year": _int(work.get("publication_year")), "source_type": t, "version": v}
         if t in PUBLISHED_TYPES and v == "publishedVersion":
             return {"state": "confirmed", "reason": None, **info}
         state = "rejected" if (t == "repository" or v in EARLY_VERSIONS) else "unverified"

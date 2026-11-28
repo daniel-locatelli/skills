@@ -218,3 +218,12 @@ def test_one_source_failed_and_rest_rejected_is_unknown(net, http):
     assert [c["state"] for c in out["candidates"]] == ["rejected"]
     assert out["sources"]["arxiv"]["status"] == "failed"
     assert out["status"] == "unknown"
+
+
+def test_badly_typed_location_fields_are_unverified_not_a_crash():
+    bad = oa_loc("10.1234/j", source_type=["journal"], version=["publishedVersion"], name=["x"])
+    work = oa_work("W1", arxiv="2401.00001", locations=[bad])
+    work["publication_year"] = "2021"
+    out = pub.judge(work, "10.1234/j")
+    assert out["state"] == "unverified"
+    assert out["year"] is None and out["venue"] is None and out["source_type"] is None

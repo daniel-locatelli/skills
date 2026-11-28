@@ -64,7 +64,19 @@ def transport(req: urllib.request.Request, timeout: float) -> tuple[int, dict, b
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.status, dict(resp.headers.items()), resp.read()
     except urllib.error.HTTPError as e:
-        return e.code, dict(e.headers.items()) if e.headers else {}, b""
+        try:
+            return e.code, dict(e.headers.items()) if e.headers else {}, b""
+        finally:
+            e.close()
+
+
+def header(headers: dict, name: str):
+    """Case-insensitive header lookup (HTTP header names are case-insensitive)."""
+    wanted = name.lower()
+    for key, value in headers.items():
+        if key.lower() == wanted:
+            return value
+    return None
 
 
 def retry_after(value) -> float | None:
@@ -82,9 +94,15 @@ class Http:
         self.last_sent: dict[str, float] = {}
         self.requests = 0
 
-    def key_set(self, provider: str) -> bool:
+    def _key(self, provider: str) -> str | None:
+        """The provider's key with surrounding whitespace stripped; None when absent or blank."""
         spec = KEYS.get(provider)
-        return bool(spec and self.env.get(spec[0]))
+        if spec is None:
+            return None
+        return (self.env.get(spec[0]) or "").strip() or None
+
+    def key_set(self, provider: str) -> bool:
+        return self._key(provider) is not None
 
     def _can_wait(self, seconds: float) -> bool:
         return self.budget.left() - seconds >= MIN_LEFT_S
@@ -104,10 +122,13 @@ class Http:
         if params:
             url += "?" + urllib.parse.urlencode(params)
         req = urllib.request.Request(url, headers={"User-Agent": UA})
-        spec = KEYS.get(provider)
-        if spec and self.env.get(spec[0]):
+        key = self._key(provider)
+        if key is not None:
+            # a key outside printable ASCII is never sent, and its text never reaches an error
+            if not all(0x21 <= ord(c) <= 0x7E for c in key):
+                raise Failed("invalid API key")
             # unredirected: urllib does not copy it onto a redirected request
-            req.add_unredirected_header(spec[1], spec[2].format(self.env[spec[0]]))
+            req.add_unredirected_header(KEYS[provider][1], KEYS[provider][2].format(key))
         return req
 
     def get(self, provider: str, path: str, params=None) -> bytes:
@@ -132,7 +153,7 @@ class Http:
             if status == 404:
                 raise NotFound("not found")
             if status == 429:
-                wait = retry_after(headers.get("Retry-After", headers.get("retry-after")))
+                wait = retry_after(header(headers, "Retry-After"))
                 if attempt == 0 and wait is not None and wait <= RETRY_AFTER_CAP_S and self._can_wait(wait):
                     self.sleep(wait)
                     continue

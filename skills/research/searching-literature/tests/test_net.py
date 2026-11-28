@@ -24,11 +24,60 @@ def test_malformed_json_is_failed(net, http):
         http.get_json("openalex", "/works")
 
 
-def test_429_short_retry_after_retries_once(net, http, clock):
+def test_429_short_retry_after_retries_once(net, http, clock, monkeypatch):
     calls = iter([(429, {"Retry-After": "3"}, b""), (200, {}, b"{}")])
-    lit_net.transport = lambda req, timeout: next(calls)
+    sent = []
+
+    def fake(req, timeout):
+        sent.append(req)
+        return next(calls)
+
+    monkeypatch.setattr(lit_net, "transport", fake)
     assert http.get_json("openalex", "/works") == {}
+    assert len(sent) == 2
     assert clock.slept == [3.0]
+
+
+def test_429_retry_after_header_name_is_case_insensitive(net, clock, monkeypatch):
+    calls = iter([(429, {"RETRY-AFTER": "3"}, b""), (200, {}, b"{}")])
+    sent = []
+
+    def fake(req, timeout):
+        sent.append(req)
+        return next(calls)
+
+    monkeypatch.setattr(lit_net, "transport", fake)
+    h = Http(Budget(clock=clock), sleep=clock.sleep)
+    assert h.get_json("openalex", "/works") == {}
+    assert len(sent) == 2
+    assert clock.slept == [3.0]
+
+
+def test_api_key_is_stripped_before_it_is_sent(net, clock):
+    h = Http(Budget(clock=clock), sleep=clock.sleep, env={"OPENALEX_API_KEY": "k\n"})
+    net.route("api.openalex.org", {})
+    h.get("openalex", "/works")
+    assert net.calls[0].get_header("Authorization") == "Bearer k"
+
+
+@pytest.mark.parametrize("key", ["k y", "kü"])
+def test_malformed_api_key_is_refused_before_any_request(net, clock, key):
+    h = Http(Budget(clock=clock), sleep=clock.sleep, env={"OPENALEX_API_KEY": key})
+    net.route("api.openalex.org", {})
+    with pytest.raises(Failed) as e:
+        h.get("openalex", "/works")
+    assert e.value.reason == "invalid API key"
+    assert str(e.value) == "invalid API key"
+    assert net.calls == []
+
+
+def test_malformed_semantic_scholar_key_is_refused_before_any_request(net, clock):
+    h = Http(Budget(clock=clock), sleep=clock.sleep, env={"SEMANTIC_SCHOLAR_API_KEY": "s s"})
+    net.route("api.semanticscholar.org", {})
+    with pytest.raises(Failed, match="invalid API key") as e:
+        h.get("semantic_scholar", "/a")
+    assert "s s" not in str(e.value)
+    assert net.calls == []
 
 
 @pytest.mark.parametrize("value", ["60", None, "Wed, 21 Oct 2026 07:28:00 GMT"])

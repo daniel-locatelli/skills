@@ -155,7 +155,9 @@ Sources asked: the arXiv API (the authors' `<arxiv:doi>` field), OpenAlex
 - Semantic Scholar: `externalIds.DOI`.
 
 **Confirmation.** One predicate, bound to the candidate DOI itself.
-OpenAlex looks up the candidate (`works/doi:<candidate>`) and the candidate
+OpenAlex looks up the candidate (`works/doi:<candidate>`; a candidate already
+carried by the seed's OpenAlex work is judged from that work's own location
+for that DOI, without a second lookup) and the candidate
 is confirmed only when a location of the returned work satisfies all of:
 
     location.doi == candidate

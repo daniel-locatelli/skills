@@ -5,7 +5,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 
 from lit_net import Failed, NotFound, ProviderError
-from lit_work import from_openalex, from_semantic_scholar, short_openalex_id
+from lit_work import _int, from_openalex, from_semantic_scholar, short_openalex_id
 
 OA_LIST_SELECT = "id,doi,display_name,publication_year,cited_by_count,authorships,primary_location,locations,ids"
 SS_FIELDS = "paperId,externalIds,title,year,venue,citationCount,publicationTypes,authors"
@@ -37,10 +37,6 @@ class Outcome:
         if self.reason:
             d["reason"] = self.reason
         return d
-
-
-def _int(v):
-    return v if isinstance(v, int) and not isinstance(v, bool) else None
 
 
 def seed_doi(seed) -> str:
@@ -144,7 +140,7 @@ def oa_refs(http, seed_work: dict) -> Outcome:
             out.more = True
             return out
         for w in results:
-            wid = short_openalex_id(w.get("id") or "")
+            wid = short_openalex_id(w["id"] if isinstance(w.get("id"), str) else "")
             works.append(from_openalex(w, order.get(wid, len(take)) + 1))
     missing = len(take) - len(works)
     if missing > 0:
@@ -187,6 +183,9 @@ def ss_relations(http, seed_paper: dict, kind: str) -> Outcome:
             raise Failed("unexpected response")
     except ProviderError as e:
         return Outcome.from_error(e, reported_total=total)
+    # a missing/null nested paper is skipped; a present one that is not an object fails this provider
+    if not all(e.get(key) is None or isinstance(e.get(key), dict) for e in data):
+        return Outcome.from_error(Failed("unexpected response"), reported_total=total)
     works = [w for i, e in enumerate(data) if (w := from_semantic_scholar(e.get(key) or {}, i + 1))]
     # `more` is the provider's own next-page marker; a reported total above `fetched` is reported separately
     return Outcome("ok", works, len(works), total, "next" in d)

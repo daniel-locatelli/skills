@@ -68,3 +68,21 @@ def test_partial_is_visible():
     assert "Partial: " in _zrow({"status": "present", "key": "K"})
     b = branch([ROW], partial=False, incomplete={"value": False, "reasons": []}, cut={"value": False, "kept": 1, "before_cut": 1})
     assert "Partial" not in render({"command": "search", **b, "warnings": [], "note": "N"})
+
+
+def test_cell_escapes_backslash_before_pipe_and_strips_control_chars():
+    bs = chr(92)
+    assert cell(f"a{bs}|b") == f"a{bs}{bs}{bs}|b"
+    assert cell("x\x00y\x1b[31mz\x7f") == "xy[31mz"
+    assert cell("\x07") == "—"
+
+
+def test_provider_text_control_chars_stripped_in_status_lines():
+    b = branch([ROW])
+    b["providers"]["semantic_scholar"]["reason"] = "HTTP\x1b[2J 429"
+    out = {"command": "search", **b, "warnings": ["w\x1b[2Jx"], "note": "N"}
+    text = render(out)
+    assert "\x1b" not in text
+    pub = {"command": "published", "status": "ok", "sources": {"arxiv": {"status": "failed", "reason": "r\x1bq"}},
+           "candidates": [], "warnings": [], "note": "N"}
+    assert "\x1b" not in render(pub)

@@ -45,3 +45,26 @@ def test_semantic_scholar_empty_venue_and_missing_paper_id():
 def test_short_openalex_id():
     assert short_openalex_id("https://openalex.org/W123") == "W123"
     assert short_openalex_id("W123") == "W123"
+
+
+def test_openalex_mapper_coerces_every_field():
+    w = from_openalex({"id": 5, "display_name": ["x"], "title": 7, "publication_year": "2021",
+                       "cited_by_count": True, "ids": "nope", "doi": ["10.1/x"],
+                       "authorships": [None, "a", {"author": "z"}, {"author": {"display_name": 3}}],
+                       "primary_location": {"source": "s"}, "locations": [None, "x", {"doi": 4}]}, 3)
+    assert (w.pid, w.title, w.first_author, w.year, w.venue, w.cited_by) == ("~3", None, None, None, None, None)
+    assert w.dois == () and w.arxiv is None
+    w = from_openalex({"id": "https://openalex.org/W1", "primary_location": "x", "authorships": [None,
+                      {"author_position": "first", "author": {"display_name": "Ada"}}],
+                       "publication_year": 2020, "cited_by_count": 4}, 1)
+    assert (w.first_author, w.year, w.cited_by, w.venue) == ("Ada", 2020, 4, None)
+
+
+def test_semantic_scholar_mapper_coerces_every_field():
+    w = from_semantic_scholar({"paperId": 9, "title": "T", "year": "2021", "citationCount": "5", "venue": 3,
+                               "authors": [None, {"name": 4}], "externalIds": ["x"]}, 2)
+    assert (w.pid, w.title, w.year, w.cited_by, w.venue, w.first_author) == ("~2", "T", None, None, None, None)
+    assert w.dois == ()
+    assert from_semantic_scholar({"paperId": 9, "title": 5}, 1) is None
+    assert from_semantic_scholar("oops", 1) is None
+    assert from_semantic_scholar({"paperId": "p", "year": True}, 1).year is None

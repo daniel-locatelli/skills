@@ -290,3 +290,72 @@ def test_stderr_survives_a_cp1252_stderr(run, monkeypatch):
     assert lit.main(["cites", "bad‐seed—x"]) == 2
     sys.stderr.flush()
     assert "‐" in raw.getvalue().decode("utf-8")
+
+
+# --- type-safe record mappers: a malformed field never crashes or leaks a wrong type ---------------
+
+def _bad_oa_authorships():
+    w = oa_work("W1", doi="10.1234/a"); w["authorships"] = [None]; return w
+
+
+def _bad_oa_name():
+    w = oa_work("W1", doi="10.1234/a"); w["display_name"] = ["x"]; return w
+
+
+def _bad_ss_authors():
+    p = ss_paper("s1", doi="10.1234/a"); p["authors"] = [None]; return p
+
+
+def _bad_ss_count():
+    p = ss_paper("s1", doi="10.1234/a"); p["citationCount"] = "5"; return p
+
+
+def _bad_ss_year():
+    p = ss_paper("s1", doi="10.1234/a"); p["year"] = "2021"; return p
+
+
+def _typed(rows):
+    for r in rows:
+        assert r["year"] is None or (isinstance(r["year"], int) and not isinstance(r["year"], bool))
+        assert r["cited_by"] is None or (isinstance(r["cited_by"], int) and not isinstance(r["cited_by"], bool))
+
+
+@pytest.mark.parametrize("flags", [[], ["--from-year", "2000"]])
+@pytest.mark.parametrize("bad", [_bad_ss_authors, _bad_ss_count, _bad_ss_year])
+def test_malformed_ss_record_keeps_openalex_rows(net, run, bad, flags):
+    net.route("api.openalex.org/works?", oa_list([oa_work("W9", doi="10.1234/ok", title="Valid Row Here Ok")]))
+    net.route("/paper/search", ss_list([bad()], total=1))
+    code, out, err = run("search", "q", "--no-zotero", *flags)
+    assert code == 0 and "Traceback" not in err
+    assert "10.1234/ok" in [d for r in out["results"] for d in r["ids"]["dois"]]
+    _typed(out["results"])
+
+
+@pytest.mark.parametrize("bad", [_bad_oa_authorships, _bad_oa_name])
+def test_malformed_oa_record_keeps_ss_rows(net, run, bad):
+    net.route("api.openalex.org/works?", oa_list([bad()]))
+    net.route("/paper/search", ss_list([ss_paper("s9", doi="10.1234/ok", title="Valid Row Here Ok")], total=1))
+    code, out, err = run("search", "q", "--no-zotero")
+    assert code == 0 and "Traceback" not in err
+    assert "10.1234/ok" in [d for r in out["results"] for d in r["ids"]["dois"]]
+    _typed(out["results"])
+
+
+def test_non_dict_citing_paper_fails_that_provider_only(net, run):
+    seed_routes(net)
+    net.route("filter=cites", oa_list([oa_work("W7", doi="10.1234/c")]))
+    net.route("/citations", ss_list([{"citingPaper": "oops"}]))
+    code, out, _ = run("cites", "2408.08054", "--no-zotero")
+    assert code == 0
+    assert out["providers"]["semantic_scholar"] == {"status": "failed", "fetched": 0, "reported_total": 2,
+                                                    "more": None, "reason": "unexpected response"}
+    assert len(out["results"]) == 1
+
+
+def test_programming_error_reports_type_name_only(net, run, monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("secret detail")
+    monkeypatch.setattr(lit.prov, "oa_search", boom)
+    code, _, err = run("search", "q")
+    assert code == 1 and err.strip() == "lookup failed: internal error (RuntimeError)"
+    assert "secret" not in err and "Traceback" not in err

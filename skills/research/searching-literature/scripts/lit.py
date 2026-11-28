@@ -246,8 +246,8 @@ def main(argv=None) -> int:
     except LookupFailed as e:
         print(f"lookup failed: {e}", file=sys.stderr)
         return 1
-    except (KeyError, TypeError, ValueError, AttributeError):
-        print("lookup failed: unexpected response", file=sys.stderr)
+    except Exception as e:   # a programming error: name its type, never its message
+        print(f"lookup failed: internal error ({type(e).__name__})", file=sys.stderr)
         return 1
     try:
         text = render(out, a.table)

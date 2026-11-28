@@ -1,6 +1,15 @@
 """--table: markdown for people; same content as the JSON (spec: Output contract, Table mode)."""
 from __future__ import annotations
 
+import re
+
+_CTRL = re.compile("[" + chr(0) + "-" + chr(31) + chr(127) + "]")   # C0 controls and DEL
+
+
+def clean(v) -> str:
+    """Provider text on one line, without control characters."""
+    return _CTRL.sub("", " ".join(str(v).split()))
+
 HEAD = ["#", "Title", "First author", "Year", "Venue", "Cited by", "Link", "Zotero", "Sources"]
 PUB_HEAD = ["DOI", "State", "Venue", "Year", "Source type", "Version", "Named by", "Reason"]
 
@@ -8,7 +17,9 @@ PUB_HEAD = ["DOI", "State", "Venue", "Year", "Source type", "Version", "Named by
 def cell(v) -> str:
     if v is None or v == "":
         return "—"
-    return " ".join(str(v).split()).replace("|", "\\|")
+    text = clean(v)
+    bs = chr(92)
+    return text.replace(bs, bs + bs).replace("|", bs + "|") if text else "—"
 
 
 def _table(head, rows) -> list[str]:
@@ -30,7 +41,7 @@ def _branch(b: dict) -> list[str]:
     lines = _table(HEAD, rows) if rows else ["(no results)"]
     provs = ", ".join(f"{p} {v['status']}" + (f" ({v['reason']})" if v.get("reason") else "")
                       for p, v in b["providers"].items())
-    lines.append(f"Providers: {provs}")
+    lines.append(clean(f"Providers: {provs}"))
     if b.get("partial"):
         lines.append("Partial: at least one provider did not fully answer")
     if b["incomplete"]["value"]:
@@ -45,7 +56,7 @@ def render(out: dict) -> str:
         lines = [f"Status: {out['status']}"]
         srcs = ", ".join(f"{p} {s['status']}" + (f" ({s['reason']})" if s.get("reason") else "")
                          for p, s in out["sources"].items())
-        lines.append(f"Sources: {srcs}")
+        lines.append(clean(f"Sources: {srcs}"))
         rows = [[c["doi"], c["state"], c["venue"], c["year"], c["source_type"], c["version"],
                  ", ".join(c["named_by"]), c["reason"]] for c in out["candidates"]]
         lines += _table(PUB_HEAD, rows) if rows else ["(no candidates)"]
@@ -58,6 +69,6 @@ def render(out: dict) -> str:
             lines.append("")
     else:
         lines = _branch(out)
-    lines += [f"Warning: {w}" for w in out.get("warnings", [])]
+    lines += [clean(f"Warning: {w}") for w in out.get("warnings", [])]
     lines.append(out["note"])
     return "\n".join(lines)

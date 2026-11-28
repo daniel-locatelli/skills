@@ -127,3 +127,94 @@ def test_cli_published_envelope(net, clock, monkeypatch, capsys):
     assert out["seed"] == {"input": "https://arxiv.org/abs/2401.00001v2", "arxiv": "2401.00001"}
     assert set(out["sources"]) == {"arxiv", "openalex", "semantic_scholar"}
     assert out["note"] == pub.NOTE
+
+
+def _base(net, arxiv=None, ss=None, oa=None):
+    routes(net, arxiv=arxiv,
+           oa=oa or oa_work("W1", arxiv="2401.00001", locations=[preprint_loc()]),
+           ss=ss if ss is not None else ss_paper("s", arxiv="2401.00001"))
+
+
+@pytest.mark.parametrize("body", [
+    b'<?xml version="1.0" encoding="bogus"?><a/>',
+    b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>x',
+    b"<html><body>maint</body></html>",
+])
+def test_unusable_arxiv_body_fails_only_that_source(net, http, body):
+    _base(net, arxiv=body)
+    out = pub.run(http, SEED)
+    assert out["sources"]["arxiv"] == {"status": "failed", "reason": "unexpected response"}
+    assert out["status"] == "unknown"
+    assert "arxiv: unexpected response" in out["warnings"]
+
+
+def test_valid_feed_without_entry_is_still_not_found(net, http):
+    _base(net, arxiv=ARXIV_EMPTY)
+    out = pub.run(http, SEED)
+    assert out["sources"]["arxiv"]["status"] == "not_found"
+    assert out["status"] == "not_found"
+
+
+def test_arxiv_doi_field_with_two_dois_gives_two_candidates(net, http):
+    _base(net, arxiv=arxiv_feed("10.1234/a 10.5678/b"))
+    out = pub.run(http, SEED)
+    assert [c["doi"] for c in out["candidates"]] == ["10.1234/a", "10.5678/b"]
+    assert all(c["named_by"] == ["arxiv"] for c in out["candidates"])
+
+
+def test_unparsable_semantic_scholar_doi_is_unknown_with_warning(net, http):
+    _base(net, ss=ss_paper("s", arxiv="2401.00001", doi="not a doi"))
+    out = pub.run(http, SEED)
+    assert out["status"] == "unknown"
+    assert "semantic_scholar: unparsable DOI" in out["warnings"]
+
+
+def test_unparsable_arxiv_doi_is_unknown_with_warning(net, http):
+    _base(net, arxiv=arxiv_feed("garbage"))
+    out = pub.run(http, SEED)
+    assert out["status"] == "unknown" and "arxiv: unparsable DOI" in out["warnings"]
+
+
+def test_arxiv_own_doi_is_not_a_warning(net, http):
+    _base(net, ss=ss_paper("s", arxiv="2401.00001", doi="10.48550/arXiv.2401.00001"))
+    out = pub.run(http, SEED)
+    assert out["status"] == "not_found" and out["warnings"] == []
+
+
+def test_unparsable_openalex_location_doi_is_unknown_with_warning(net, http):
+    bad = oa_loc("x", "repository", "submittedVersion")
+    bad["doi"] = "not a doi"
+    _base(net, oa=oa_work("W1", arxiv="2401.00001", locations=[preprint_loc(), bad]))
+    out = pub.run(http, SEED)
+    assert out["status"] == "unknown" and "openalex: unparsable DOI" in out["warnings"]
+
+
+def test_malformed_openalex_locations_do_not_abort(net, http):
+    broken_source = oa_loc("10.9999/x")
+    broken_source["source"] = "x"
+    nondoi = oa_loc("10.9999/y")
+    nondoi["doi"] = 42
+    work = oa_work("W1", doi="10.1234/j", arxiv="2401.00001",
+                   locations=["garbage", None, broken_source, nondoi, oa_loc("10.1234/j"), preprint_loc()])
+    _base(net, oa=work)
+    out = pub.run(http, SEED)
+    assert out["status"] == "published"
+    by = {c["doi"]: c for c in out["candidates"]}
+    assert by["10.1234/j"]["state"] == "confirmed"
+    assert by["10.9999/x"]["state"] == "unverified"
+
+
+def test_judge_survives_malformed_locations():
+    work = oa_work("W1", locations=["garbage", {"doi": 7}, {"doi": "https://doi.org/10.1/a", "source": "x"}])
+    assert pub.judge(work, "10.1/a")["state"] == "unverified"
+
+
+def test_one_source_failed_and_rest_rejected_is_unknown(net, http):
+    work = oa_work("W1", arxiv="2401.00001", locations=[
+        preprint_loc(), oa_loc("10.5281/zenodo.1", "repository", "submittedVersion", "Zenodo")])
+    _base(net, arxiv=b"", oa=work)
+    net.routes.insert(0, ("export.arxiv.org", 503, {}, b""))
+    out = pub.run(http, SEED)
+    assert [c["state"] for c in out["candidates"]] == ["rejected"]
+    assert out["sources"]["arxiv"]["status"] == "failed"
+    assert out["status"] == "unknown"

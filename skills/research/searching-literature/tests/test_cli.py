@@ -67,7 +67,8 @@ def test_search_zero_results_is_success(net, run):
 def test_search_both_failing_exits_1(net, run):
     net.route("api.openalex.org", status=500).route("api.semanticscholar.org", status=500)
     code, _, err = run("search", "q")
-    assert code == 1 and err.strip() == "lookup failed: no provider returned the search"
+    assert code == 1 and err.strip() == ("lookup failed: no provider returned the search "
+                                         "(openalex failed (HTTP 500); semantic_scholar failed (HTTP 500))")
 
 
 def test_cites_resolves_seed_and_reports_counts(net, run):
@@ -103,7 +104,8 @@ def test_seed_resolved_but_lists_fail_exits_1(net, run):
     seed_routes(net)
     net.route("filter=cites", status=500).route("/citations", status=500)
     code, _, err = run("cites", "2408.08054")
-    assert code == 1 and err.strip() == "lookup failed: no provider returned the citations"
+    assert code == 1 and err.startswith("lookup failed: no provider returned the citations (")
+    assert "openalex" in err and "semantic_scholar" in err and "HTTP" in err
 
 
 def test_empty_list_from_resolved_seed_is_success(net, run):
@@ -186,7 +188,8 @@ def test_snowball_neither_branch_ok_exits_1(net, run):
     net.route("ids.openalex", status=500).route("/references", status=500)
     net.route("filter=cites", status=500).route("/citations", status=500)
     code, _, err = run("snowball", "2408.08054")
-    assert code == 1 and err.strip() == "lookup failed: no provider returned references or citations"
+    assert code == 1 and err.startswith("lookup failed: no provider returned references or citations (")
+    assert "references: openalex" in err and "citations: semantic_scholar" in err
 
 
 def test_snowball_merge_warnings_carry_branch_prefix(net, run):
@@ -254,3 +257,36 @@ def test_render_error_is_a_message_not_a_traceback(net, run, monkeypatch):
     monkeypatch.setattr(lit_render, "render", lambda out: out["missing"])
     code, out, err = run("search", "q", "--table")
     assert code == 1 and "render failed" in err and "Traceback" not in err
+
+
+def test_search_both_refused_names_each_reason(net, run):
+    net.route("api.openalex.org", status=429).route("api.semanticscholar.org", status=429)
+    code, _, err = run("search", "q")
+    assert code == 1
+    assert "openalex refused (HTTP 429)" in err and "semantic_scholar refused (HTTP 429)" in err
+
+
+def test_output_survives_a_cp1252_stdout(net, run, monkeypatch):
+    import io
+    import sys
+    net.route("api.openalex.org/works?", oa_list([oa_work("W1", doi="10.1234/a", title="Non‐linear — timber")]))
+    net.route("/paper/search", ss_list([], total=0))
+    raw = io.BytesIO()
+    wrapper = io.TextIOWrapper(raw, encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", wrapper)
+    for extra in ([], ["--table"]):
+        raw.seek(0), raw.truncate()
+        assert lit.main(["search", "q"] + extra) == 0
+        wrapper.flush()
+        text = raw.getvalue().decode("utf-8")
+        assert "‐" in text and "—" in text
+
+
+def test_stderr_survives_a_cp1252_stderr(run, monkeypatch):
+    import io
+    import sys
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stderr", io.TextIOWrapper(raw, encoding="cp1252"))
+    assert lit.main(["cites", "bad‐seed—x"]) == 2
+    sys.stderr.flush()
+    assert "‐" in raw.getvalue().decode("utf-8")

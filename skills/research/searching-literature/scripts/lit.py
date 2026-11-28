@@ -52,6 +52,11 @@ def incomplete(outcomes: dict) -> dict:
     return {"value": bool(reasons), "reasons": reasons}
 
 
+def outcome_detail(outcomes: dict, prefix: str = "") -> str:
+    """Per-provider status and fixed reason, e.g. 'openalex refused (HTTP 429)'. Outcome fields only."""
+    return "; ".join(f"{prefix}{p} {o.status}" + (f" ({o.reason})" if o.reason else "") for p, o in outcomes.items())
+
+
 def provider_warnings(outcomes: dict, prefix: str = "") -> list[str]:
     return [f"{prefix}{p}: {o.reason}" for p, o in outcomes.items() if o.status in NOT_ANSWERED and o.reason]
 
@@ -137,7 +142,7 @@ def cmd_search(a, http) -> dict:
             "semantic_scholar": prov.ss_search(http, a.query, a.from_year)}
     b = branch(outs, from_year=a.from_year, limit=a.limit, mode="relevance", zotero=not a.no_zotero)
     if b["status"] != "ok":
-        raise LookupFailed("no provider returned the search")
+        raise LookupFailed(f"no provider returned the search ({outcome_detail(outs)})")
     return finish(envelope("search", query=a.query), b, outs)
 
 
@@ -148,7 +153,7 @@ def _relation_command(a, http, kind: str, command: str) -> dict:
     outs = relation(http, kind, found, failed, sort, a.from_year)
     b = branch(outs, from_year=a.from_year, limit=a.limit, mode=sort, zotero=not a.no_zotero)
     if b["status"] != "ok":
-        raise LookupFailed(f"no provider returned the {kind}")
+        raise LookupFailed(f"no provider returned the {kind} ({outcome_detail(outs)})")
     return finish(envelope(command, seed=seed_view(seed, found)), b, outs)
 
 
@@ -164,14 +169,15 @@ def cmd_snowball(a, http) -> dict:
     seed = parse_seed(a.seed)
     found, failed = resolve(http, seed)
     env = envelope("snowball", seed=seed_view(seed, found))
-    warnings = []
+    warnings, details = [], []
     for name, kind in (("references", "references"), ("citations", "citations")):
         outs = relation(http, kind, found, failed, "cited", a.from_year)
         b = branch(outs, from_year=a.from_year, limit=a.limit, mode="cited", zotero=not a.no_zotero)
         warnings += provider_warnings(outs, f"{name}: ") + [f"{name}: {w}" for w in b.pop("_warnings")]
         env[name] = b
+        details.append(outcome_detail(outs, f"{name}: "))
     if env["references"]["status"] != "ok" and env["citations"]["status"] != "ok":
-        raise LookupFailed("no provider returned references or citations")
+        raise LookupFailed(f"no provider returned references or citations ({'; '.join(details)})")
     env["warnings"] = warnings
     env["note"] = NOTE
     return env
@@ -229,8 +235,9 @@ def render(out: dict, table: bool) -> str:
 
 def main(argv=None) -> int:
     a = build_parser().parse_args(argv)
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     try:
         out = COMMANDS[a.cmd](a, make_http())
     except BadInput as e:

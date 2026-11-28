@@ -242,7 +242,12 @@ def main(argv=None) -> int:
     except (KeyError, TypeError, ValueError, AttributeError):
         print("lookup failed: unexpected response", file=sys.stderr)
         return 1
-    print(render(out, a.table))
+    try:
+        text = render(out, a.table)
+    except (ImportError, KeyError, TypeError, ValueError, AttributeError):
+        print("render failed: unexpected result shape", file=sys.stderr)
+        return 1
+    print(text)
     return 0
 
 

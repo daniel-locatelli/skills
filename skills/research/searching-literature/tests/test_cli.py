@@ -237,3 +237,20 @@ def test_keys_never_reach_output_on_success(net, run, monkeypatch, capsys):
     assert code == 0 and out["results"]
     assert "SECRET" not in json.dumps(out) + err
     assert all("SECRET" not in u for u in net.urls())
+
+
+def test_table_end_to_end_renders_markdown(net, run):
+    net.route("api.openalex.org/works?", oa_list([oa_work("W1", doi="10.1234/a", title="Alpha Beta Gamma Delta")]))
+    net.route("/paper/search", ss_list([], total=0))
+    code, out, _ = run("search", "alpha", "--table")
+    assert code == 0 and isinstance(out, str)
+    assert out.startswith("| # | Title |") and "Alpha Beta Gamma Delta" in out
+
+
+def test_render_error_is_a_message_not_a_traceback(net, run, monkeypatch):
+    import lit_render
+    net.route("api.openalex.org/works?", oa_list([oa_work("W1")]))
+    net.route("/paper/search", ss_list([], total=0))
+    monkeypatch.setattr(lit_render, "render", lambda out: out["missing"])
+    code, out, err = run("search", "q", "--table")
+    assert code == 1 and "render failed" in err and "Traceback" not in err

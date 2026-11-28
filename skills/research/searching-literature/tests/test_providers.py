@@ -1,5 +1,9 @@
+import json
 import urllib.parse
 
+import pytest
+
+import lit_net
 import lit_providers as prov
 from builders import oa_list, oa_work, ss_list, ss_paper
 from lit_ids import parse_seed
@@ -42,23 +46,83 @@ def test_oa_refs_keeps_openalex_order_as_rank(net, http):
     net.route("/works?", oa_list([oa_work("W3"), oa_work("W1")]))
     out = prov.oa_refs(http, oa_work("W9", refs=["W1", "W2", "W3"]))
     assert {w.pid: w.rank for w in out.works} == {"W1": 1, "W3": 3}
+    assert out.more is False
     assert any("1 reference IDs returned no record" in n for n in out.notes)
 
 
-def test_oa_refs_failure_midway_is_partial(net, http):
+def test_oa_refs_failure_midway_is_partial(net, http, monkeypatch):
     calls = {"n": 0}
 
     def transport(req, timeout):
         calls["n"] += 1
         if calls["n"] == 1:
-            import json
             return 200, {}, json.dumps(oa_list([oa_work("W0")])).encode()
         return 429, {}, b""
-    import lit_net
-    lit_net.transport = transport
+    monkeypatch.setattr(lit_net, "transport", transport)
     out = prov.oa_refs(http, oa_work("W9", refs=[f"W{i}" for i in range(100)]))
     assert out.status == "partial" and out.reason == "HTTP 429" and out.fetched == 1
     assert any("not hydrated" in n for n in out.notes)
+
+
+def test_oa_refs_missing_records_are_not_a_further_page(net, http):
+    net.route("/works?", oa_list([oa_work("W1")]))
+    out = prov.oa_refs(http, oa_work("W9", refs=["W1", "W2"]))
+    assert out.more is False and out.reported_total == 2
+    assert any("1 reference IDs returned no record" in n for n in out.notes)
+
+
+def test_list_404_is_failed_not_not_found(net, http):
+    net.route("/works?", status=404)
+    out = prov.oa_search(http, "q", None)
+    assert (out.status, out.reason) == ("failed", "HTTP 404")
+    out = prov.oa_cites(http, oa_work("W1"), "cited", None)
+    assert (out.status, out.reason) == ("failed", "HTTP 404")
+    out = prov.oa_refs(http, oa_work("W9", refs=["W1"]))
+    assert (out.status, out.reason) == ("failed", "HTTP 404")
+    net.routes.clear()
+    net.route("/paper/search", status=404)
+    net.route("/citations", status=404)
+    assert prov.ss_search(http, "q", None).reason == "HTTP 404"
+    out = prov.ss_relations(http, ss_paper("seed1", cited=3), "citations")
+    assert (out.status, out.reason) == ("failed", "HTTP 404")
+
+
+def test_seed_404_stays_not_found(net, http):
+    net.route("/works/doi:", status=404)
+    net.route("api.semanticscholar.org", status=404)
+    with pytest.raises(lit_net.NotFound):
+        prov.oa_get_work(http, "10.1000/x")
+    with pytest.raises(lit_net.NotFound):
+        prov.ss_get_paper(http, parse_seed("2408.08054"))
+
+
+def test_ss_missing_data_is_failed_unless_zero_hits(net, http):
+    net.route("/paper/search", {})
+    net.route("/citations", {})
+    for out in (prov.ss_search(http, "q", None), prov.ss_relations(http, ss_paper("s1"), "citations")):
+        assert (out.status, out.reason) == ("failed", "unexpected response")
+    net.routes.clear()
+    net.route("/paper/search", {"total": 0, "offset": 0})
+    out = prov.ss_search(http, "q", None)
+    assert (out.status, out.fetched, out.reported_total, out.more) == ("ok", 0, 0, False)
+
+
+def test_malformed_elements_are_failed_outcomes(net, http):
+    for body in ({"meta": [], "results": []}, {"meta": {}, "results": ["x"]}):
+        net.routes.clear()
+        net.route("/works?", body)
+        out = prov.oa_search(http, "q", None)
+        assert (out.status, out.reason) == ("failed", "unexpected response")
+    net.routes.clear()
+    net.route("/paper/search", {"data": ["x"], "total": 1})
+    assert prov.ss_search(http, "q", None).reason == "unexpected response"
+    net.routes.clear()
+    net.route("/citations", {"data": [None]})
+    assert prov.ss_relations(http, ss_paper("s1"), "citations").reason == "unexpected response"
+    seed = oa_work("W9")
+    seed["referenced_works"] = "https://openalex.org/W1"
+    out = prov.oa_refs(http, seed)
+    assert (out.status, out.reason) == ("failed", "unexpected response")
 
 
 def test_ss_search_params_and_more(net, http):

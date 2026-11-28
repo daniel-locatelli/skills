@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -49,7 +50,7 @@ def test_json_output_round_trips(tmp_path):
 
 def test_cli_entry_point_runs(tmp_path):
     path = tmp_path / "cli.json"
-    proc = subprocess.run([sys.executable, "run.py", "--surface", "monge", "--agents", "60",
+    proc = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "run.py"), "--surface", "monge", "--agents", "60",
                            "--seed", "hex", "--no-timber", "--json", str(path)],
                           capture_output=True, text=True)
     assert proc.returncode == 0, proc.stderr

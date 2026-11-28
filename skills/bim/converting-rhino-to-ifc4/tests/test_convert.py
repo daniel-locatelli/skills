@@ -92,7 +92,7 @@ def test_no_storeys_by_default(model3dm, tmp_path):
     out = tmp_path / "x.ifc"
     code, doc = run("convert", model3dm, write_mapping(tmp_path), "-o", out)
     assert code == 0 and doc["storeys"] == []
-    assert ifcopenshell.open(str(out)).by_type("IfcBuildingStorey") == ()
+    assert len(ifcopenshell.open(str(out)).by_type("IfcBuildingStorey")) == 0
 
 
 def test_colours(ifc):
@@ -106,7 +106,7 @@ def test_colours(ifc):
 
 def test_anonymous_header(ifc):
     f, _ = ifc
-    assert f.by_type("IfcOwnerHistory") == () and f.by_type("IfcPerson") == ()
+    assert len(f.by_type("IfcOwnerHistory")) == 0 and len(f.by_type("IfcPerson")) == 0
     assert f.header.file_name.author == ("",)
     assert f.header.file_name.originating_system == "rhino2ifc"
 

@@ -46,7 +46,7 @@ All under `skills/research/searching-literature/`:
 | `tests/conftest.py` | `sys.path`, `FakeNet` router, fake clock, `http` fixture |
 | `tests/builders.py` | Small builders for OpenAlex / Semantic Scholar JSON shaped like the real responses |
 | `tests/fixtures/` | Real responses recorded keyless (Task 3) |
-| `tests/test_*.py` | One test file per module, plus `test_cli.py`, `test_live.py` |
+| `tests/test_*.py` | One test file per module, plus `test_cli.py`, `test_lit_live.py` |
 | `evals/README.md`, `evals/results/` | Manual eval cases and dated results |
 
 Repo-level files touched in Task 12: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `README.md`, `skills/research/README.md`, `CHANGELOG.md`.
@@ -2901,7 +2901,7 @@ git commit -m "feat(searching-literature): markdown table output" -m "Co-Authore
 ### Task 11: Live tests and a first real run
 
 **Files:**
-- Create: `skills/research/searching-literature/tests/test_live.py`
+- Create: `skills/research/searching-literature/tests/test_lit_live.py`
 - Test: same file.
 
 **Interfaces:**
@@ -2909,7 +2909,7 @@ git commit -m "feat(searching-literature): markdown table output" -m "Co-Authore
 
 - [ ] **Step 1: Write the live tests**
 
-`tests/test_live.py`:
+`tests/test_lit_live.py`:
 
 ```python
 """Real APIs. Schema and statuses only: rankings and graphs change. Run with LIT_LIVE=1."""
@@ -2970,7 +2970,7 @@ def test_published_text2bim(capsys):
 
 - [ ] **Step 2: Run the live tests**
 
-Run: `LIT_LIVE=1 .venv/Scripts/python -m pytest skills/research/searching-literature/tests/test_live.py -v`
+Run: `LIT_LIVE=1 .venv/Scripts/python -m pytest skills/research/searching-literature/tests/test_lit_live.py -v`
 Expected: 4 PASS. Semantic Scholar may be `refused` without a key; that is a valid status, not a failure. If a test fails on a real response shape, fix the mapper, add a fixture for that shape to `tests/fixtures/` (recorded keyless with curl as in Task 3) and a deterministic test for it, then rerun.
 
 - [ ] **Step 3: Run the whole suite and one table by hand**
@@ -2984,7 +2984,7 @@ Expected: a table, a `Providers:` line, and the note. Read it: titles look like 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add skills/research/searching-literature/tests/test_live.py
+git add skills/research/searching-literature/tests/test_lit_live.py
 git commit -m "test(searching-literature): opt-in live tests" -m "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 ```
 
@@ -3199,7 +3199,7 @@ run time. No claim about a discipline is made until its case has been run.
 
 ## Zotero (opt-in, your own library)
 
-    LIT_ZOTERO_LIVE=1 LIT_ZOTERO_IDS="<doi or arXiv id>,<...>" python -m pytest skills/research/searching-literature/tests/test_live.py -k zotero
+    LIT_ZOTERO_LIVE=1 LIT_ZOTERO_IDS="<doi or arXiv id>,<...>" python -m pytest skills/research/searching-literature/tests/test_lit_live.py -k zotero
 
 Pass identifiers you know are in your library; the test adds one made-up DOI
 and expects `present` for yours, `not_found` for it.
@@ -3230,7 +3230,7 @@ except LookupFailed as e:
 print(f"\nrequests: {http.requests}, seconds: {time.monotonic() - start:.1f}")
 ```
 
-- [ ] **Step 3: Add the opt-in Zotero live test to `tests/test_live.py`**
+- [ ] **Step 3: Add the opt-in Zotero live test to `tests/test_lit_live.py`**
 
 ```python
 @pytest.mark.skipif(os.environ.get("LIT_ZOTERO_LIVE") != "1", reason="set LIT_ZOTERO_LIVE=1 and LIT_ZOTERO_IDS")
@@ -3254,7 +3254,7 @@ Run each case with `--table`, then write `evals/results/<YYYY-MM-DD>.md` with, p
 - [ ] **Step 5: Commit**
 
 ```bash
-git add skills/research/searching-literature/evals/README.md skills/research/searching-literature/evals/run_case.py skills/research/searching-literature/evals/results skills/research/searching-literature/tests/test_live.py
+git add skills/research/searching-literature/evals/README.md skills/research/searching-literature/evals/run_case.py skills/research/searching-literature/evals/results skills/research/searching-literature/tests/test_lit_live.py
 git commit -m "test(searching-literature): manual evals and first results" -m "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 ```
 

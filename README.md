@@ -58,6 +58,7 @@ All skills are **model-invoked**: the agent reaches for them automatically when 
 ### Research
 
 - **[citing-sources](./skills/research/citing-sources/SKILL.md)** — Look up every citation before writing it, in any task: Zotero and librarian first, then `scripts/cite.py` (stdlib Python) over Crossref, arXiv and OpenAlex, then web search for books, standards and RFCs. Fields and link are copied from the record; every citation is linked. After each lookup the first author's other works within a year are listed, because same-author, same-year papers are the ones that get merged into a citation that does not exist.
+- **[searching-literature](./skills/research/searching-literature/SKILL.md)** — Find papers instead of guessing them: keyword search, what a paper cites and what cites it, and whether an arXiv preprint was published, across OpenAlex and Semantic Scholar via `scripts/lit.py` (stdlib Python). Duplicates merge only on shared identifiers or a strict title-author-year match; each row says whether it is already in your Zotero. Every answer states what it could not establish — `unknown`, `partial`, `incomplete` — instead of guessing.
 
 ## Install
 

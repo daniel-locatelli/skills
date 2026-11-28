@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.0 — 2026-11-28
+
+New `searching-literature` in `skills/research/`: literature discovery across OpenAlex and Semantic Scholar. `scripts/lit.py` (stdlib) runs keyword search with reciprocal rank fusion, one-hop references and citations (`refs`, `cites --sort cited|recent`, `snowball`), and `published`, which confirms a preprint's version of record only on the OpenAlex location that carries that DOI. Dedup merges on shared identifiers first, then only on equal titles with the same first author within a year; conflicting identifiers never merge. Every result carries per-provider status, `partial`, `incomplete` and the `--limit` cut, so a failed lookup is never reported as a negative. Optional Zotero presence check through using-zotero, which never starts Zotero. Keys (`OPENALEX_API_KEY`, `SEMANTIC_SCHOLAR_API_KEY`) travel in headers only.
+
 ## 1.13.0 — 2026-11-16
 
 `using-zotero` reads Meristema Reading's reading overview and writes its queue. `scripts/reading_list.py` ports the read state and the queue rule and passes every shared fixture (`zotero-meristema-reading/fixtures`). `zot.py reading-list --queue --steps steps.json [--replace]` writes My Library's queue (tag `meristema-reading-queue`; its folder then holds exactly the steps). New read verb `zot.py reading-overview`: every list with its steps, read states, next up and source lists, the queue and any duplicate queue notes. Read state is never written.

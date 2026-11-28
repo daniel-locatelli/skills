@@ -60,7 +60,8 @@ def test_zotero_presence_for_user_supplied_ids():
     from lit_ids import parse_seed
     z, reason = lit_zotero.Zotero.connect()
     assert reason is None, reason
-    for raw in [s for s in os.environ.get("LIT_ZOTERO_IDS", "").split(",") if s.strip()]:
-        seed = parse_seed(raw.strip())
-        assert z.lookup([seed.doi] if seed.doi else [], seed.arxiv)["status"] == "present", raw
+    ids = [s.strip() for s in os.environ.get("LIT_ZOTERO_IDS", "").split(",") if s.strip()]
+    for i, raw in enumerate(ids, 1):
+        seed = parse_seed(raw)
+        assert z.lookup([seed.doi] if seed.doi else [], seed.arxiv)["status"] == "present", f"identifier {i} of {len(ids)} not present"
     assert z.lookup(["10.0000/made-up-searching-literature-test"], None) == {"status": "not_found"}

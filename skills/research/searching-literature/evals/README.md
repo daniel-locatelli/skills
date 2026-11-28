@@ -18,7 +18,7 @@ Citations below were looked up with `citing-sources` (`cite.py`) on 2026-11-28.
    Language Models for IFC-Based Building Information Modeling. arXiv.
    https://arxiv.org/abs/2606.20146.
 2. `search "LLM-designed libraries for agents"` — should find Orlanski, G.
-   et al. (2026). Can Agents Design Libraries for Agents?. arXiv.
+   et al. (2026). Can Agents Design Libraries for Agents? arXiv.
    https://arxiv.org/abs/2609.36730.
 3. `search "DSL vs Python for LLM code generation"` — should find Mazrouei,
    S. K. S. A. (2025). Anka: A Domain-Specific Language for Reliable LLM Code
@@ -41,7 +41,7 @@ Citations below were looked up with `citing-sources` (`cite.py`) on 2026-11-28.
    provider carried the rows.
 7. Outside engineering and CS: `search "sleep deprivation working memory meta-analysis" --limit 10`;
    a relevant hit is Lim, J. & Dinges, D. F. (2010). A meta-analysis of the
-   impact of short-term sleep deprivation on cognitive variables..
+   impact of short-term sleep deprivation on cognitive variables.
    Psychological Bulletin 136, 375-389. https://doi.org/10.1037/a0018883.
 
 Without API keys both providers rate-limit anonymous searches (HTTP 429), so a

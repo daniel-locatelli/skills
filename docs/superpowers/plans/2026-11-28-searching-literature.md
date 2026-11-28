@@ -778,10 +778,10 @@ def test_real_semantic_scholar_text2bim_record():
 
 
 def test_openalex_collects_dois_from_all_locations():
-    w = from_openalex(oa_work("W1", doi="10.1/journal", locations=[
-        oa_loc("10.1/journal"), oa_loc("10.5281/zenodo.9", "repository", "submittedVersion"),
+    w = from_openalex(oa_work("W1", doi="10.1234/journal", locations=[
+        oa_loc("10.1234/journal"), oa_loc("10.5281/zenodo.9999", "repository", "submittedVersion"),
         oa_loc("10.48550/arXiv.2401.00001", "repository", "submittedVersion")]), 3)
-    assert w.dois == ("10.1/journal", "10.5281/zenodo.9")
+    assert w.dois == ("10.1234/journal", "10.5281/zenodo.9999")
     assert w.arxiv == "2401.00001"
 
 
@@ -953,8 +953,8 @@ def keys(rows):
 
 
 def test_shared_doi_merges_across_providers():
-    rows, warnings = dedup([W("openalex", "W1", dois=["10.1/a"], cited=5),
-                            W("semantic_scholar", "s1", dois=["10.1/a"], cited=9)])
+    rows, warnings = dedup([W("openalex", "W1", dois=["10.1234/a"], cited=5),
+                            W("semantic_scholar", "s1", dois=["10.1234/a"], cited=9)])
     assert len(rows) == 1 and warnings == []
     v = rows[0].view()
     assert v["cited_by"] == 9 and v["citation_counts"] == {"openalex": 5, "semantic_scholar": 9}
@@ -962,16 +962,16 @@ def test_shared_doi_merges_across_providers():
 
 
 def test_arxiv_merges_openalex_merged_work_with_preprint_record():
-    rows, _ = dedup([W("openalex", "W1", dois=["10.1/journal"], arxiv="2401.00001"),
+    rows, _ = dedup([W("openalex", "W1", dois=["10.1234/journal"], arxiv="2401.00001"),
                      W("semantic_scholar", "s1", arxiv="2401.00001")])
     assert len(rows) == 1
-    assert rows[0].view()["ids"] == {"dois": ["10.1/journal"], "arxiv": "2401.00001",
+    assert rows[0].view()["ids"] == {"dois": ["10.1234/journal"], "arxiv": "2401.00001",
                                      "openalex": ["W1"], "semantic_scholar": ["s1"]}
-    assert rows[0].link == "https://doi.org/10.1/journal"
+    assert rows[0].link == "https://doi.org/10.1234/journal"
 
 
 def test_same_title_different_dois_stay_apart():
-    rows, _ = dedup([W("openalex", "W1", dois=["10.1/a"]), W("semantic_scholar", "s1", dois=["10.1/b"])])
+    rows, _ = dedup([W("openalex", "W1", dois=["10.1234/a"]), W("semantic_scholar", "s1", dois=["10.1234/b"])])
     assert len(rows) == 2
 
 
@@ -998,33 +998,33 @@ def test_initials_or_institution_never_title_merge():
 
 
 def test_chain_cannot_build_an_inconsistent_group():
-    a = W("openalex", "W1", dois=["10.1/a"])
+    a = W("openalex", "W1", dois=["10.1234/a"])
     b = W("semantic_scholar", "s1")                 # matches A and C by title
-    c = W("semantic_scholar", "s2", dois=["10.1/c"])
+    c = W("semantic_scholar", "s2", dois=["10.1234/c"])
     rows, _ = dedup([a, b, c])
     assert not any({"openalex:W1", "semantic_scholar:s2"} <= {w.ref for w in r.works} for r in rows)
 
 
 def test_identifier_pass_binds_before_title_pass():
-    a = W("openalex", "W1", dois=["10.1/a"])                      # B matches A only by title
+    a = W("openalex", "W1", dois=["10.1234/a"])                      # B matches A only by title
     b = W("semantic_scholar", "s1", author="Ada Lovelace", arxiv="2401.00009")
-    c = W("semantic_scholar", "s2", title="Another Title Entirely Here Today", dois=["10.1/c"], arxiv="2401.00009")
+    c = W("semantic_scholar", "s2", title="Another Title Entirely Here Today", dois=["10.1234/c"], arxiv="2401.00009")
     rows, _ = dedup([a, b, c])
     assert ["semantic_scholar:s1", "semantic_scholar:s2"] in keys(rows)   # joined C by arXiv ID
 
 
 def test_shared_doi_with_conflicting_arxiv_ids_stays_apart_with_warning():
-    a = W("openalex", "W1", dois=["10.1/p"], arxiv="2401.00001")
-    b = W("semantic_scholar", "s1", dois=["10.1/p"], arxiv="2401.00002")
+    a = W("openalex", "W1", dois=["10.1234/p"], arxiv="2401.00001")
+    b = W("semantic_scholar", "s1", dois=["10.1234/p"], arxiv="2401.00002")
     rows, warnings = dedup([a, b])
     assert len(rows) == 2
     assert len({r.row_key for r in rows}) == 2
-    assert {r.canonical_key for r in rows} == {"doi:10.1/p"}
-    assert warnings == ["openalex:W1 and semantic_scholar:s1 share doi:10.1/p but conflict; kept apart"]
+    assert {r.canonical_key for r in rows} == {"doi:10.1234/p"}
+    assert warnings == ["openalex:W1 and semantic_scholar:s1 share doi:10.1234/p but conflict; kept apart"]
 
 
 def test_output_does_not_depend_on_input_order():
-    works = [W("openalex", "W1", dois=["10.1/a"], cited=3), W("semantic_scholar", "s1", dois=["10.1/a"]),
+    works = [W("openalex", "W1", dois=["10.1234/a"], cited=3), W("semantic_scholar", "s1", dois=["10.1234/a"]),
              W("openalex", "W2", title="Other Work About Concrete Shells", cited=7),
              W("semantic_scholar", "s2", title="Other Work About Concrete Shells", author="Ada Lovelace")]
     first = [r.view() for r in dedup(works)[0]]
@@ -1035,9 +1035,9 @@ def test_output_does_not_depend_on_input_order():
 
 
 def test_metadata_precedence_and_counts_with_several_records_per_provider():
-    rows, _ = dedup([W("openalex", "W9", title="Title Nine Of This Paper", dois=["10.1/x"], cited=25),
-                     W("openalex", "W2", title=None, dois=["10.1/x"], cited=40, year=None),
-                     W("semantic_scholar", "s1", title="Semantic Title Of This Paper", dois=["10.1/x"], cited=31)])
+    rows, _ = dedup([W("openalex", "W9", title="Title Nine Of This Paper", dois=["10.1234/x"], cited=25),
+                     W("openalex", "W2", title=None, dois=["10.1234/x"], cited=40, year=None),
+                     W("semantic_scholar", "s1", title="Semantic Title Of This Paper", dois=["10.1234/x"], cited=31)])
     v = rows[0].view()
     assert v["title"] == "Title Nine Of This Paper"   # W2 sorts first but has no title
     assert v["year"] == 2024
@@ -1063,9 +1063,9 @@ def test_view_has_every_key():
 
 def test_conflict_rule():
     assert conflict(W("openalex", "a", arxiv="1"), W("openalex", "b", arxiv="2"))
-    assert conflict(W("openalex", "a", dois=["10.1/a"]), W("openalex", "b", dois=["10.1/b"]))
-    assert not conflict(W("openalex", "a", dois=["10.1/a", "10.1/b"]), W("openalex", "b", dois=["10.1/b"]))
-    assert not conflict(W("openalex", "a", dois=["10.1/a"]), W("openalex", "b"))
+    assert conflict(W("openalex", "a", dois=["10.1234/a"]), W("openalex", "b", dois=["10.1234/b"]))
+    assert not conflict(W("openalex", "a", dois=["10.1234/a", "10.1234/b"]), W("openalex", "b", dois=["10.1234/b"]))
+    assert not conflict(W("openalex", "a", dois=["10.1234/a"]), W("openalex", "b"))
 ```
 
 - [ ] **Step 2: Run to verify failure**
@@ -1749,8 +1749,8 @@ def use(monkeypatch, zot):
 
 
 def test_doi_hit_is_present(monkeypatch):
-    use(monkeypatch, fake_zot({"10.1/a": "ABCD1234"}))
-    r = row(["10.1/a"])
+    use(monkeypatch, fake_zot({"10.1234/a": "ABCD1234"}))
+    r = row(["10.1234/a"])
     enrich([r], True)
     assert r.zotero == {"status": "present", "key": "ABCD1234"}
 
@@ -1765,7 +1765,7 @@ def test_arxiv_doi_then_search(monkeypatch):
 
 def test_no_match_is_not_found(monkeypatch):
     use(monkeypatch, fake_zot())
-    r = row(["10.1/zzz"], "2401.00001")
+    r = row(["10.1234/zzz"], "2401.00001")
     enrich([r], True)
     assert r.zotero == {"status": "not_found"}
 
@@ -1778,14 +1778,14 @@ def test_row_without_identifiers_is_skipped(monkeypatch):
 
 
 def test_disabled_is_skipped():
-    r = row(["10.1/a"])
+    r = row(["10.1234/a"])
     enrich([r], False)
     assert r.zotero == {"status": "skipped", "reason": "--no-zotero"}
 
 
 def test_missing_or_incompatible_zot_is_unavailable(monkeypatch):
     use(monkeypatch, None)
-    r = row(["10.1/a"])
+    r = row(["10.1234/a"])
     enrich([r], True)
     assert r.zotero == {"status": "unavailable", "reason": "using-zotero not installed"}
     use(monkeypatch, types.SimpleNamespace(load_config=dict))
@@ -1795,7 +1795,7 @@ def test_missing_or_incompatible_zot_is_unavailable(monkeypatch):
 
 def test_failure_midway_marks_that_row_and_later_rows(monkeypatch):
     use(monkeypatch, fake_zot(fail_after=2))
-    rows = [row([f"10.1/{i}"]) for i in range(4)]
+    rows = [row([f"10.1234/{i}"]) for i in range(4)]
     enrich(rows, True)
     assert [r.zotero["status"] for r in rows] == ["not_found", "not_found", "unavailable", "unavailable"]
 
@@ -2025,20 +2025,20 @@ def run(net, clock, monkeypatch, capsys):
 
 def seed_routes(net, oa=True, ss=True):
     if oa:
-        net.route(OA_SEED, oa_work("W100", doi="10.1/seed", arxiv="2408.08054", refs=["W1", "W2"]))
+        net.route(OA_SEED, oa_work("W100", doi="10.1234/seed", arxiv="2408.08054", refs=["W1", "W2"]))
     if ss:
         net.route(SS_SEED + "?", ss_paper("seedss", arxiv="2408.08054", cited=2, refs=2))
 
 
 def test_search_merges_and_ranks(net, run):
-    net.route("api.openalex.org/works?", oa_list([oa_work("W1", doi="10.1/a", title="Alpha Beta Gamma Delta"),
-                                                   oa_work("W2", doi="10.1/b", title="Other Paper On Timber")]))
-    net.route("/paper/search", ss_list([ss_paper("s1", doi="10.1/a", title="Alpha Beta Gamma Delta")], total=1))
+    net.route("api.openalex.org/works?", oa_list([oa_work("W1", doi="10.1234/a", title="Alpha Beta Gamma Delta"),
+                                                   oa_work("W2", doi="10.1234/b", title="Other Paper On Timber")]))
+    net.route("/paper/search", ss_list([ss_paper("s1", doi="10.1234/a", title="Alpha Beta Gamma Delta")], total=1))
     code, out, _ = run("search", "alpha beta")
     assert code == 0
     assert out["schema_version"] == 1 and out["command"] == "search" and out["seed"] is None
     assert out["query"] == "alpha beta"
-    assert [r["ids"]["dois"] for r in out["results"]] == [["10.1/a"], ["10.1/b"]]
+    assert [r["ids"]["dois"] for r in out["results"]] == [["10.1234/a"], ["10.1234/b"]]
     assert out["results"][0]["sources"] == ["openalex", "semantic_scholar"]
     assert out["partial"] is False and out["cut"] == {"value": False, "kept": 2, "before_cut": 2}
     assert out["note"] == lit.NOTE
@@ -2069,14 +2069,14 @@ def test_search_both_failing_exits_1(net, run):
 
 def test_cites_resolves_seed_and_reports_counts(net, run):
     seed_routes(net)
-    net.route("filter=cites", oa_list([oa_work("W7", doi="10.1/c", cited=4)], count=1))
-    net.route("/citations", ss_list([ss_paper("c1", doi="10.1/c", cited=6),
-                                     ss_paper("c2", doi="10.1/d", cited=1)], key="citingPaper"))
+    net.route("filter=cites", oa_list([oa_work("W7", doi="10.1234/c", cited=4)], count=1))
+    net.route("/citations", ss_list([ss_paper("c1", doi="10.1234/c", cited=6),
+                                     ss_paper("c2", doi="10.1234/d", cited=1)], key="citingPaper"))
     code, out, _ = run("cites", "2408.08054", "--limit", "1")
     assert code == 0 and out["command"] == "cites" and out["query"] is None
     assert out["seed"]["input"] == "2408.08054"
     assert out["seed"]["resolved_by"] == ["openalex", "semantic_scholar"]
-    assert out["seed"]["ids"]["arxiv"] == "2408.08054" and out["seed"]["ids"]["dois"] == ["10.1/seed"]
+    assert out["seed"]["ids"]["arxiv"] == "2408.08054" and out["seed"]["ids"]["dois"] == ["10.1234/seed"]
     assert out["results"][0]["cited_by"] == 6
     assert out["cut"] == {"value": True, "kept": 1, "before_cut": 2}
     assert out["incomplete"]["value"] is False
@@ -2120,15 +2120,15 @@ def test_partial_then_year_filter_to_zero_stays_success(net, run):
 
 def test_refs_uses_openalex_hydration_and_semantic_scholar_references(net, run):
     seed_routes(net)
-    net.route("ids.openalex", oa_list([oa_work("W1", doi="10.1/r1"), oa_work("W2", doi="10.1/r2")]))
-    net.route("/references", ss_list([ss_paper("r1", doi="10.1/r1")], key="citedPaper"))
+    net.route("ids.openalex", oa_list([oa_work("W1", doi="10.1234/r1"), oa_work("W2", doi="10.1234/r2")]))
+    net.route("/references", ss_list([ss_paper("r1", doi="10.1234/r1")], key="citedPaper"))
     code, out, _ = run("refs", "2408.08054")
     assert code == 0 and out["command"] == "refs" and len(out["results"]) == 2
 
 
 def test_snowball_branches_carry_status(net, run):
     seed_routes(net)
-    net.route("ids.openalex", oa_list([oa_work("W1", doi="10.1/r1")]))
+    net.route("ids.openalex", oa_list([oa_work("W1", doi="10.1234/r1")]))
     net.route("/references", ss_list([], key="citedPaper"))
     net.route("filter=cites", status=429).route("/citations", status=429)
     code, out, _ = run("snowball", "2408.08054")
@@ -2156,7 +2156,7 @@ def test_cites_recent_sort_goes_to_openalex(net, run):
 
 
 def test_zotero_state_present_in_every_row(net, run, monkeypatch):
-    net.route("api.openalex.org/works?", oa_list([oa_work("W1", doi="10.1/a")]))
+    net.route("api.openalex.org/works?", oa_list([oa_work("W1", doi="10.1234/a")]))
     net.route("/paper/search", ss_list([]))
     code, out, _ = run("search", "q", "--no-zotero")
     assert out["results"][0]["zotero"] == {"status": "skipped", "reason": "--no-zotero"}
@@ -2500,30 +2500,30 @@ def routes(net, arxiv=None, oa=None, ss=None, extra=()):
 
 
 def test_confirmed_journal_version(net, http):
-    work = oa_work("W1", doi="10.1/j", arxiv="2401.00001", locations=[oa_loc("10.1/j"), preprint_loc()])
+    work = oa_work("W1", doi="10.1234/j", arxiv="2401.00001", locations=[oa_loc("10.1234/j"), preprint_loc()])
     routes(net, oa=work, ss=ss_paper("s", arxiv="2401.00001"))
     out = pub.run(http, SEED)
     assert out["status"] == "published"
-    assert out["candidates"] == [{"doi": "10.1/j", "named_by": ["openalex"], "state": "confirmed", "reason": None,
+    assert out["candidates"] == [{"doi": "10.1234/j", "named_by": ["openalex"], "state": "confirmed", "reason": None,
                                   "venue": "Journal of Tests", "year": 2024, "source_type": "journal",
                                   "version": "publishedVersion"}]
 
 
 @pytest.mark.parametrize("loc,state", [
-    (oa_loc("10.1/j", "journal", "acceptedVersion"), "rejected"),
-    (oa_loc("10.1/j", "repository", "publishedVersion"), "rejected"),
-    (oa_loc("10.1/j", "journal", None), "unverified"),
-    (oa_loc("10.1/j", None, "publishedVersion"), "unverified"),
+    (oa_loc("10.1234/j", "journal", "acceptedVersion"), "rejected"),
+    (oa_loc("10.1234/j", "repository", "publishedVersion"), "rejected"),
+    (oa_loc("10.1234/j", "journal", None), "unverified"),
+    (oa_loc("10.1234/j", None, "publishedVersion"), "unverified"),
 ])
 def test_location_predicate(loc, state):
-    assert pub.judge(oa_work("W1", locations=[loc]), "10.1/j")["state"] == state
+    assert pub.judge(oa_work("W1", locations=[loc]), "10.1234/j")["state"] == state
 
 
 def test_evidence_from_another_location_never_confirms():
-    work = oa_work("W1", locations=[oa_loc("10.5281/zenodo.1", "repository", "publishedVersion"), oa_loc("10.1/j")])
+    work = oa_work("W1", locations=[oa_loc("10.5281/zenodo.1", "repository", "publishedVersion"), oa_loc("10.1234/j")])
     assert pub.judge(work, "10.5281/zenodo.1")["state"] == "rejected"
-    assert pub.judge(work, "10.1/j")["state"] == "confirmed"
-    assert pub.judge(work, "10.9/none")["state"] == "unverified"
+    assert pub.judge(work, "10.1234/j")["state"] == "confirmed"
+    assert pub.judge(work, "10.9999/none")["state"] == "unverified"
 
 
 def test_only_zenodo_doi_is_not_found(net, http):
@@ -2537,19 +2537,19 @@ def test_only_zenodo_doi_is_not_found(net, http):
 
 def test_semantic_scholar_candidate_is_looked_up_at_openalex(net, http):
     routes(net, oa=oa_work("W1", arxiv="2401.00001", locations=[preprint_loc()]),
-           ss=ss_paper("s", arxiv="2401.00001", doi="10.2/conf", types=["Conference"]),
-           extra=[("/works/doi:10.2/conf", oa_work("W2", locations=[oa_loc("10.2/conf", "conference")]), 200)])
+           ss=ss_paper("s", arxiv="2401.00001", doi="10.2222/conf", types=["Conference"]),
+           extra=[("/works/doi:10.2222/conf", oa_work("W2", locations=[oa_loc("10.2222/conf", "conference")]), 200)])
     out = pub.run(http, SEED)
     assert out["status"] == "published"
     assert out["candidates"][0]["named_by"] == ["semantic_scholar"]
 
 
 def test_candidate_not_indexed_is_unverified_and_unknown(net, http):
-    routes(net, arxiv=arxiv_feed("10.3/ghost"), oa=oa_work("W1", arxiv="2401.00001", locations=[preprint_loc()]),
+    routes(net, arxiv=arxiv_feed("10.3333/ghost"), oa=oa_work("W1", arxiv="2401.00001", locations=[preprint_loc()]),
            ss=ss_paper("s", arxiv="2401.00001"))
     out = pub.run(http, SEED)
     assert out["status"] == "unknown"
-    assert out["candidates"][0] == {"doi": "10.3/ghost", "named_by": ["arxiv"], "state": "unverified",
+    assert out["candidates"][0] == {"doi": "10.3333/ghost", "named_by": ["arxiv"], "state": "unverified",
                                     "reason": "not indexed by OpenAlex", "venue": None, "year": None,
                                     "source_type": None, "version": None}
 
@@ -2563,12 +2563,12 @@ def test_source_failure_without_evidence_is_unknown(net, http):
 
 
 def test_two_confirmed_versions_warn(net, http):
-    work = oa_work("W1", arxiv="2401.00001", locations=[oa_loc("10.1/j"), oa_loc("10.2/c", "conference"),
+    work = oa_work("W1", arxiv="2401.00001", locations=[oa_loc("10.1234/j"), oa_loc("10.2222/c", "conference"),
                                                        preprint_loc()])
     routes(net, oa=work, ss=ss_paper("s", arxiv="2401.00001"))
     out = pub.run(http, SEED)
     assert out["status"] == "published" and len(out["candidates"]) == 2
-    assert out["warnings"] == ["several versions of record: 10.1/j, 10.2/c"]
+    assert out["warnings"] == ["several versions of record: 10.1234/j, 10.2222/c"]
 
 
 def test_unknown_everywhere_raises(net, http):
@@ -2585,7 +2585,7 @@ def test_cli_published_rejects_journal_doi(net, clock, monkeypatch, capsys):
 
 def test_cli_published_envelope(net, clock, monkeypatch, capsys):
     monkeypatch.setattr(lit, "make_http", lambda: lit.Http(lit.Budget(clock=clock), sleep=clock.sleep))
-    work = oa_work("W1", doi="10.1/j", arxiv="2401.00001", locations=[oa_loc("10.1/j"), preprint_loc()])
+    work = oa_work("W1", doi="10.1234/j", arxiv="2401.00001", locations=[oa_loc("10.1234/j"), preprint_loc()])
     routes(net, oa=work, ss=ss_paper("s", arxiv="2401.00001"))
     assert lit.main(["published", "https://arxiv.org/abs/2401.00001v2"]) == 0
     out = json.loads(capsys.readouterr().out)
@@ -2765,7 +2765,7 @@ git commit -m "feat(searching-literature): published, confirming candidates on t
 ```python
 from lit_render import cell, render
 
-ROW = {"title": "A | B\nC", "first_author": None, "year": 2024, "venue": "V", "link": "https://doi.org/10.1/a",
+ROW = {"title": "A | B\nC", "first_author": None, "year": 2024, "venue": "V", "link": "https://doi.org/10.1234/a",
        "cited_by": 3, "sources": ["openalex"], "zotero": {"status": "present", "key": "ABCD1234"},
        "ids": {}, "citation_counts": {}}
 
@@ -2791,7 +2791,7 @@ def test_list_table_has_rows_status_and_warnings():
     text = render(out)
     lines = text.splitlines()
     assert lines[0].startswith("| # | Title | First author |")
-    assert "| 1 | A \\| B C | — | 2024 | V | 3 | https://doi.org/10.1/a | ABCD1234 | openalex |" in lines
+    assert "| 1 | A \\| B C | — | 2024 | V | 3 | https://doi.org/10.1234/a | ABCD1234 | openalex |" in lines
     assert "Providers: openalex ok, semantic_scholar refused (HTTP 429)" in lines
     assert "Incomplete: openalex: 9 reported, 1 fetched" in lines
     assert "Cut: kept 1 of 4" in lines
@@ -2810,11 +2810,11 @@ def test_published_table():
     out = {"command": "published", "status": "unknown", "warnings": [], "note": "N",
            "sources": {"arxiv": {"status": "ok"}, "openalex": {"status": "ok"},
                        "semantic_scholar": {"status": "refused", "reason": "HTTP 429"}},
-           "candidates": [{"doi": "10.1/j", "named_by": ["arxiv"], "state": "unverified", "reason": "no version",
+           "candidates": [{"doi": "10.1234/j", "named_by": ["arxiv"], "state": "unverified", "reason": "no version",
                            "venue": None, "year": None, "source_type": "journal", "version": None}]}
     lines = render(out).splitlines()
     assert lines[0] == "Status: unknown"
-    assert "| 10.1/j | unverified | — | — | journal | — | arxiv | no version |" in lines
+    assert "| 10.1234/j | unverified | — | — | journal | — | arxiv | no version |" in lines
 ```
 
 - [ ] **Step 2: Run to verify failure**

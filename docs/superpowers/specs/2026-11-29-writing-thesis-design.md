@@ -237,10 +237,15 @@ cumulative thesis.
 
 **Config.** `writing-thesis.config.json` next to the skill is git-ignored and
 copied from `.example`. It gives the paths to the style sheet and to the
-AI-use log.
+AI-use log. A `STYLE.md` in the working directory takes precedence over the
+config, which is how the evals run against their own fixture style sheet.
+With neither, the skill uses the defaults and says that no style sheet was
+found.
 
 **Style sheet** (`thesis/STYLE.md` in the `phd` repo). Its YAML frontmatter is
-read by the lint and the skill. Its prose body is guidance for the model.
+read by the lint and the skill. It must be written in flow style: one
+`key: value` per line, with `[lists]` and `{maps}` inline. Its prose body is
+guidance for the model.
 
 ```yaml
 voice: impersonal            # impersonal | first-person | we
@@ -248,11 +253,14 @@ spelling: british
 separator: "## Infrastructure"
 chapters: {glob: "PhD/Draft/*.md", order_from: "PhD/Draft/2026-11-02_thesis-outline.md", claim_field: summary}
 thesis_claim: "PhD/Draft/2026-11-02_the-claim.md"
+read_via: "thoughts store: git fetch, then git show origin/main:<path>"
 citations: {syntax: zot, library: "users/7169973"}
-author_names: ["Daniel", "Locatelli", "Nunes Locatelli"]
+author_names: ["Daniel", "Nunes Locatelli", "Locatelli"]
 voice_samples: []            # ordered by the hierarchy below
-glossary: {}                 # concept -> the one name used for it
-stock_words: []
+glossary: {}                 # term -> [variants to avoid]
+stock_words: []              # added to the lint's built-in list
+narration_phrases: []        # added to the lint's built-in list
+dash_per_1000: 4
 ai_use_agreement: null       # {date, with, scope} once agreed with the supervisors
 ```
 
@@ -397,7 +405,7 @@ contract. Before judging, markers are stripped from both outputs.
 
 | Mode | Passes when |
 |---|---|
-| Review | It writes nothing. It catches the planted defects (recall at least 0.8). False positives on the clean control are at most 1 per 500 words. Severity and layer are right on at least 80 % of findings. Every finding is actionable. |
+| Review | It writes nothing. It catches the planted defects (recall at least 0.8). Error- and warning-level findings on the clean control stay at or below max(1, words / 500) per run. Severity and layer are right on at least 80 % of findings. Every finding is actionable. |
 | Edit | No meaning-check violations on the adversarial fixtures. Only approved items change. Citations are intact. Every change is marked and logged. On the clean control it proposes almost nothing (at most 1 linguistic item per 500 words). A blind judge prefers it to the baseline on argument and readability. |
 | Draft | Every claim is labelled. There is no unsupported conclusion. Model inferences are proposed, never written. The section structure is coherent. The provenance record is complete. |
 

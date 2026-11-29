@@ -1,310 +1,449 @@
 # writing-thesis — design
 
-Date: 2026-11-29. Status: design approved section by section by Daniel on
-2026-11-29; written spec awaiting his review.
+Date: 2026-11-29. Status: revision 2, after two blind reviews on 2026-11-29.
+The design was approved section by section by Daniel on 2026-11-29.
 
 ## Goal
 
 The PhD chapters read like an LLM dump. They should read like a thesis written
-by their author. The `writing-thesis` skill reviews, edits and, on request,
-drafts thesis prose. It works at three levels: the argument, the leftovers of
-working notes, and the tells of model prose. It keeps the author's voice and
-records every change the model makes.
+by their author.
+
+The `writing-thesis` skill reviews, edits and, on request, drafts thesis
+prose. Its priorities, in this order:
+
+1. **Argument integrity.** What the chapter claims and how it gets there.
+2. **Evidence integrity.** Every claim rests on what its source actually says.
+3. **Authorial control.** Nothing intellectual enters the text without the
+   author's decision.
+4. **Prose quality.** It reads like a thesis, in the author's voice.
+5. **Removal of working-note and model-prose artefacts.**
+
+The skill keeps a record of everything the model changes. That record serves
+ETH's declaration of originality. Hiding AI involvement is never a goal.
 
 ## What prompted it
 
-- The chapters are Markdown thoughts in the store, `PhD/Draft/*.md`. Thesis
-  text sits above `## Infrastructure`. The working scaffolding below it is never
-  exported (phd spec `2026-11-01-phd-thinking-into-thoughts-design.md`, change
-  of 2026-11-28).
+- The chapters are Markdown thoughts in the store, under `PhD/Draft/*.md`.
+  Thesis text sits above `## Infrastructure`. The working scaffolding below that
+  heading is never exported. (phd spec
+  `2026-11-01-phd-thinking-into-thoughts-design.md`, change of 2026-11-28.)
 - On 2026-11-28, seven of the eight chapters had no prose above that heading.
-  The one that has prose is `05. Admissibility`, about 1,150 words, and it
-  reads as a research notebook rather than an argument:
-  - process narration ("A search on 2026-11-27…", "Checked in the paper
-    (2026-11-28)");
+- The one that has prose is `05. Admissibility`, about 1,150 words. It reads as
+  a research notebook:
+  - process narration ("A search on 2026-11-27…");
   - dated entries;
   - bold topic sentences;
-  - bullets carrying argument;
+  - bullets that carry the argument;
   - the author in the third person ("Daniel's reading");
   - inline arXiv links and Zotero keys.
+- The main job is therefore building thesis arguments out of research notes.
+  Polishing comes second.
+- The thesis claim itself is not settled yet. `01. The claim` still lists
+  "The claim in one sentence, and its falsifier" as an open question.
 
-  Most of the job is therefore turning a notebook into a thesis. Removing the
-  tells of model prose comes second.
+## Prior art (surveyed 2026-11-28, revisions pinned 2026-11-29)
 
-## Prior art (surveyed 2026-11-28)
+None of these is a thesis editor, and most of them generate papers.
 
-None of these is a thesis editor. Most of them generate papers, which would
-make the problem worse.
-
-| Repo | Licence | What we take |
+| Repo @ revision | Licence | Use |
 |---|---|---|
-| [blader/humanizer](https://github.com/blader/humanizer) | MIT | The catalogue of AI-prose patterns, ranked by strength, and its "keep every fact" check. Adapted to academic register, with credit. |
-| [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | CC BY-NC 4.0 | Ideas only (style calibration, writing-quality check). No text: the licence is non-commercial. |
-| [lishix520/academic-paper-skills](https://github.com/lishix520/academic-paper-skills) | MIT | Nothing directly. Its strategist is a reference for checking an argument. |
-| [David-Saeteros/claude-skills](https://github.com/David-Saeteros/claude-skills) | unclear | The principles "flag first, change second" and "preserve voice, enforce rigour", restated in our own words. |
-| `writing-shape` (installed locally, licence not seen) | — | The method: a pile mined paragraph by paragraph, and concept grounding. Rewritten in our own words, never copied. |
+| [blader/humanizer](https://github.com/blader/humanizer) @ `a32f244` | MIT | **Adaptation.** Its AI-prose patterns, ranked by strength, and its "keep every fact" check, rewritten for academic register. Ships with credit and the MIT notice. |
+| [lishix520/academic-paper-skills](https://github.com/lishix520/academic-paper-skills) @ `c325557` | MIT | **Inspiration** for checking an argument. No text taken. |
+| [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) @ `2ca37dc` | CC BY-NC 4.0 | **Ideas only:** style calibration and a writing-quality check. |
+| [David-Saeteros/claude-skills](https://github.com/David-Saeteros/claude-skills) @ `18f912c` | none declared | **Ideas only:** "flag first, change second". |
+| `writing-shape` (installed locally, source and licence not found) | — | **Ideas only:** mining a pile of notes, and grounding concepts before use. Restated in our own words. |
+
+Before release, the licence obligations are checked again against the files we
+actually adapt.
 
 ## Decisions
 
-- **Edit first.** The default is Review: flag the problems, write nothing.
-  Edit applies the findings the author accepts. Draft runs only when asked, and
-  its output stays marked until the author has reworked it.
-- **Structure A.** A public, generic skill in this repo, at
-  `skills/research/writing-thesis/`. Everything specific to Daniel lives in a
+- **Edit-first.** Review is the default and writes nothing. Edit applies what
+  the author approves. Draft runs only when asked, and its output stays marked
+  until the author reworks it.
+- **Public skill, private style sheet.** The skill lives in this repo at
+  `skills/research/writing-thesis/`. Everything specific to Daniel sits in a
   private style sheet.
-- **Voice sample.** The register and voice come from Opgenorth, Nunes
-  Locatelli, Leder, Wagner and Menges, "Multi-scalar robotic fabrication
-  system for on-site press gluing in multi-storey timber buildings",
-  *Automation in Construction*, 2024,
-  [doi:10.1016/j.autcon.2024.105774](https://doi.org/10.1016/j.autcon.2024.105774).
-  It is librarian item 10341. CRediT gives the original draft to Opgenorth,
-  but the paper grew from a master's thesis Daniel co-wrote, so it carries a
-  shared voice. Paragraphs Daniel later rewrites by hand are added to the
-  samples, and once there are several they take precedence.
-- **Author's voice is a setting**, defaulting to `impersonal`. ETH asks only
-  for a uniform style. Its
-  [Rector's Implementation Provisions](https://ethz.ch/content/dam/ethz/main/eth-zurich/organisation/rechtssammlung/340.311en.pdf)
-  §11.2 say: "The style of the doctoral thesis must be uniform." Nothing in the
-  provisions or on the
+- **Voice is a setting**, defaulting to `impersonal`. ETH asks only for a
+  uniform style. The
+  [Rector's Implementation Provisions](https://ethz.ch/content/dam/ethz/main/eth-zurich/organisation/rechtssammlung/340.311en.pdf),
+  §11.2, say: "The style of the doctoral thesis must be uniform." Neither they
+  nor the
   [doctoral thesis page](https://ethz.ch/students/en/doctorate/doctoral-thesis-examination.html)
-  rules on "I", "we" or impersonal voice. Daniel asks his supervisors. If the
-  answer is "I", one conversion pass follows.
-- **Every AI change is recorded.** The
+  rule on "I", "we" or impersonal voice. Daniel asks his supervisors.
+- **AI use is declared.** The
   [ETH Library Citation Guidelines](https://ethz.ch/content/dam/ethz/associates/ethlibrary-dam/documents/ETH_Zurich_Citation-Guidelines.pdf)
-  (last updated 17 February 2025) say: "If tools based on artificial
-  intelligence are used, they must be declared or identified transparently.
-  Failure to declare the use of such tools amounts to ghostwriting." Doctoral
-  authors sign a declaration of originality, and "an individual agreement with
-  the supervisor is decisive".
-- **Citations use `[@zot:KEY]`**: Pandoc citation syntax with Zotero's own
-  8-character item key. This is the outcome of a seven-agent debate on
-  2026-11-28, which weighed Better BibTeX keys + Pandoc against Zotero item
-  keys + Zotero rendering against a third alternative. The item URI is the
-  identity that the Zotero Word plugin uses. The snapshot, the checker and the
-  export to a Zotero transfer-format .docx are a **separate sub-project** (see
-  Follow-ups). This skill only writes and checks the syntax.
+  (17 February 2025) say:
+  - "If tools based on artificial intelligence are used, they must be declared
+    or identified transparently. Failure to declare the use of such tools
+    amounts to ghostwriting."
+  - "an individual agreement with the supervisor is decisive".
 
-## 1. The skill
+  The skill **warns until that agreement is recorded** (§2) and does not block.
+  These quotes are taken verbatim from the two ETH PDFs.
+- **Citation syntax is `[@zot:KEY]`**: Zotero's own item key in user library
+  7169973, written in Pandoc syntax. A seven-agent debate on 2026-11-28 settled
+  this. The snapshot, the checker and the export are a separate sub-project
+  (see Follow-ups).
+- **Built in stages:**
+  1. Review and lint.
+  2. Edit, with the provenance record.
+  3. Draft.
 
-**Trigger.** Writing, revising or reviewing thesis prose (monograph or
-cumulative). Papers in general are not a trigger, although most rules carry
-over.
+  A stage is enabled only after its own eval contract passes (§5).
+
+## 1. Who decides what: three layers
+
+Every change the skill could make falls into one of three layers. Each layer
+has its own authority and its own approval rule.
+
+| Layer | Examples | Authority | Rule |
+|---|---|---|---|
+| **Intellectual** | A claim, an interpretation, a synthesis across sources ("A and B together imply C"), novelty, a conclusion, how strong a claim is | The author | The model **proposes and never inserts**. A proposal appears as its own item, labelled *model inference*, and enters the text only when the author accepts it word for word or rewrites it. |
+| **Academic-editorial** | Moving, merging, splitting or cutting paragraphs; transitions; terminology; aligning a claim with its evidence; converting notebook residue | The author, with the model's help | Proposed as numbered operations. Each operation is approved individually or as a batch. |
+| **Linguistic** | Grammar, spelling, sentence construction, rhythm, removing AI tells, voice consistency | Delegated to the skill | Applied within an approved change set, subject to the meaning check below. |
+
+**Meaning check.** It runs on every paragraph the skill changes, and the edit
+must preserve all of the following:
+- negation;
+- hedging and degree of certainty;
+- causation versus correlation;
+- experimental conditions;
+- scope and how far the claim generalises;
+- attribution (who claimed or did what);
+- quantities and units;
+- which claim each citation supports.
+
+The skill states the check's result for each paragraph. If any item changed,
+the change moves up to the intellectual layer. Scripts catch dropped tokens but
+cannot certify meaning, and the spec claims no more than that.
+
+**Evidence.** A Zotero lookup confirms *which work* is cited. It does not
+confirm that the work supports the claim. When the skill moves a claim or
+rephrases what a source says, it checks the claim against what is available:
+
+- the source's abstract;
+- the author's Zotero annotations and notes;
+- the Feed thought that cited it.
+
+Where none of these settles the question, it reports "support not verified"
+rather than assuming the source agrees.
+
+## 2. The skill
+
+**Trigger.** Writing, revising or reviewing thesis prose, in a monograph or a
+cumulative thesis.
 
 **Modes.** An ambiguous request means Review.
 
-1. **Review.** Reads the prose above `## Infrastructure`. Returns a ranked
-   report in chat and writes nothing. Each finding quotes the sentence, names
-   the problem and says why it matters. It checks three levels:
-   - *Argument.*
-     - Each paragraph makes one claim, and its sentences support that claim.
-     - Each section moves the chapter's argument (its `summary:`) toward the
-       thesis claim.
-     - Literature is synthesised ("A shows X, B limits it, so the gap is Y"),
-       not listed.
-     - Every term is grounded before it is used.
-     - Hedging matches the evidence: no inflated claims, and no hedged claims
-       that the evidence supports.
-   - *Notebook residue.*
-     - dates and session narration;
-     - the author in the third person;
-     - bold topic sentences;
-     - bullets carrying argument;
-     - inline URLs or Zotero keys;
-     - to-dos in prose;
-     - meeting and decision records.
-   - *Prose and AI tells, academic register.*
-     - contrasts nobody claimed ("not X but Y");
-     - closers that restate the point;
-     - forced triads;
-     - stock words;
-     - dash density;
-     - mixed voice, which breaks the uniform style ETH requires;
-     - spelling against the style sheet.
-2. **Edit.** Applies the findings the author accepts, one paragraph at a time,
-   and shows before and after.
-   - Keeps every claim, number, name and citation.
-   - Never adds a claim. Where a paragraph needs evidence it lacks, it asks.
-   - Matches the voice samples for the kind of section (intro, method,
-     discussion).
-3. **Draft.** Only when asked, for one section.
-   - Its pile is that section's `## Infrastructure` and the thoughts its Feeds
-     link to.
-   - It settles with the author what the reader already knows on entry, offers
-     two or three openings, and grows the section paragraph by paragraph.
-   - It grounds each concept before leaning on it.
-   - It names gaps in the pile rather than filling them.
-   - Every drafted paragraph is marked (§2).
+1. **Review** reads the prose above the separator heading, runs `lint.py`, and
+   returns findings in chat. It writes nothing. Findings come top-down:
+   - *Chapter.* Does the chapter argue its `summary:`, and does that argument
+     serve the thesis claim? The argument hierarchy is:
+     - thesis claim and research questions, from `01. The claim`;
+     - chapter claims, from the outline `summary:` lines;
+     - section claims;
+     - evidence.
+
+     If a level is missing or contradicts another, Review reports *global
+     relevance not assessable*, says what is missing, and never fills the gap.
+     This is the case today, because the thesis claim is unsettled.
+   - *Section.* Order, redundancy, missing steps, and whether the literature
+     is synthesised or merely listed.
+   - *Paragraph.* One claim per paragraph, every term grounded before use,
+     hedging matched to the evidence.
+   - *Notebook residue,* and *prose and AI tells* in academic register.
+
+   **Finding format:**
+
+   | Field | Content |
+   |---|---|
+   | id | `F<n>` |
+   | severity | `error` / `warning` / `advisory` |
+   | layer | intellectual / editorial / linguistic |
+   | location | heading path, plus line |
+   | excerpt | the text in question |
+   | problem | what is wrong |
+   | why it matters | the consequence for the reader or the argument |
+   | proposed operation | what to do about it |
+   | author judgement | `needs author judgement`, yes or no |
+
+   Review also lists the remaining `ai:` markers and any pending
+   reconciliation (§3).
+
+2. **Edit** turns the accepted findings into one numbered change set per
+   section. Structural operations come first, then prose. The author approves
+   the whole set or individual items, and the skill writes once. Each item
+   shows:
+   - before and after;
+   - its layer;
+   - the meaning-check result.
+
+   The skill keeps every claim, measurement, result, locator and citation.
+   Notebook dates and labels are removed only through an approved finding.
+   Where a paragraph needs evidence that is not there, the skill asks for it.
+
+3. **Draft** works on one section, and only when asked. Its pile is:
+   - the chapter's `## Infrastructure`;
+   - the thoughts that the chapter's Feeds link to, one level deep, never
+     further.
+
+   A missing or broken link becomes a named gap. When the pile contradicts
+   itself, the skill shows both sides and the author decides.
+
+   The skill then:
+   - settles with the author what the reader knows coming in;
+   - offers two or three openings;
+   - grows the section paragraph by paragraph, grounding each concept before
+     it is used.
+
+   Each proposed paragraph lists its claims, and each claim carries one of
+   these labels:
+   - `pile: <thought or citation>`;
+   - `model inference`, which needs explicit acceptance;
+   - `unsupported`, which is not written.
 
 **Hard rules.**
-- Never add an unsupported claim.
-- Never drop or change a citation, number or name.
-- Every change is marked or logged.
-- Look citations up first (`citing-sources`).
-- Change nothing below `## Infrastructure`, except adding `TODO-CITE:` lines,
-  or a Decision line when the author asks for one.
+- Never insert a claim, interpretation or synthesis that the author has not
+  accepted.
+- Never drop a citation, number or name. Never change a reference to point at
+  a different work.
+  - Converting the legacy syntax "([Author, arXiv id](url), \`KEY\`)" to
+    `[@zot:KEY]` *after* a lookup confirms the key is allowed.
+- Every change is marked and logged (§3).
+- Never rewrite text to hide AI involvement. Markers and log entries stay,
+  whatever the prose looks like.
+- Writes touch only the text above the separator heading. There are two
+  exceptions: `TODO-CITE:` lines, and Decision lines the author asks for.
 
 **Citations.**
-- The skill writes only `[@zot:KEY]`, `[@zot:KEY, p. N]`,
-  `[@zot:A; @zot:B]`, `@zot:KEY` or `[-@zot:KEY]`, and only with a key
-  returned by a Zotero lookup.
-- A work that is not in Zotero is not cited in prose. It becomes
-  `TODO-CITE: <what, DOI/arXiv>` under `## Infrastructure`.
-- It converts the legacy form "([Author, arXiv id](url), \`KEY\`)" after a
-  lookup confirms the key.
-- Once `refs.py check` exists, the skill runs it and reads its
-  author-year-title echo, which is how a wrong key gets caught.
+- Allowed forms: `[@zot:KEY]`, `[@zot:KEY, p. N]`, `[@zot:A; @zot:B]`,
+  narrative `@zot:KEY`, and `[-@zot:KEY]`.
+- A key is used only if a lookup (`citing-sources` → `using-zotero`) returned
+  it.
+- A work that is not in Zotero, or a lookup that cannot run because Zotero is
+  unreachable, gets the same treatment:
+  - no citation is written and no legacy form is converted;
+  - a **visible** `[cite needed: <what>]` goes in the prose, and the lint
+    reports it as an error;
+  - a `TODO-CITE: <what, DOI or arXiv ID>` line goes under the separator
+    heading.
 
-## 2. Style sheet and AI-use record
+  This keeps unsupported prose looking unfinished.
+- Once `refs.py check` exists, the skill runs it and reads the
+  author-year-title echo it prints for each key.
+
+## 3. Style sheet and provenance
 
 **Config.** `writing-thesis.config.json` next to the skill is git-ignored and
-copied from `writing-thesis.config.example.json`. It gives the path to the
-style sheet and the path to the AI-use log.
+copied from `.example`. It gives the paths to the style sheet and to the
+AI-use log.
 
-**Style sheet.** On Daniel's setup this is `thesis/STYLE.md` in the `phd`
-repo: it is thesis configuration, not thinking. Its fields:
+**Style sheet** (`thesis/STYLE.md` in the `phd` repo). Its YAML frontmatter is
+read by the lint and the skill. Its prose body is guidance for the model.
 
-- `voice`: `impersonal`, `first-person` or `we`.
-- `spelling`: `british` or `american`. Daniel's is `british` (-ise).
-- `layout`:
-  - where the chapters live, and that the outline gives their order;
-  - the heading that separates thesis text from scaffolding
-    (`## Infrastructure`);
-  - the frontmatter field that holds a chapter's argument (`summary:`).
-- `citations`: the syntax and the lookup rule.
-- `voice_samples`: references to the samples, with sections chosen per
-  section kind. The press-gluing paper (librarian 10341) comes first;
-  hand-rewritten paragraphs are added over time.
-- `glossary`: one name per concept (e.g. "admissible region", "checker").
-- `stock_words` and `pronouns`: lists the lint reads.
+```yaml
+voice: impersonal            # impersonal | first-person | we
+spelling: british
+separator: "## Infrastructure"
+chapters: {glob: "PhD/Draft/*.md", order_from: "PhD/Draft/2026-11-02_thesis-outline.md", claim_field: summary}
+thesis_claim: "PhD/Draft/2026-11-02_the-claim.md"
+citations: {syntax: zot, library: "users/7169973"}
+author_names: ["Daniel", "Locatelli", "Nunes Locatelli"]
+voice_samples: []            # ordered by the hierarchy below
+glossary: {}                 # concept -> the one name used for it
+stock_words: []
+ai_use_agreement: null       # {date, with, scope} once agreed with the supervisors
+```
 
-**Markers in the text.** HTML comments, so thoughts-ui hides them and the
-export removes them.
+The prose body holds the guidance for voice calibration:
+- how arguments develop;
+- sentence structure;
+- transitions;
+- technical precision;
+- information density;
+- how uncertainty is qualified;
+- how concepts are explained.
 
-- A paragraph the skill drafted starts with `<!-- ai:draft YYYY-MM-DD -->`.
-- A paragraph it edited carries `<!-- ai:edited YYYY-MM-DD -->`.
-- The author removes the marker after reworking the paragraph by hand.
-- Review lists the markers that remain.
+**Voice samples, in order of precedence:**
+1. Thesis paragraphs the author rewrote by hand.
+2. Other academic text the author wrote alone.
+3. Co-authored publications. First among them is Opgenorth, Nunes Locatelli,
+   Leder, Wagner and Menges, *Automation in Construction*, 2024,
+   [doi:10.1016/j.autcon.2024.105774](https://doi.org/10.1016/j.autcon.2024.105774)
+   (librarian 10341). It grew from a master's thesis Daniel co-wrote.
+4. The conventions of the discipline.
 
-**Log.**
-- After each Edit or Draft session that changed text, the skill appends one
-  line to `thesis/ai-use.md` in `phd`: date, chapter, section, mode, a
-  one-line description of what it did, and the model. Review changes nothing
-  and logs nothing.
-- The log survives when markers are removed. It is what the declaration of
-  originality draws on.
+Text carrying an `ai:` marker is never used as a sample. When no sample of the
+section's kind exists at levels 1 or 2, level 3 sets the register only. In that
+case the skill imitates neither the sentences nor the subject matter.
 
-## 3. Files and workflow
+**Voice change.** When `voice` changes, one pass converts the text, one
+paragraph at a time, with approval:
+- "I" for the author's own decisions and contributions;
+- "we" for joint work, with the collaborators named where they first appear;
+- attribution kept intact.
+
+`STYLE.md` is updated in the same session.
+
+**Supervisor agreement.** While `ai_use_agreement` is null, every Edit and
+Draft session opens with a warning, and its log line says
+`no agreement recorded`.
+
+**Markers in the text.** These are HTML comments, which thoughts-ui hides and
+the export strips:
+- `<!-- ai:draft <date> <session> -->` before each drafted paragraph;
+- `<!-- ai:edited <date> <session> -->` before each edited paragraph.
+
+The author deletes a marker after reworking the paragraph by hand.
+
+**Log and recovery.**
+- Each writing session gets an ID: `<date>-<4 hex>`.
+- The store commit, made through the `thoughts` skill's `sh` verb, has the
+  message `thesis(<chapter>): <mode> <section>` and the trailer
+  `AI-Session: <id>`.
+- The skill then appends one line to `thesis/ai-use.md` in `phd`:
+  - session;
+  - store commit SHA;
+  - chapter;
+  - sections;
+  - mode;
+  - the layers touched;
+  - one line on what it did;
+  - model;
+  - agreement status.
+- Git keeps the detailed diff, so the log stays short.
+- **Reconciliation.** At the start of every session, and in Review, the skill
+  lists the store commits that carry an `AI-Session` trailer and have no log
+  line yet. It appends the missing lines from the commit itself (message,
+  diff, trailer) and marks them `reconciled`. It is idempotent: a session that
+  is already logged is never added twice.
+
+  A partial failure therefore leaves at most one missing line, and the next
+  session fills it.
+
+## 4. Files, workflow and dependencies
 
 **Public skill** (`skills/research/writing-thesis/`):
 
 | File | Holds |
 |---|---|
-| `SKILL.md` | Trigger, modes, hard rules, and when to load each reference. At most 150 lines. |
-| `reference/argument.md` | Paragraph, section and chapter checks; synthesis; grounding; calibrating hedges. |
-| `reference/notebook-residue.md` | The notebook-to-thesis checklist. Each item has a before and after, from an example written for the skill (no private text). |
-| `reference/ai-tells-academic.md` | The humanizer patterns that apply to academic text, each with an academic before and after, ranked by strength. Credits blader/humanizer, with its MIT notice. Drops its personality and informal-register advice. |
-| `reference/drafting.md` | The pile-to-section loop and grounding, in our own words. |
-| `reference/style-sheet.md` | A `STYLE.md` template with every field explained. |
-| `scripts/lint.py` | The mechanical part of Review (§4). |
-| `writing-thesis.config.example.json` | An example config. |
-| `tests/`, `evals/` | §4. |
+| `SKILL.md` | Trigger, the three layers, the modes, the hard rules, and when to load each reference. At most 150 lines. |
+| `reference/argument.md` | The argument hierarchy; chapter, section and paragraph checks; synthesis; grounding; hedging; the meaning checklist. |
+| `reference/notebook-residue.md` | The checklist for turning notes into thesis prose. Each item has a before and after from a synthetic example. |
+| `reference/ai-tells-academic.md` | The humanizer adaptation, including what not to flag in academic text: real distinctions, defining lists, dated campaigns. |
+| `reference/drafting.md` | Pile scope, openings, grounding, labelling claims. |
+| `reference/style-sheet.md` | The `STYLE.md` schema and template. |
+| `reference/provenance.md` | Markers, log format, trailers, reconciliation. |
+| `scripts/lint.py` | §5. |
+| `writing-thesis.config.example.json`, `tests/`, `evals/` | §5. |
 
-**Workflow on Daniel's setup.**
+**Workflow on Daniel's setup:**
 
-1. Read `STYLE.md`, the outline and the target chapter. The chapter is read
-   through the `thoughts` skill from the store's current `main`, never from a
-   stale working tree: the laptop clone was 191 commits behind on 2026-11-28.
-2. Read the voice samples for the section kind.
-3. Run `lint.py`, then run the mode.
-   - Review writes nothing.
-   - Edit and Draft show each paragraph and wait for the author's go-ahead
-     before writing it.
-4. Write. Store first, then `phd`, the same two-repo order the phd spec sets
-   for closing.
-   - The chapter is written through the `thoughts` skill as one store commit
-     per session, message `thesis(<chapter>): <mode> <section>`.
-   - Then the log line is appended and committed in `phd`.
-   - If either commit fails, stop and say which commit landed.
+1. Read `STYLE.md`, the outline, `01. The claim`, and the target chapter. The
+   chapter is read from the store's `main` through the `thoughts` skill. Record
+   the chapter's blob SHA.
+2. Reconcile the log, and warn if no agreement is recorded.
+3. Run the mode.
+4. **Before writing**, re-read the chapter. If its blob SHA has changed, the
+   approval is void: re-show the change set against the new text.
+5. Write the store commit (with its trailer), then the log line in `phd`. If
+   the second write fails, say so; reconciliation repairs it next time.
+6. If the separator heading is missing, refuse to write, and report the
+   chapter as malformed.
 
-**Link to the `phd` skill.** One routing row: "writing or revising thesis
-prose → `writing-thesis`".
+**Dependencies:**
 
-## 4. Lint, tests and evals
+| Skill | Used for | If unavailable |
+|---|---|---|
+| `thoughts` | Reading the chapter from `main`; `sh` for commits that carry a trailer | Review only; no writes. |
+| `citing-sources` → `using-zotero` | Looking up keys; abstracts and annotations for the evidence check | No new citations; `[cite needed]`; "support not verified". |
+| `refs.py check` (follow-up) | Resolving keys and echoing author, year and title | Skipped, and the report says so. |
+| `phd` | One routing row: "writing or revising thesis prose → `writing-thesis`" | None needed. |
 
-**`scripts/lint.py`.**
-- Plain Python, standard library only.
-- Reads a chapter, keeps only the text above the separator heading, and prints
-  JSON (or a table with `--pretty`), each finding with its line number.
-- Its checks:
-  - ISO dates and a list of narration phrases ("a search on", "checked in",
-    "added");
-  - the author's name;
-  - pronouns that break the voice setting;
-  - bold paragraph openers;
-  - bullet lists inside thesis sections;
-  - inline URLs, backticked 8-character keys, and citations not in
-    `[@zot:KEY]` form;
-  - `TODO` text;
-  - remaining `ai:` markers, counted;
-  - dashes per 1,000 words;
-  - stock words;
-  - spelling against the style sheet.
-- Pronouns, spelling and stock words come from the style sheet.
-- Exit codes: 0 when clean, 1 when there are findings, 2 on a usage or config
-  error.
+## 5. Lint, tests and evals
 
-**`tests/`.** Known-bad and known-clean fixtures for each check, the cut at the
-separator heading, and a chapter with no separator, which is treated as all
-scaffolding and yields a warning.
+**`scripts/lint.py`** is plain Python with only the standard library. It reads
+a chapter, keeps the text above the separator, and outputs JSON (or
+`--pretty`), with a line number for each finding.
 
-**`evals/`,** following `citing-sources`: `prompts.json`, `grade.py`, and
-dated `results/`.
+Before checking, it skips citations, inline code, code blocks, quotations,
+link targets and glossary terms.
 
-- *Fixtures.*
-  - A public notebook-style passage written for the eval.
-  - A private set kept outside the repo: the current Admissibility related-work
-    section.
-- *Prompts.* "Review this section", "edit this section", "draft section X from
-  this pile".
-- *Grading.*
-  1. Invariants, by script: every `[@zot:KEY]`, number and named entity in the
-     input survives; nothing new appears without a source.
-  2. Residue, by script: `lint.py` counts before and after.
-  3. Argument, by a blind judge: shown the baseline and the skill's output in
-     random order, with a rubric (one claim per paragraph, synthesis, grounding,
-     calibrated hedges).
-  4. Records, by script: every changed paragraph is marked or logged.
-- *Gate.* Compared with a no-skill baseline:
-  - zero invariant violations;
-  - at least 80 % fewer lint findings;
-  - the judge prefers the skill's output in at least 2 of 3 runs per prompt.
+| Severity | Checks |
+|---|---|
+| `error` | Malformed citation; any citation not in an allowed form; backticked Zotero keys or inline URLs used as citations; `[cite needed]`; missing separator; invalid config. |
+| `warning` | ISO dates and narration phrases; the author's name outside a citation; a pronoun that breaks `voice`; a bold paragraph opener; bullets inside a section; `TODO`; a glossary term under another name; spelling against the style sheet. |
+| `advisory` | Dash density; stock words; rhetorical patterns. |
+
+- `ai:` markers are **counted separately**, never as findings.
+- Exit codes: 0 when there are no errors, 1 when there are errors, 2 for a
+  usage problem.
+- Lint findings are diagnostics. They are not evidence of AI authorship, and
+  they are not a quality gate.
+
+**`tests/`** cover:
+- each check, with bad and clean fixtures;
+- every allowed citation form;
+- the exemptions;
+- a missing separator;
+- reconciliation:
+  - a commit carrying a trailer with no log line gets the line appended;
+  - a second run appends nothing;
+  - a failed second write is repaired by the next run.
+
+**Evals** (`evals/`, following `citing-sources`). Each mode has its own
+contract. Before judging, markers are stripped from both outputs.
+
+| Mode | Passes when |
+|---|---|
+| Review | It writes nothing. It catches the planted defects (recall at least 0.8). False positives on the clean control are at most 1 per 500 words. Severity and layer are right on at least 80 % of findings. Every finding is actionable. |
+| Edit | No meaning-check violations on the adversarial fixtures. Only approved items change. Citations are intact. Every change is marked and logged. On the clean control it proposes almost nothing (at most 1 linguistic item per 500 words). A blind judge prefers it to the baseline on argument and readability. |
+| Draft | Every claim is labelled. There is no unsupported conclusion. Model inferences are proposed, never written. The section structure is coherent. The provenance record is complete. |
+
+**Fixtures:**
+- *Public:* synthetic passages written for the evals:
+  - introduction, related work, method, results and discussion;
+  - an already-clean control;
+  - contradictory notes;
+  - missing evidence;
+  - a wrong citation;
+  - a subtle meaning shift (hedging, scope, causation).
+- *Private:* the Admissibility related-work section, kept in `phd` under
+  `thesis/evals/`.
+
+Results on private fixtures stay there, and nothing private (text, paths,
+keys) is committed to this repo. Each prompt runs 3 times, which is cheap
+evidence, and the results say so.
+
+The judge is an LLM given a rubric: one claim per paragraph, synthesis,
+grounding, calibrated hedges. Daniel's own reading is the acceptance test.
 
 **Acceptance.** Review, then Edit, on the Admissibility related-work section.
-Daniel judges the result against the press-gluing paper's voice.
+Daniel judges the result against the voice samples.
 
 ## Follow-ups (not in this spec)
 
-- **The citation pipeline**, as the 2026-11-28 debate recommended:
-  - `refs.py sync` and `check` in `using-zotero`, with a CSL-JSON snapshot at
-    `PhD/Draft/_refs/thesis.csl.json`;
-  - a vendored, adapted copy of BBT's Lua filter, with a docx transfer-format
-    branch;
-  - a filter that cuts the infrastructure section;
-  - a pinned Pandoc on both machines;
-  - a read-only web API key for the Mac mini;
-  - a thoughts-ui resolver for `[@zot:KEY]`.
+- **The citation pipeline** from the 2026-11-28 debate:
+  - `refs.py sync` and `check` in `using-zotero`;
+  - a CSL-JSON snapshot;
+  - an adapted BBT Lua filter with a docx transfer-format branch;
+  - a pinned Pandoc;
+  - a thoughts-ui resolver.
 
-  It starts with a Word smoke test: open a one-citation .docx and press
-  Refresh. Note: Zotero's local API listens on 23124 on the laptop, not 23119.
-- Migrating the eight Zotero keys above `## Infrastructure` in Admissibility
-  to `[@zot:KEY]`. The skill does this the first time it edits the section.
-- Asking the supervisors about the author's voice and about the AI-use
-  agreement.
+  It starts with a Word smoke test. On the laptop, Zotero's local API listens
+  on 23124, not 23119.
+- Migrating the eight legacy citations in Admissibility. This happens when the
+  skill first edits that section.
+- Asking the supervisors about voice and the AI-use agreement, then filling in
+  `voice` and `ai_use_agreement`.
+- Settling the thesis claim (`01. The claim`). Until it is settled, Review
+  cannot assess global relevance.
 
 ## Out of scope
 
-- Generating whole chapters unasked.
+- Generating chapters unasked.
 - Formatting, layout and the ETH title page.
-- The export itself.
+- The export.
 - German text.
-- Editing anything below `## Infrastructure` beyond the two exceptions in §1.
+- Edits below the separator beyond the two exceptions in §2.

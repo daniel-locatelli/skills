@@ -20,7 +20,35 @@ Findings on the other fixtures that match no planted defect are listed, not
 penalised: they may be real. Three runs per prompt is thin evidence; results
 say so.
 
-## Running
+## Two sets
+
+- `fixtures/` + `defects.json` — the **development set**. Its first gate run
+  (2026-12-02, `runs/gate`) failed on labels and on the clean control, so its
+  results are known and it no longer decides anything. Six labels were changed
+  afterwards by the author's decision: sources listed without synthesis and
+  undefined terms are intellectual, unsupported sufficiency and non-sequiturs
+  are errors, one-line closers are editorial.
+- `holdout/` — the **gate set**: new chapters, the same kinds of defect, a
+  narrower clean control, the same thresholds. Written and committed before
+  any run on it. Once its results are known, a changed skill needs a new set.
+
+The holdout was written by the model that wrote the skill, knowing the first
+results. Findings are matched by the problem they report, not by quote: in the
+first run the quote matcher often scored a different finding on the same text.
+
+## Running the gate on the holdout
+
+From `evals/`:
+
+1. `FIXTURES=$PWD/holdout OUT=$PWD/runs/holdout-gate bash run.sh holdout-gate`
+2. `python -I extract.py table runs/holdout-gate results/holdout-gate-extraction.json`
+3. `python -I extract.py blind results/holdout-gate-extraction.json holdout/defects.json <scratch>/blind.json`
+4. A subagent that sees only `blind.json` writes
+   `results/holdout-gate-matches.json`: for each run and each defect, the index
+   of the one finding that reports that problem at that place, or `null`.
+5. `python -I grade.py results/holdout-gate-extraction.json --runs runs/holdout-gate --fixtures holdout --defects holdout/defects.json --matches results/holdout-gate-matches.json`
+
+## Running the development set
 
 1. **Baseline:** remove the `writing-thesis` junction from `~/.claude/skills`,
    confirm a fresh `claude -p "what skills do you have?"` does not list it,

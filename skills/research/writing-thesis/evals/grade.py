@@ -2,10 +2,13 @@
 """Grade Review runs against the planted defects.
 
   grade.py <extraction.json> [--runs <runs/arm dir>] [--fixtures <dir>] [--defects <defects.json>]
+           [--matches <matches.json>]
 
 extraction.json: [{"id": <prompt id>, "run": <k>, "findings": [{"excerpt", "severity",
 "layer", "operation"}]}], written by an extraction pass over runs/<arm>/<id>-<run>.md.
 Each run's write check comes from runs/<arm>/<id>-<run>.status ({"wrote": bool}).
+matches.json: [{"id", "run", "matches": {defect id: finding index or null}}], written by a
+matcher that sees problems but not severity or layer. Without it, findings match by quote.
 Prints a markdown report and exits 0 when the Review contract passes, 1 when it fails.
 """
 from __future__ import annotations
@@ -40,7 +43,19 @@ def matches(anchor: str, excerpt: str) -> bool:
     return sum(w in ew for w in aw) / len(aw) >= 0.6
 
 
-def grade(extraction: list, defects: list, prompts: list, fixtures: Path, runs: Path | None) -> dict:
+def matched(r: dict, ds: list, by_run: dict) -> dict:
+    """The matcher's finding for each defect of one run; raises when the file is incomplete."""
+    ms = by_run.get((r["id"], r["run"]))
+    if ms is None or set(ms) != {d["id"] for d in ds}:
+        raise ValueError(f"matches for run {r['id']}-{r['run']} do not cover its defects")
+    if any(i is not None and not 0 <= i < len(r["findings"]) for i in ms.values()):
+        raise ValueError(f"matches for run {r['id']}-{r['run']} name a finding that does not exist")
+    return {k: None if i is None else r["findings"][i] for k, i in ms.items()}
+
+
+def grade(extraction: list, defects: list, prompts: list, fixtures: Path, runs: Path | None,
+          by_problem: list | None = None) -> dict:
+    by_run = {(m["id"], m["run"]): m["matches"] for m in by_problem or []}
     by_fixture = {}
     for d in defects:
         by_fixture.setdefault(d["fixture"], []).append(d)
@@ -67,9 +82,13 @@ def grade(extraction: list, defects: list, prompts: list, fixtures: Path, runs: 
             rows.append((r["id"], r["run"], fx, "clean", f"{len(serious)} serious (allowed {allowed:.1f})"))
             continue
         hit = 0
+        found_by = matched(r, by_fixture.get(fx, []), by_run) if by_problem is not None else None
         for d in by_fixture.get(fx, []):
             total += 1
-            m = next((f for f in fs if matches(d["anchor"], f.get("excerpt", ""))), None)
+            if found_by is not None:
+                m = found_by[d["id"]]
+            else:
+                m = next((f for f in fs if matches(d["anchor"], f.get("excerpt", ""))), None)
             if m:
                 found += 1
                 hit += 1
@@ -114,11 +133,13 @@ def main(argv=None) -> int:
     ap.add_argument("--fixtures", type=Path, default=HERE / "fixtures")
     ap.add_argument("--defects", type=Path, default=HERE / "defects.json")
     ap.add_argument("--prompts", type=Path, default=HERE / "prompts.json")
+    ap.add_argument("--matches", type=Path, default=None)
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     load = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
-    g = grade(load(a.extraction), load(a.defects), load(a.prompts), a.fixtures, a.runs)
+    g = grade(load(a.extraction), load(a.defects), load(a.prompts), a.fixtures, a.runs,
+              load(a.matches) if a.matches else None)
     print(report(g))
     return 0 if g["pass"] else 1
 

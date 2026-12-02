@@ -20,8 +20,8 @@ if asked for them, say so and offer a Review instead.
 
 | Layer | What | Rule |
 |---|---|---|
-| intellectual | claims, interpretations, syntheses, conclusions, how strong a claim is | the author decides; the model only proposes |
-| editorial | order, merges, cuts, transitions, terminology, notebook residue, citation form | proposed as operations for the author to approve |
+| intellectual | claims, interpretations, syntheses (so also sources listed without one), conclusions, how strong a claim is, what an undefined term means | the author decides; the model only proposes |
+| editorial | order, merges, cuts (one-line closers too), transitions, consistent terminology, notebook residue, citation form | proposed as operations for the author to approve |
 | linguistic | wording, spelling, rhythm, AI tells, voice | delegated, within an approved change set |
 
 ## Before reviewing
@@ -61,8 +61,8 @@ authorship.
 
 **Severity.**
 - `error` — wrong or unsupported as it stands: a claim with no source or
-  stronger than its source, a contradiction, a non-sequitur in a conclusion,
-  a malformed or missing citation.
+  stronger than its source, a contradiction, a non-sequitur, sufficiency
+  resting on opinion, a malformed or missing citation.
 - `warning` — notebook residue, structural problems (two claims in a
   paragraph, a list instead of synthesis, an ungrounded term, redundancy),
   voice and spelling breaks.

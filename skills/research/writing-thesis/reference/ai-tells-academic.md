@@ -18,6 +18,7 @@ AI involvement is declared, whatever the prose looks like.
    → "The checker matters because designers trust a result they can test."
 2. **One-line closers.** "In short, the checker matters." A paragraph or
    section that ends by restating itself. End on the last substantive point.
+   The operation is a cut, so the layer is editorial.
 3. **Sayings that sound deep.** "At its core", "the real question is",
    "X is the language of Y". Replace with the specific claim.
 4. **Staged run-up.** "The answer is simple:", "Here is the key point:".

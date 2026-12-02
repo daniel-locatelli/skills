@@ -80,9 +80,24 @@ def test_malformed_semantic_scholar_key_is_refused_before_any_request(net, clock
     assert net.calls == []
 
 
-@pytest.mark.parametrize("value", ["60", None, "Wed, 21 Oct 2026 07:28:00 GMT"])
-def test_429_long_missing_or_date_retry_after_is_refused_without_sleep(net, http, clock, value):
-    net.route("/works", status=429, headers={"Retry-After": value} if value else {})
+def test_429_without_retry_after_retries_once_after_5s(http, clock, monkeypatch):
+    calls = iter([(429, {}, b""), (200, {}, b"{}")])
+    monkeypatch.setattr(lit_net, "transport", lambda req, timeout: next(calls))
+    assert http.get_json("semantic_scholar", "/paper/search") == {}
+    assert clock.slept == [5.0]
+
+
+def test_429_without_retry_after_twice_is_refused(net, http, clock):
+    net.route("/works", status=429)
+    with pytest.raises(Refused, match="HTTP 429"):
+        http.get("openalex", "/works")
+    assert clock.slept == [5.0]
+    assert len(net.calls) == 2
+
+
+@pytest.mark.parametrize("value", ["60", "Wed, 21 Oct 2026 07:28:00 GMT"])
+def test_429_long_or_date_retry_after_is_refused_without_sleep(net, http, clock, value):
+    net.route("/works", status=429, headers={"Retry-After": value})
     with pytest.raises(Refused, match="HTTP 429"):
         http.get("openalex", "/works")
     assert clock.slept == []

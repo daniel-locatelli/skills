@@ -400,8 +400,9 @@ fields shown as `—`, then the provider status line, the `incomplete` and
 - Past the deadline, remaining requests are not sent; their provider ends
   `partial` or `failed` with reason `time budget`.
 - HTTP 429: one retry when `Retry-After` is a number of seconds ≤ 10 and fits
-  in the time left; otherwise (longer, HTTP-date, missing) no retry and the
-  provider is `refused`.
+  in the time left; without the header, one retry after 5 s (changed
+  2026-12-02). Otherwise (longer, HTTP-date) no retry and the provider is
+  `refused`.
 - 5xx and network errors: one retry after 2 s, then `failed`.
 - 401/403: `failed`, reason `key rejected` when a key was sent.
 - 404 on a seed lookup: that provider is `not_found` for the seed.

@@ -37,6 +37,7 @@ def test_parse_table():
         {"excerpt": '"a | b"', "problem": "wrong", "severity": "error", "layer": "intellectual", "operation": "fix it"}]
     with pytest.raises(ValueError):
         extract.parse_table("No table here.")
+    assert extract.parse_table(HEAD + "| – | – | – | – | – | no findings | – | – | – |\n") == []
     with pytest.raises(ValueError):
         extract.parse_table(HEAD + "| F1 | error | too few |\n")
     row = "| F1 | error | editorial | L3 | x | p | w | o | no |\n"

@@ -42,6 +42,7 @@ From `evals/`:
 
 1. `FIXTURES=$PWD/holdout OUT=$PWD/runs/holdout-gate bash run.sh holdout-gate`
 2. `python -I extract.py table runs/holdout-gate results/holdout-gate-extraction.json`
+   (add `--empty <id>-<run>` for an answer you have read that reports no findings and has no table)
 3. `python -I extract.py blind results/holdout-gate-extraction.json holdout/defects.json <scratch>/blind.json`
 4. A subagent that sees only `blind.json` writes
    `results/holdout-gate-matches.json`: for each run and each defect, the index

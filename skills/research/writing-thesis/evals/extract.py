@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Turn gate answers into an extraction, and prepare the blind matching step.
 
-  extract.py table <runs dir> <extraction.json>
+  extract.py table <runs dir> <extraction.json> [--empty 6-2 ...]
       Parse the skill's nine-column findings table in every <id>-<run>.md.
       An answer without a parsable table stops the script: nothing is skipped.
+      --empty names answers that were read and report no findings in prose.
   extract.py blind <extraction.json> <defects.json> <blind.json> [--prompts FILE]
       Write what the matcher may see: excerpts and problems, no severity or layer.
 """
@@ -29,7 +30,7 @@ def cells(line: str) -> list[str]:
 
 
 def parse_table(text: str) -> list[dict]:
-    findings, inside = [], False
+    findings, inside, none = [], False, False
     for line in text.splitlines():
         if not line.strip().startswith("|"):
             inside = False
@@ -42,6 +43,9 @@ def parse_table(text: str) -> list[dict]:
                 raise ValueError(f"{len(c)} cells, expected {len(COLUMNS)}: {line[:80]}")
             if not any(c[1:]):
                 continue  # a label row ("Chapter") that splits the table
+            if [x for x in c if x not in ("–", "—", "-", "")] == ["no findings"]:
+                none = True
+                continue
             row = dict(zip(COLUMNS, c))
             findings.append({"excerpt": row["excerpt"], "problem": row["problem"],
                              "severity": row["severity"].strip("*` ").lower(),
@@ -50,7 +54,7 @@ def parse_table(text: str) -> list[dict]:
             f = findings[-1]
             if f["severity"] not in SEVERITIES or f["layer"] not in LAYERS:
                 raise ValueError(f"unknown severity or layer: {line[:80]}")
-    if not findings:
+    if not findings and not none:
         raise ValueError("no findings table")
     return findings
 
@@ -71,6 +75,7 @@ def main(argv=None) -> int:
     t = sp.add_parser("table")
     t.add_argument("runs", type=Path)
     t.add_argument("out", type=Path)
+    t.add_argument("--empty", nargs="*", default=[])
     b = sp.add_parser("blind")
     b.add_argument("extraction", type=Path)
     b.add_argument("defects", type=Path)
@@ -83,7 +88,8 @@ def main(argv=None) -> int:
         for p in sorted(a.runs.glob("*-*.md")):
             pid, run = p.stem.split("-")
             try:
-                data.append({"id": int(pid), "run": int(run), "findings": parse_table(p.read_text(encoding="utf-8"))})
+                fs = [] if p.stem in a.empty else parse_table(p.read_text(encoding="utf-8"))
+                data.append({"id": int(pid), "run": int(run), "findings": fs})
             except ValueError as e:
                 print(f"{p.name}: {e}", file=sys.stderr)
                 return 1

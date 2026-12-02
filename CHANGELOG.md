@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.0 — 2026-12-02
+
+New `writing-thesis` in `skills/research/`, stage 1: Review mode. It reads the prose above a chapter's separator heading (default `## Infrastructure`) and reports findings top-down — chapter claim, sections, paragraphs, notebook residue, AI-prose tells — each with a severity, a layer (intellectual, editorial, linguistic) and a proposed operation; intellectual findings are always left to the author, and Review writes nothing. `scripts/lint.py` (stdlib) checks citation form (`[@zot:KEY]`), dates and process narration, third-person self-reference, voice and British spelling against a style sheet's flow-style YAML frontmatter, and counts `ai:` provenance markers without treating them as findings. The AI-tells reference adapts blader/humanizer (MIT, `a32f244`) for academic text. Evals: six synthetic chapters with 25 planted defects and an already-clean control, run with `claude -p` against a no-skill baseline. Edit and Draft follow in later releases.
+
 ## 1.14.0 — 2026-11-28
 
 New `searching-literature` in `skills/research/`: literature discovery across OpenAlex and Semantic Scholar. `scripts/lit.py` (stdlib) runs keyword search with reciprocal rank fusion, one-hop references and citations (`refs`, `cites --sort cited|recent`, `snowball`), and `published`, which confirms a preprint's version of record only on the OpenAlex location that carries that DOI. Dedup merges on shared identifiers first, then only on equal titles with the same first author within a year; conflicting identifiers never merge. Every result carries per-provider status, `partial`, `incomplete` and the `--limit` cut, so a failed lookup is never reported as a negative. Optional Zotero presence check through using-zotero, which never starts Zotero. Keys (`OPENALEX_API_KEY`, `SEMANTIC_SCHOLAR_API_KEY`) travel in headers only.

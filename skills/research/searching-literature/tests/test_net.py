@@ -95,6 +95,16 @@ def test_429_without_retry_after_twice_is_refused(net, http, clock):
     assert len(net.calls) == 2
 
 
+@pytest.mark.parametrize("env, retries", [({"SEMANTIC_SCHOLAR_API_KEY": "k"}, 3), ({}, 1)])
+def test_429_without_retry_after_retries_three_times_with_a_key_once_without(net, clock, env, retries):
+    h = Http(Budget(clock=clock), sleep=clock.sleep, env=env)
+    net.route("/paper/search", status=429)
+    with pytest.raises(Refused, match="HTTP 429"):
+        h.get("semantic_scholar", "/paper/search")
+    assert clock.slept == [5.0] * retries
+    assert len(net.calls) == retries + 1
+
+
 @pytest.mark.parametrize("value", ["60", "Wed, 21 Oct 2026 07:28:00 GMT"])
 def test_429_long_or_date_retry_after_is_refused_without_sleep(net, http, clock, value):
     net.route("/works", status=429, headers={"Retry-After": value})

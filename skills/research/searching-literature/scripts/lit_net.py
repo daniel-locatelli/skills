@@ -16,6 +16,7 @@ BUDGET_S = 120.0
 MIN_LEFT_S = 1.0
 RETRY_AFTER_CAP_S = 10.0
 NO_RETRY_AFTER_WAIT_S = 5.0   # Semantic Scholar often sends 429 without the header
+NO_RETRY_AFTER_RETRIES = 3    # with a key, where about half of the requests get through; without one: 1
 SERVER_RETRY_WAIT_S = 2.0
 HOSTS = {"openalex": "api.openalex.org", "semantic_scholar": "api.semanticscholar.org", "arxiv": "export.arxiv.org"}
 # provider -> (environment variable, header, header value template)
@@ -133,7 +134,7 @@ class Http:
         return req
 
     def get(self, provider: str, path: str, params=None) -> bytes:
-        for attempt in (0, 1):
+        for attempt in range(NO_RETRY_AFTER_RETRIES + 1):
             self._pace(provider)
             left = self.budget.left()
             if left < MIN_LEFT_S:
@@ -156,7 +157,8 @@ class Http:
             if status == 429:
                 value = header(headers, "Retry-After")
                 wait = NO_RETRY_AFTER_WAIT_S if value is None else retry_after(value)
-                if attempt == 0 and wait is not None and wait <= RETRY_AFTER_CAP_S and self._can_wait(wait):
+                retries = NO_RETRY_AFTER_RETRIES if value is None and self.key_set(provider) else 1
+                if attempt < retries and wait is not None and wait <= RETRY_AFTER_CAP_S and self._can_wait(wait):
                     self.sleep(wait)
                     continue
                 raise Refused("HTTP 429")

@@ -1,0 +1,5 @@
+{
+  "_note": "Copy to writing-thesis.config.json (git-ignored). style_sheet: the thesis's STYLE.md (a STYLE.md in the working directory takes precedence). ai_use_log: the file the Edit and Draft modes append to (used from stage 2 on). Keep both outside this repo.",
+  "style_sheet": "C:/repos/<your-thesis-repo>/thesis/STYLE.md",
+  "ai_use_log": "C:/repos/<your-thesis-repo>/thesis/ai-use.md"
+}

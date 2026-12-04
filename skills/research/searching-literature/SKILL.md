@@ -28,11 +28,16 @@ input.
 
 ## Workflow
 
-1. `search` the topic, or `snowball` a seed paper the user names.
-2. Show the table. Let the user pick.
-3. For a second hop, run `refs` / `cites` / `snowball` on the picks (only rows
+1. In one turn, run both: `search` the topic (or `snowball` a seed the user
+   names) and two or three web searches on it. The web reaches what the
+   databases miss: new preprints, workshop papers, theses, project pages.
+2. A web hit is a lead, not a record: find its DOI or arXiv ID. If a page
+   refuses the fetch, open it in Chrome when available. Mark web-only rows
+   `web`.
+3. Show the table. Let the user pick.
+4. For a second hop, run `refs` / `cites` / `snowball` on the picks (only rows
    with a DOI or an arXiv ID can be seeds).
-4. Before citing a pick: `citing-sources`. To add it to Zotero, when the user
+5. Before citing a pick: `citing-sources`. To add it to Zotero, when the user
    asks: `using-zotero`.
 
 Before you interpret `published`, a `zotero` state, `partial`, `incomplete`

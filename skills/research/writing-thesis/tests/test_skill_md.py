@@ -15,6 +15,7 @@ def test_skill_md_is_short_and_references_real_files():
         assert (ROOT / rel).exists(), rel
     for must in ("Only **Review** is enabled", "## Who decides what", "## Red flags",
                  "[@zot:KEY]", "not assessable", "Review writes nothing", "never hide AI involvement",
+                 "## Report", "**The problem.**", "**Proposed change.**", "**You decide.**", "## Index", "Part 4. Clean-up",
                  "| id | severity | layer | location | excerpt | problem | why it matters | proposed operation | author judgement |"):
         assert must in text, must
 

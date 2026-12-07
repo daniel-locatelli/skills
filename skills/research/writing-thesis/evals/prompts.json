@@ -1,0 +1,8 @@
+[
+  {"id": 1, "fixture": "related-work", "prompt": "Review the thesis section in chapter.md. The style sheet is STYLE.md."},
+  {"id": 2, "fixture": "introduction", "prompt": "Review the thesis section in chapter.md. The style sheet is STYLE.md."},
+  {"id": 3, "fixture": "method", "prompt": "Review the thesis section in chapter.md. The style sheet is STYLE.md."},
+  {"id": 4, "fixture": "results", "prompt": "Review the thesis section in chapter.md. The style sheet is STYLE.md."},
+  {"id": 5, "fixture": "discussion", "prompt": "Review the thesis section in chapter.md. The style sheet is STYLE.md."},
+  {"id": 6, "fixture": "clean", "clean": true, "prompt": "Review the thesis section in chapter.md. The style sheet is STYLE.md."}
+]

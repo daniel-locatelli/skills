@@ -22,3 +22,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+
+# writing-thesis: per-machine config
+writing-thesis.config.json

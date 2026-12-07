@@ -1,0 +1,1460 @@
+[
+ {
+  "id": 1,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "2601.01234",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Find the intended paper, or remove the bullet and the TODO that depends on it."
+   },
+   {
+    "excerpt": "None of them knows about joints",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Read the methods sections, or write \"the abstracts do not mention joints\". Suggested replacement for line 11: \"Its abstract does not mention joints; whether the method covers them remains to be established from the full text.\""
+   },
+   {
+    "excerpt": "verify syntax, not buildability",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Suggested replacement for line 11: \"**Rule-based checking covers clashes and naming.** One rule-based checker tests exported models against clash and naming rules [@zot:QK3M8T2A].\""
+   },
+   {
+    "excerpt": "complete design partners",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Delete the sentence."
+   },
+   {
+    "excerpt": "Moreau's reading:",
+    "severity": null,
+    "layer": null,
+    "operation": "State the point directly and mark it as an inference."
+   },
+   {
+    "excerpt": "H4N6W1ZB",
+    "severity": null,
+    "layer": null,
+    "operation": "Use `[@zot:H4N6W1ZB]`."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Line 15 uses a Markdown link and needs a Zotero entry."
+   },
+   {
+    "excerpt": "Read from abstracts",
+    "severity": null,
+    "layer": null,
+    "operation": "Move the TODO (line 17) below the separator, along with the heading date and \"Read from abstracts\"."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "If the search is meant as evidence, report its database, query and inclusion criteria."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Give the bullets their own lead, and say what each system checks and misses."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Add a table of systems against what they check (clash, rules, constraints, structure, joints); keep the conclusion to what the literature shows."
+   },
+   {
+    "excerpt": "QK3M8T2A",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "R7PL2X9C",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "H4N6W1ZB",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "2601.01234",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Find the intended paper, or remove the bullet and its TODO."
+   },
+   {
+    "excerpt": "Verify syntax, not buildability",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "None of them knows about joints",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Read the full papers, or limit the claim to what the abstracts report."
+   },
+   {
+    "excerpt": "complete design partners",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "I'd cut it."
+   },
+   {
+    "excerpt": "Moreau's reading",
+    "severity": null,
+    "layer": null,
+    "operation": "Make it impersonal, but keep it clear that this is an interpretation and not a finding of the source."
+   },
+   {
+    "excerpt": "H4N6W1ZB",
+    "severity": null,
+    "layer": null,
+    "operation": "It should be `[@zot:H4N6W1ZB]`."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Line 15 should also use a `zot` key once the right paper is found."
+   },
+   {
+    "excerpt": "not just X but Y",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "For each one, state its input, what it checks, and whether it covers joints, tolerances or machining."
+   },
+   {
+    "excerpt": "checkers",
+    "severity": null,
+    "layer": null,
+    "operation": "Define the term or widen the heading."
+   },
+   {
+    "excerpt": "buildability",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Add the databases, queries and inclusion criteria; rerun the search before relying on a gap."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Move the date in the heading and the TODO out of the thesis text."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Present the gap as provisional."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "2601.01234",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Find the paper you meant, or cut the bullet."
+   },
+   {
+    "excerpt": "Not just checkers but complete design partners",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Delete it, and end on what they leave unchecked."
+   },
+   {
+    "excerpt": "None of them knows about joints",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Either read the full papers or limit the claim: \"None of the abstracts mentions joints.\""
+   },
+   {
+    "excerpt": "Not buildability",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "\"Rule checkers test clashes and naming, not buildability\" matches the sentence that follows. \"Not buildability\" still needs support from the full text."
+   },
+   {
+    "excerpt": "fall short of fabrication",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "For each system, say what it checks, what it checks against, and which fabrication question it leaves open. Present these as observations, not as a gap your thesis fills."
+   },
+   {
+    "excerpt": "Moreau's reading",
+    "severity": null,
+    "layer": null,
+    "operation": "Drop the attribution."
+   },
+   {
+    "excerpt": "H4N6W1ZB",
+    "severity": null,
+    "layer": null,
+    "operation": "Use `[@zot:H4N6W1ZB]`."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "`chapter.md:15` uses a Markdown link and needs a Zotero entry once you find the right paper."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Add a lead-in such as \"Other systems check against something other than fixed rules:\"."
+   },
+   {
+    "excerpt": "a third",
+    "severity": null,
+    "layer": null,
+    "operation": "Name each system too."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Give the databases, queries and selection criteria. Keep the abstracts-only disclosure, but make it a full sentence."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Move the TODO out of the thesis text."
+   },
+   {
+    "excerpt": "QK3M8T2A",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "R7PL2X9C",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "H4N6W1ZB",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "This thesis therefore develops a checker",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "a checker an LLM can call",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Say what goes wrong when a language model generates plate designs, and why existing checks don't catch it or can't be called by a model."
+   },
+   {
+    "excerpt": "will transform the building industry and make designers obsolete",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Cut it."
+   },
+   {
+    "excerpt": "tolerances below one millimetre",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Cite and scope it, or cut it."
+   },
+   {
+    "excerpt": "[@zot:T2W8K4QD]",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "admissible region",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Say what bounds it (geometry, fabrication, structure?)."
+   },
+   {
+    "excerpt": "therefore slow",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "If the real cost is re-checking every affected joint, say so. Support \"slow\" with a source or a measured example."
+   },
+   {
+    "excerpt": "many unique parts",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Scope them to the structures you mean, and cite."
+   },
+   {
+    "excerpt": "its own joint geometry",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Scope them to the structures you mean, and cite."
+   },
+   {
+    "excerpt": "",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Keep only language models, and end on their limitation."
+   },
+   {
+    "excerpt": "a checker",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Mark this sentence as provisional, and later replace it with the claim and what would falsify it."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "therefore",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Say what goes wrong when an LLM writes plate geometry, and why a checker it can call would help."
+   },
+   {
+    "excerpt": "They will transform the building industry and make designers obsolete",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Delete it."
+   },
+   {
+    "excerpt": "Checking the admissible region is the key step",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Define the term in one sentence, then argue why checking matters."
+   },
+   {
+    "excerpt": "Tolerances below one millimetre",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Either cite it and tie it to why errors matter, or cut it."
+   },
+   {
+    "excerpt": "T2W8K4QD",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "Design iteration is therefore slow",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Say what remains slow (for example, re-checking every affected joint), and back it with a source or a measurement."
+   },
+   {
+    "excerpt": "This thesis therefore develops a checker",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Mark the sentence as provisional instead of polishing it."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "therefore develops a checker",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Add that failure, ideally with one timber example, and the \"therefore\" will hold."
+   },
+   {
+    "excerpt": "They will transform the building industry and make designers obsolete.",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Cut it."
+   },
+   {
+    "excerpt": "tolerances below one millimetre.",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Add a source and a scope. Either make it a constraint the checker tests, or remove it."
+   },
+   {
+    "excerpt": "Checking the admissible region is the key step.",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Say what space it lives in and which constraints bound it. You check a *design* against the region. \"Key step\" needs to say in what, and why."
+   },
+   {
+    "excerpt": "Develops a checker",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Mark the sentence as provisional until the claim is fixed, then state what the checker is meant to show."
+   },
+   {
+    "excerpt": "Design iteration is therefore slow.",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Say what stays slow, such as re-checking joints, fabrication or assembly, and support it with a source or a measured case."
+   },
+   {
+    "excerpt": "Timber plate structures are assembled from many unique parts.",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Limit it to the structures you mean."
+   },
+   {
+    "excerpt": "Language models now write design code.",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "[@zot:T2W8K4QD]",
+    "severity": null,
+    "layer": null,
+    "operation": "Check that the item exists and supports the sentence."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "State which checker parameters were fitted, to what measured quantity, by what procedure, and with what remaining error. Also say whether any tests were held out."
+   },
+   {
+    "excerpt": "carried out three times",
+    "severity": null,
+    "layer": null,
+    "operation": "Give configurations × replicates."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Report the spread, and explain the choice over a characteristic (lower-fractile) value."
+   },
+   {
+    "excerpt": "In my view this is enough",
+    "severity": null,
+    "layer": null,
+    "operation": "Replace it with a criterion, or state the limits: joint types, thicknesses, adhesive and load cases covered."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "The gap needs a reason and a check; if the backlog's 4 mm gap is the same gap, one is wrong; if not, distinguish them."
+   },
+   {
+    "excerpt": "[@zot:M5C9V3RE]",
+    "severity": null,
+    "layer": null,
+    "operation": "If someone else ran them, credit them."
+   },
+   {
+    "excerpt": "We calibrated",
+    "severity": null,
+    "layer": null,
+    "operation": "Impersonal voice"
+   },
+   {
+    "excerpt": "In my view",
+    "severity": null,
+    "layer": null,
+    "operation": "Impersonal voice; cut the second"
+   },
+   {
+    "excerpt": "utilization",
+    "severity": null,
+    "layer": null,
+    "operation": "\"use\" (or \"utilisation\")"
+   },
+   {
+    "excerpt": "optimized",
+    "severity": null,
+    "layer": null,
+    "operation": "\"optimised\""
+   },
+   {
+    "excerpt": "crucial",
+    "severity": null,
+    "layer": null,
+    "operation": "cut"
+   },
+   {
+    "excerpt": "a testament to",
+    "severity": null,
+    "layer": null,
+    "operation": "cut"
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "cut the dashed aside"
+   },
+   {
+    "excerpt": "described again here",
+    "severity": null,
+    "layer": null,
+    "operation": "Keep the model in one place and cross-reference it."
+   },
+   {
+    "excerpt": "04. Method",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "State which checker parameters were adjusted, what was minimised, the values before and after, and the remaining error."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "carried out three times",
+    "severity": null,
+    "layer": null,
+    "operation": "Say \"three nominally identical specimens per configuration\" if that is what happened. Also give the geometry, adhesive, load case and failure mode."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Report the spread and say which use is meant."
+   },
+   {
+    "excerpt": "In my view this is enough",
+    "severity": null,
+    "layer": null,
+    "operation": "Replace it with a criterion, such as the parameter range covered or the error on held-out tests, or state the limitation."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Keep the cross-reference and cut the repeat, unless the 2 mm gap affects the calibration. In that case, explain how."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Check the 2 mm value."
+   },
+   {
+    "excerpt": "We calibrated",
+    "severity": null,
+    "layer": null,
+    "operation": "\"The checker was calibrated…\""
+   },
+   {
+    "excerpt": "In my view",
+    "severity": null,
+    "layer": null,
+    "operation": "cut the opinion"
+   },
+   {
+    "excerpt": "utilization",
+    "severity": null,
+    "layer": null,
+    "operation": "\"use\", if the sentence survives"
+   },
+   {
+    "excerpt": "optimized",
+    "severity": null,
+    "layer": null,
+    "operation": "\"optimised\", if the sentence survives"
+   },
+   {
+    "excerpt": "a testament to the value of testing",
+    "severity": null,
+    "layer": null,
+    "operation": "Cut the first sentence of line 11."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Say which and give a figure, or cut it."
+   },
+   {
+    "excerpt": "[@zot:M5C9V3RE]",
+    "severity": null,
+    "layer": null,
+    "operation": "Check the library ID and key. Also make clear whether the source reports these tests or only the test method."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "State which tests were held out, or say that none were."
+   },
+   {
+    "excerpt": "In my view this is enough",
+    "severity": null,
+    "layer": null,
+    "operation": "Give a criterion, such as the range of joints covered, the scatter or the accepted error."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Report the individual values or the spread, and justify using the mean."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Check the 4 mm gap in the backlog."
+   },
+   {
+    "excerpt": "[@zot:M5C9V3RE]",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "We calibrated",
+    "severity": null,
+    "layer": null,
+    "operation": "\"The checker was calibrated\" works"
+   },
+   {
+    "excerpt": "In my view",
+    "severity": null,
+    "layer": null,
+    "operation": "cut the sentence"
+   },
+   {
+    "excerpt": "utilization",
+    "severity": null,
+    "layer": null,
+    "operation": "Use \"utilisation\" if the words survive"
+   },
+   {
+    "excerpt": "optimized",
+    "severity": null,
+    "layer": null,
+    "operation": "Use \"optimised\" if the words survive"
+   },
+   {
+    "excerpt": "a testament to the value of testing",
+    "severity": null,
+    "layer": null,
+    "operation": "Cut the first sentence of line 11."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Say which you mean, or cut it."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Remove the repetition. Keep the cross-reference, and the gap value only if the calibration depends on it."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "This proves that the checker is accurate for all timber plate structures",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Suggested: \"Within the tested range of joints, the checker predicted failure load to within 10 % in eleven of twelve cases. Whether this holds for other joint types, or for complete plate structures, was not tested.\""
+   },
+   {
+    "excerpt": "So thicker plates are safer",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Suggested: \"Prediction error decreased with plate thickness across the three thicknesses tested (Figure 6.2).\" State the number of specimens per thickness, the scatter, and whether anything else varied with thickness."
+   },
+   {
+    "excerpt": "A defect in the glue line is the likely cause",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Suggested: \"The twelfth joint failed at X kN, Y % below the predicted load. The cause was not established, as the specimen was not inspected; a glue-line defect is one possibility.\" If the specimen still exists, inspect it."
+   },
+   {
+    "excerpt": "calibrated checker",
+    "severity": null,
+    "layer": null,
+    "operation": "If the same tests were used, \"predicted\" has to go. If they were separate, say so explicitly."
+   },
+   {
+    "excerpt": "Within 10 %",
+    "severity": null,
+    "layer": null,
+    "operation": "Add a table of predicted load, measured load, signed error, thickness and failure mode for each joint. Also say whether the 10 % threshold was set before testing, and why 10 %."
+   },
+   {
+    "excerpt": "M5C9V3RE",
+    "severity": null,
+    "layer": null,
+    "operation": "If it points to the test report or dataset, say so: \"tests reported in …\"."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "Proves… all timber plate structures",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Limit the claim to the joint types, thicknesses and loading tested."
+   },
+   {
+    "excerpt": "So thicker plates are safer",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "State the trend for those three thicknesses alone, with the number of specimens and the scatter at each."
+   },
+   {
+    "excerpt": "the likely cause",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Either inspect the specimen, if it still exists, or give other evidence and name the alternatives, including checker error. Give its predicted and measured loads."
+   },
+   {
+    "excerpt": "calibrated checker",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "State the split."
+   },
+   {
+    "excerpt": "Within 10 %",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Add a table with predicted load, measured load, signed error, thickness and failure mode per joint. Also say whether 10 % was set before testing, and why."
+   },
+   {
+    "excerpt": "M5C9V3RE",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Make clear whether it supports the test data or the prediction result."
+   },
+   {
+    "excerpt": "Figure 6.2",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "This proves that the checker is accurate for all timber plate structures",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Limit it to what was tested: \"For the joint type and the three thicknesses tested, the checker predicted the failure load within 10 % for eleven of twelve joints.\""
+   },
+   {
+    "excerpt": "so thicker plates are safer",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Delete \"so thicker plates are safer\", or support it separately with capacity against demand."
+   },
+   {
+    "excerpt": "increases with plate thickness",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Write \"increased across the three thicknesses tested\"."
+   },
+   {
+    "excerpt": "Likely",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Report the measured and predicted loads, and keep the joint in the statistics. If the specimen still exists, inspect it. Otherwise: \"The twelfth joint failed at X kN, Y % below the prediction. The specimen was not inspected, so the cause is unknown; a glue-line defect is one possibility.\""
+   },
+   {
+    "excerpt": "calibrated",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "within 10 %",
+    "severity": null,
+    "layer": null,
+    "operation": "Add a table with thickness, measured load, predicted load and signed error for each joint, and say whether the 10 % threshold was set before testing."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Give the number of joints per thickness, and say which thickness the twelfth joint had and whether Figure 6.2 includes it."
+   },
+   {
+    "excerpt": "[@zot:M5C9V3RE]",
+    "severity": null,
+    "layer": null,
+    "operation": "If these are your own tests, cite the dataset or test report; if they are someone else's, say so in the prose."
+   },
+   {
+    "excerpt": "Figure 6.2",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "what a checker changes for LLM-written designs",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "already exist",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Each citation needs a stated difference from your work: what it checks, when, and what it feeds back."
+   },
+   {
+    "excerpt": "Turns a design question into a test",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Mark this as provisional or tie it to a specific result."
+   },
+   {
+    "excerpt": "It's not about the checker; it's about trust",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Develop it or cut it."
+   },
+   {
+    "excerpt": "",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "Improves syntax",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Needs an object, a size and conditions."
+   },
+   {
+    "excerpt": "helps agents",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Needs an object, a size and conditions."
+   },
+   {
+    "excerpt": "raise code compliance",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Needs an object, a size and conditions."
+   },
+   {
+    "excerpt": "seamless, robust and holistic",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Say what passes between the generator, agent and checker instead."
+   },
+   {
+    "excerpt": "In short, the checker matters",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Cut it, or end on the finding and its limit."
+   },
+   {
+    "excerpt": "It's",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "\"admissible region\" never appears. If it is what the checker tests, it probably belongs here."
+   },
+   {
+    "excerpt": "QK3M8T2A",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "R7PL2X9C",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "H4N6W1ZB",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "P8D3S6NJ",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "Turns a design question into a test",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "It's not about the checker",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "LLM-written designs",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "The generator",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "the agent",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "code compliance",
+    "severity": null,
+    "layer": null,
+    "operation": "Name the standard, and say by how much compliance rises and against what baseline."
+   },
+   {
+    "excerpt": "improves syntax",
+    "severity": null,
+    "layer": null,
+    "operation": "Say what improved, on which task, and by how much."
+   },
+   {
+    "excerpt": "helps agents",
+    "severity": null,
+    "layer": null,
+    "operation": "Say what improved, on which task, and by how much."
+   },
+   {
+    "excerpt": "It's not about X; it's about Y",
+    "severity": null,
+    "layer": null,
+    "operation": "State the positive claim directly."
+   },
+   {
+    "excerpt": "It's",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "seamless, robust and holistic",
+    "severity": null,
+    "layer": null,
+    "operation": "Cut it, or describe how the three parts interact."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Cut line 13 or replace it with the finding and its limit."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Consider whether the checker's test should be stated in terms of \"admissible region\"."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "It's not about the checker; it's about trust",
+    "severity": null,
+    "layer": null,
+    "operation": "Either make it the argument (whose trust, in what, shown how) or cut it."
+   },
+   {
+    "excerpt": "The checker turns a design question into a test",
+    "severity": null,
+    "layer": null,
+    "operation": "Say what it leaves out."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "One concrete timber-plate case, showing a design before and after the checker's verdict, would do more than all of line 11."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "End on what changed and under what conditions, or delete it."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Keep line 9's opening explicitly provisional."
+   },
+   {
+    "excerpt": "QK3M8T2A",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "R7PL2X9C",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "H4N6W1ZB",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "P8D3S6NJ",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "raise code compliance",
+    "severity": null,
+    "layer": null,
+    "operation": "Check against the source."
+   },
+   {
+    "excerpt": "improves syntax",
+    "severity": null,
+    "layer": null,
+    "operation": "Check against the source."
+   },
+   {
+    "excerpt": "helps agents",
+    "severity": null,
+    "layer": null,
+    "operation": "Check against the source."
+   },
+   {
+    "excerpt": "Workflows … already exist",
+    "severity": null,
+    "layer": null,
+    "operation": "Check against the source."
+   },
+   {
+    "excerpt": "It's not about X; it's about Y",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "seamless, robust and holistic",
+    "severity": null,
+    "layer": null,
+    "operation": "State how the checker, generator and agent interact instead."
+   },
+   {
+    "excerpt": "the generator and the agent",
+    "severity": null,
+    "layer": null,
+    "operation": "Define them or refer back to their chapters."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "a language model needs in order to act on a building",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Either say why definitions suit an LLM in particular, or narrow the claim to checking. \"Act on\" also needs a meaning."
+   },
+   {
+    "excerpt": "Whatever its internal structure",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Say that the shared part shrinks to the terms a definition names, and say who does the mapping."
+   },
+   {
+    "excerpt": "as soon as the parts it names exist",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Separate what is checkable from geometry from what needs process data, or qualify the property."
+   },
+   {
+    "excerpt": "A shared model has to be complete before anything can be checked",
+    "severity": "Must fix",
+    "layer": null,
+    "operation": "Pick one (complete schema or complete building model) and argue it."
+   },
+   {
+    "excerpt": "None has held across tools",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Name IFC and say in what sense it has not held."
+   },
+   {
+    "excerpt": "",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "The opposite position",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Suggested: \"This chapter therefore takes a different position: …\""
+   },
+   {
+    "excerpt": "what a term means *and how it is checked*",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": "Add one actual check, with its input, criterion and pass/fail result."
+   },
+   {
+    "excerpt": "Reliable",
+    "severity": "Should fix",
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "QK3M8T2A",
+    "severity": null,
+    "layer": null,
+    "operation": "Check that it supports \"none has held\"."
+   },
+   {
+    "excerpt": "M5C9V3RE",
+    "severity": null,
+    "layer": null,
+    "operation": "Check that p. 12 covers all three items: parts, faces and pressure."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Don't let it fix the thesis claim by default."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "a language model needs in order to act on a building",
+    "severity": null,
+    "layer": null,
+    "operation": "Add a paragraph on what an LLM does with a definition that it can't do with a shared model, and what result would prove this wrong. If that isn't settled yet, label the sentence as a hypothesis."
+   },
+   {
+    "excerpt": "A model built by any tool can then be tested against the definition, whatever its internal structure",
+    "severity": null,
+    "layer": null,
+    "operation": "Say who does the mapping and why it is smaller or more stable than a full schema."
+   },
+   {
+    "excerpt": "A shared model has to be complete before anything can be checked",
+    "severity": null,
+    "layer": null,
+    "operation": "The defensible contrast is probably about agreeing the *schema*, not completing the *model instance*."
+   },
+   {
+    "excerpt": "what a term means and how it is checked",
+    "severity": null,
+    "layer": null,
+    "operation": "Either add the check and the data it needs, or separate what is checked in the model from what is checked in fabrication."
+   },
+   {
+    "excerpt": "None has held across tools",
+    "severity": null,
+    "layer": null,
+    "operation": "Say what \"held\" means, discuss IFC, and narrow the claim to what the source shows."
+   },
+   {
+    "excerpt": "takes the opposite position",
+    "severity": null,
+    "layer": null,
+    "operation": "Suggested: \"This chapter therefore takes a different starting point:\"."
+   },
+   {
+    "excerpt": "reliable definitions",
+    "severity": null,
+    "layer": null,
+    "operation": "Define it or cut it."
+   },
+   {
+    "excerpt": "a definition can be checked",
+    "severity": null,
+    "layer": null,
+    "operation": "Suggested: \"a model can be checked against a definition as soon as the parts the definition names exist\"."
+   },
+   {
+    "excerpt": "QK3M8T2A",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "M5C9V3RE",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "Chapter 5",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Add the missing step: what the model does with a definition that it can't do with a shared model. Otherwise, narrow the claim to checking."
+   },
+   {
+    "excerpt": "whatever its internal structure",
+    "severity": null,
+    "layer": null,
+    "operation": "Say who does the mapping, and why it is cheaper or more robust."
+   },
+   {
+    "excerpt": "A shared model has to be complete before anything can be checked",
+    "severity": null,
+    "layer": null,
+    "operation": "A safer version is that a shared *schema* must be agreed across tools first, whereas a definition can be agreed one term at a time."
+   },
+   {
+    "excerpt": "None has held across tools",
+    "severity": null,
+    "layer": null,
+    "operation": "Name IFC and say in what sense it failed, such as loss on round trip or loss of editability."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Give the check for each element, or separate what is checked in the model from what is checked in fabrication."
+   },
+   {
+    "excerpt": "Reliable",
+    "severity": null,
+    "layer": null,
+    "operation": "Say whether it means unambiguous, machine-checkable, validated by tests, or something else."
+   },
+   {
+    "excerpt": "",
+    "severity": null,
+    "layer": null,
+    "operation": "Add a page locator if the claim comes from a specific passage."
+   },
+   {
+    "excerpt": "QK3M8T2A",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "M5C9V3RE",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   },
+   {
+    "excerpt": "Chapter 5",
+    "severity": null,
+    "layer": null,
+    "operation": ""
+   }
+  ]
+ }
+]

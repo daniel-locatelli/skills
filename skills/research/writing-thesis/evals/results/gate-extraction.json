@@ -1,0 +1,1268 @@
+[
+  {
+    "id": 1,
+    "run": 1,
+    "findings": [
+      {
+        "excerpt": "how existing checkers for generated building models fall short of fabrication",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "state the shortfall as a full proposition; the mention of joints at L11 may be the start of it"
+      },
+      {
+        "excerpt": "These systems are not just checkers but complete design partners.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "cut, or replace with the shortfall they share once verified"
+      },
+      {
+        "excerpt": "one benchmark grades edits… another infers… a third couples…",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "merge into a paragraph grouped by what each checks and where it stops. *Model proposal, to verify in the full papers:* \"These systems check against a reference model, inferred constraints or structural behaviour; none checks whether the parts can be fabricated.\""
+      },
+      {
+        "excerpt": "- one benchmark grades edits",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "add a transition naming the second group"
+      },
+      {
+        "excerpt": "none of them knows about joints",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "check the full papers, then cite each, or narrow to the checkers examined"
+      },
+      {
+        "excerpt": "Rule checkers verify syntax, not buildability.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "define the term and reconsider \"syntax\""
+      },
+      {
+        "excerpt": "(`H4N6W1ZB`)",
+        "severity": "error",
+        "layer": "editorial",
+        "operation": "change to `[@zot:H4N6W1ZB]`"
+      },
+      {
+        "excerpt": "a third couples a finite-element solver to a repair loop",
+        "severity": "error",
+        "layer": "editorial",
+        "operation": "look the work up in Zotero, add it if missing, and cite as `[@zot:KEY]`"
+      },
+      {
+        "excerpt": "A search on 2026-10-04 for checkers that score generated models. Read from abstracts.",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "cut; move the search record below the separator, or to a method section if needed; open with the section's claim"
+      },
+      {
+        "excerpt": "(2026-10-04)",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "delete the date"
+      },
+      {
+        "excerpt": "Moreau's reading:",
+        "severity": "warning",
+        "layer": "linguistic",
+        "operation": "drop the attribution and state the claim directly, after F5"
+      },
+      {
+        "excerpt": "**Rule checkers verify syntax, not buildability.**",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "remove the bold and merge the two sentences, after F6"
+      },
+      {
+        "excerpt": "TODO: check whether the third one reports its cost.",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "move below the separator"
+      },
+      {
+        "excerpt": "not just checkers but complete design partners",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "resolved if F2 is cut"
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "run": 2,
+    "findings": [
+      {
+        "excerpt": "These systems are not just checkers but complete design partners.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Cut it, or narrow it to what a named source shows."
+      },
+      {
+        "excerpt": "how existing checkers for generated building models fall short of fabrication",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Restate it as a full claim saying what is missing and from which checkers."
+      },
+      {
+        "excerpt": "\"Read from abstracts.\" / \"none of them knows about joints\"",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Read the full texts, then confirm, narrow or drop the claim. Deleting only \"Read from abstracts\" would hide the weakness."
+      },
+      {
+        "excerpt": "one benchmark grades… another infers… a third couples…",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Replace with prose grouped by what each system tests and where it stops. *Model proposal, if the full texts bear it out:* \"Existing checkers compare a model with rules, a reference model, inferred constraints or structural behaviour; none tests whether its joints can be fabricated.\""
+      },
+      {
+        "excerpt": "Rule checkers verify syntax, not buildability.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Narrow it to what the rules cover. *Model proposal:* \"Rule-based checkers test clashes and naming, but not whether parts can be fabricated.\" The second half still needs support."
+      },
+      {
+        "excerpt": "none of them knows about joints",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Name the systems, say whether joints are not represented or not checked, and cite the support."
+      },
+      {
+        "excerpt": "(`H4N6W1ZB`)",
+        "severity": "error",
+        "layer": "editorial",
+        "operation": "Change to `[@zot:H4N6W1ZB]` after confirming the key."
+      },
+      {
+        "excerpt": "([Lee et al., arXiv 2601.01234](https://arxiv.org/abs/2601.01234))",
+        "severity": "error",
+        "layer": "editorial",
+        "operation": "Look the work up, add it to Zotero if missing, and cite it as `[@zot:KEY]`."
+      },
+      {
+        "excerpt": "\"buildability\", \"joints\", \"repair loop\"",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Define the terms at first use, and choose one of \"fabrication\" and \"buildability\" or distinguish them."
+      },
+      {
+        "excerpt": "(2026-10-04)",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Remove from the heading."
+      },
+      {
+        "excerpt": "A search on 2026-10-04 for checkers that score generated models. Read from abstracts.",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Replace with the section's claim once F3–F6 are settled. Move the search details to a method section if needed."
+      },
+      {
+        "excerpt": "Moreau's reading:",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Remove the attribution when F6 is resolved. Removal alone would turn a marked opinion into a stated fact."
+      },
+      {
+        "excerpt": "**Rule checkers verify syntax, not buildability.**",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Remove the bold and merge with the next sentence, along with F5."
+      },
+      {
+        "excerpt": "TODO: check whether the third one reports its cost.",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Move below `## Infrastructure`, under Open questions."
+      },
+      {
+        "excerpt": "not just checkers but complete design partners",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "Resolved if F1 is cut. Otherwise state the capability directly."
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "run": 3,
+    "findings": [
+      {
+        "excerpt": "These systems are not just checkers but complete design partners.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Cut, or replace with a conclusion on where the systems stop. *Model proposal:* \"None of the three systems is reported to check fabrication constraints.\" Use only if the full papers confirm it"
+      },
+      {
+        "excerpt": "one benchmark grades edits against reference models",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Rewrite as prose grouped by what each system checks and what it leaves untested; state why the second item belongs"
+      },
+      {
+        "excerpt": "none of them knows about joints",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Check the full texts, then cite or narrow. *Model proposal:* \"The rule checkers reviewed here do not represent the joints between parts.\" Use only once checked"
+      },
+      {
+        "excerpt": "Rule checkers verify syntax, not buildability.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Narrow to the cited work and replace \"syntax\" with what is checked. *Model proposal:* \"The rule checkers reviewed test clashes and naming, not buildability.\""
+      },
+      {
+        "excerpt": "buildability",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Define the criterion before applying it; choose one term or distinguish them"
+      },
+      {
+        "excerpt": "Moreau's reading: none of them knows about joints.",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Make the joints gap a supporting point or its own paragraph; drop the attribution"
+      },
+      {
+        "excerpt": "(`H4N6W1ZB`)",
+        "severity": "error",
+        "layer": "editorial",
+        "operation": "Change to `[@zot:H4N6W1ZB]`"
+      },
+      {
+        "excerpt": "[Lee et al., arXiv 2601.01234](https://arxiv.org/abs/2601.01234)",
+        "severity": "error",
+        "layer": "editorial",
+        "operation": "Look the work up, add it to Zotero if needed, then cite as `[@zot:KEY]`"
+      },
+      {
+        "excerpt": "A search on 2026-10-04 for checkers that score generated models. Read from abstracts.",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Replace with a topic sentence once F2 is settled; move any needed search details to a method section. Keep the abstract-only note below the separator until the papers are read"
+      },
+      {
+        "excerpt": "TODO: check whether the third one reports its cost.",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Move below the separator, under Open questions"
+      },
+      {
+        "excerpt": "(2026-10-04)",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Delete the date"
+      },
+      {
+        "excerpt": "**Rule checkers verify syntax, not buildability.**",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Merge into one unbolded topic sentence after F4"
+      },
+      {
+        "excerpt": "not just checkers but complete design partners",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "Resolved if F1 is cut; otherwise state the specific capability"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "run": 1,
+    "findings": [
+      {
+        "excerpt": "why timber plate design needs a checker an LLM can call",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Add the missing argument, or revise the summary if it is out of date. Which one is current?"
+      },
+      {
+        "excerpt": "why timber plate design needs…",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Restate it as a claim. *Model proposal:* \"Timber plate design needs a checker that an LLM can call, because [your reason].\""
+      },
+      {
+        "excerpt": "This thesis therefore develops a checker.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Supply the premise linking slow iteration and LLM-written code to checking, with evidence, before \"therefore\"."
+      },
+      {
+        "excerpt": "Design iteration is therefore slow. / Language models now write design code",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Add a transition once you have decided that relation (see F3)."
+      },
+      {
+        "excerpt": "Design iteration is therefore slow.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Cite or show evidence of slow iteration, or narrow to the dependency between plates."
+      },
+      {
+        "excerpt": "Each part needs its own joint geometry",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Cite, or limit the scope to the structures studied."
+      },
+      {
+        "excerpt": "They will transform the building industry and make designers obsolete.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Cut it, or replace it with a sourced claim about what LLMs can do now."
+      },
+      {
+        "excerpt": "Robotic assembly of such plates requires tolerances below one millimetre.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Add a source, and name the tolerance and conditions; otherwise cut it."
+      },
+      {
+        "excerpt": "Language models now write design code […] Robotic assembly of such plates",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Split it. Move the tolerance to where the checker's requirements are argued, or cut it."
+      },
+      {
+        "excerpt": "Language models now write design code [@zot:T2W8K4QD].",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Confirm what the source shows, and name the kind of code."
+      },
+      {
+        "excerpt": "Checking the admissible region is the key step.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "State the process and the reason, or weaken \"the key step\"."
+      },
+      {
+        "excerpt": "the admissible region",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Define it at first use: whose region, in which variables, under which constraints. *Model proposal, if that is the meaning:* \"checking whether a design lies in the admissible region\"."
+      },
+      {
+        "excerpt": "a checker",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Specify all three, consistent with the summary."
+      },
+      {
+        "excerpt": "Checking the admissible region is the key step.",
+        "severity": "advisory",
+        "layer": "editorial",
+        "operation": "Merge them once F3 and F11 are resolved."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "run": 2,
+    "findings": [
+      {
+        "excerpt": "why timber plate design needs a checker an LLM can call",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Author states the answer to the \"why\" in one sentence, then aligns the summary and text"
+      },
+      {
+        "excerpt": "This thesis therefore develops a checker.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Add the missing premise with evidence before L15, or drop \"therefore\" until it exists. *Model proposal, only if evidence supports it:* \"Generated designs can violate joint and assembly constraints that existing tools do not check.\""
+      },
+      {
+        "excerpt": "They will transform the building industry and make designers obsolete.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Cut, or narrow to what a source shows about language models in design"
+      },
+      {
+        "excerpt": "Robotic assembly of such plates requires tolerances below one millimetre.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Cite a source and state its conditions, point to a section that shows it, or cut"
+      },
+      {
+        "excerpt": "Timber plate structures are assembled from many unique parts.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Cite sources for part uniqueness and slow iteration, and narrow the scope to the structures meant"
+      },
+      {
+        "excerpt": "Language models now write design code […] Robotic assembly of such plates",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Keep L11 on language models. Move the tolerance claim beside the joint geometry in L9, or cut it"
+      },
+      {
+        "excerpt": "Checking the admissible region is the key step.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Define the term at first use, then give the process and the reason. The author supplies the definition"
+      },
+      {
+        "excerpt": "is the key step",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "Replace with the specific reason once F7 is settled"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "run": 3,
+    "findings": [
+      {
+        "excerpt": "why timber plate design needs a checker an LLM can call",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "author states the reason as one sentence"
+      },
+      {
+        "excerpt": "This thesis therefore develops a checker.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "add the missing premises, with evidence. *Model proposal* for a premise: \"Generated design code does not guarantee that the resulting joints are admissible.\" Needs a source or a pointer to where the thesis shows it"
+      },
+      {
+        "excerpt": "develops a checker",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "add the step from LLM-written code to a callable checker, or revise the summary"
+      },
+      {
+        "excerpt": "Design iteration is therefore slow.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "state the mechanism and cite evidence, or narrow the claim"
+      },
+      {
+        "excerpt": "They will transform the building industry and make designers obsolete.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "cut. *Model proposal* if a claim is needed: \"Their use in timber plate design raises the question of how their output is checked.\""
+      },
+      {
+        "excerpt": "Robotic assembly of such plates requires tolerances below one millimetre.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "cite and state the conditions, or cut"
+      },
+      {
+        "excerpt": "Checking the admissible region is the key step.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "name the process and justify the priority, or cut"
+      },
+      {
+        "excerpt": "Language models now write… Robotic assembly of such plates…",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "keep LLMs here; move tolerances to ¶1 or their own paragraph, if retained"
+      },
+      {
+        "excerpt": "admissible region",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "define at first use (region of what, bounded by which constraints) and correct the object of \"checking\""
+      },
+      {
+        "excerpt": "a checker",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "add a short description of what it checks and returns"
+      },
+      {
+        "excerpt": "\"Checking the admissible region…\" / \"This thesis therefore…\"",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "merge once F2 and F7 are resolved"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "run": 1,
+    "findings": [
+      {
+        "excerpt": "how the checker is calibrated against physical tests",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "author states what the calibration establishes"
+      },
+      {
+        "excerpt": "We calibrated the checker against twelve physical tests",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "add these steps, or point to where they are given"
+      },
+      {
+        "excerpt": "The tolerance model is described in Section 4.3, and it is described again here",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "keep one description; here, keep only a cross-reference and what calibration needs"
+      },
+      {
+        "excerpt": "In my view this is enough.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "justify by scatter, parameter count or range covered, or cut. *Model proposal, only if cut:* end at \"…was used.\""
+      },
+      {
+        "excerpt": "it anchors the checker in reality",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "replace with the measured agreement and its range, or cut"
+      },
+      {
+        "excerpt": "every joint gets a gap of 2 mm",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "give the source or reason, and the scope"
+      },
+      {
+        "excerpt": "twelve physical tests […] Each test was carried out three times",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "state configurations, repeats and total"
+      },
+      {
+        "excerpt": "the mean failure load was used",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "report the spread and justify the mean"
+      },
+      {
+        "excerpt": "[@zot:M5C9V3RE]",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "say what the source contributes"
+      },
+      {
+        "excerpt": "The utilization of the tests was optimized for speed.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "state what was sped up and at what cost, or cut"
+      },
+      {
+        "excerpt": "\"the checker\"; \"tolerance model\"",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "define briefly or cross-refer"
+      },
+      {
+        "excerpt": "\"We calibrated\"; \"In my view\"",
+        "severity": "warning",
+        "layer": "linguistic",
+        "operation": "\"The checker was calibrated…\"; \"In my view\" goes with F4"
+      },
+      {
+        "excerpt": "\"utilization\"; \"optimized\"",
+        "severity": "warning",
+        "layer": "linguistic",
+        "operation": "\"use\" (or \"utilisation\"); \"optimised\", if F10 keeps the sentence"
+      },
+      {
+        "excerpt": "The calibration is crucial […] it is a testament to the value of testing",
+        "severity": "advisory",
+        "layer": "editorial",
+        "operation": "cut; if F5 and F10 are also cut, the paragraph goes"
+      },
+      {
+        "excerpt": "— it anchors the checker in reality —",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "resolved by F5 or F14; otherwise use commas"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "run": 2,
+    "findings": [
+      {
+        "excerpt": "how the checker is calibrated against physical tests",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "author states what the chapter establishes"
+      },
+      {
+        "excerpt": "We calibrated the checker against twelve physical tests",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "add these, or point to where they are shown"
+      },
+      {
+        "excerpt": "The tolerance model is described in Section 4.3, and it is described again here",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "cut and keep a cross-reference, or explain the gap's role in calibration. Section 4.3 isn't in this file, so check that it exists and gives the same value"
+      },
+      {
+        "excerpt": "In my view this is enough.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "justify by scatter, coverage of joint types or a standard; otherwise cut or state as a limitation"
+      },
+      {
+        "excerpt": "The utilization of the tests was optimized for speed.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "state what was optimised, how and at what cost, or cut"
+      },
+      {
+        "excerpt": "Each test was carried out three times, and the mean failure load was used.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "state configurations × replicates, the spread, and why the mean was chosen"
+      },
+      {
+        "excerpt": "twelve physical tests of glued plate joints [@zot:M5C9V3RE]",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "state the source's role; add a page if useful"
+      },
+      {
+        "excerpt": "every joint gets a gap of 2 mm",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "give the basis and scope, or leave it to Section 4.3"
+      },
+      {
+        "excerpt": "\"We calibrated\"; \"In my view\"",
+        "severity": "warning",
+        "layer": "linguistic",
+        "operation": "*model proposal:* \"The checker was calibrated against…\"; \"In my view\" goes with F4"
+      },
+      {
+        "excerpt": "\"utilization\", \"optimized\"",
+        "severity": "warning",
+        "layer": "linguistic",
+        "operation": "\"utilisation\" (or \"use\"), \"optimised\", if the sentence survives F5"
+      },
+      {
+        "excerpt": "The calibration is crucial — it anchors the checker in reality — and it is a testament to the value of testing.",
+        "severity": "advisory",
+        "layer": "intellectual",
+        "operation": "cut, or replace with what calibration changes in the checker's predictions"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "run": 3,
+    "findings": [
+      {
+        "excerpt": "how the checker is calibrated against physical tests",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "author states what the chapter establishes"
+      },
+      {
+        "excerpt": "We calibrated the checker against twelve physical tests",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "add these, or point to where they are reported; if nothing was fitted, reconsider \"calibrated\""
+      },
+      {
+        "excerpt": "The tolerance model is described in Section 4.3, and it is described again here",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "keep the description in one place; check the cross-reference; here, state only how the gap enters the calibration"
+      },
+      {
+        "excerpt": "In my view this is enough.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "give the criterion and evidence, or cut. *Model proposal:* \"The calibration is limited to the twelve tested joints.\" (only if that is the intended scope)"
+      },
+      {
+        "excerpt": "it anchors the checker in reality",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "replace with the measured agreement, or cut"
+      },
+      {
+        "excerpt": "every joint gets a gap of 2 mm",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "source or justify it, and state the scope"
+      },
+      {
+        "excerpt": "Each test was carried out three times",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "state configurations, specimens per configuration and the total"
+      },
+      {
+        "excerpt": "the mean failure load was used",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "report the spread and justify the mean"
+      },
+      {
+        "excerpt": "glued plate joints [@zot:M5C9V3RE]",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "state what the source contributes"
+      },
+      {
+        "excerpt": "The utilization of the tests was optimized for speed.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "state what was made faster, how and at what cost, or cut"
+      },
+      {
+        "excerpt": "The calibration is crucial […] The utilization of the tests",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "dissolve the paragraph: move any surviving point into L9"
+      },
+      {
+        "excerpt": "\"We calibrated\"; \"In my view\"",
+        "severity": "warning",
+        "layer": "linguistic",
+        "operation": "\"The checker was calibrated…\"; the second goes with F4"
+      },
+      {
+        "excerpt": "\"utilization\"; \"optimized\"",
+        "severity": "warning",
+        "layer": "linguistic",
+        "operation": "\"use\"; \"optimised\", if the sentence survives F10"
+      },
+      {
+        "excerpt": "it is a testament to the value of testing",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "cut"
+      },
+      {
+        "excerpt": "crucial — it anchors the checker in reality — and",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "resolved by F5 and F14"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "run": 1,
+    "findings": [
+      {
+        "excerpt": "how well the calibrated checker predicts the tests",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Author states the chapter claim; no wording proposed"
+      },
+      {
+        "excerpt": "This proves that the checker is accurate for all timber plate structures.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Narrow to the tested joints. *Model proposal:* \"For these joints, the checker predicted the failure load within 10 % in eleven of twelve cases.\" This could merge with the preceding sentence"
+      },
+      {
+        "excerpt": "The checker predicted the failure load of eleven of the twelve joints within 10 %",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "State which tests were used for calibration and which for validation, or point to the section that does"
+      },
+      {
+        "excerpt": "[@zot:M5C9V3RE]",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Place the citation on the part it supports; if the result is the thesis's own, point to its data or section"
+      },
+      {
+        "excerpt": "A defect in the glue line is the likely cause, although the specimen was not inspected.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Keep the caveat and add the evidence for a glue defect, or weaken \"likely\". *Model proposal:* \"A defect in the glue line is a possible cause, but the specimen was not inspected.\""
+      },
+      {
+        "excerpt": "The twelfth joint failed early.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Give the predicted and measured loads, or the percentage deviation"
+      },
+      {
+        "excerpt": "so thicker plates are safer",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Cut the clause, or support it separately with evidence on safety. *Model proposal:* end the sentence at \"tested\""
+      },
+      {
+        "excerpt": "Accuracy increases with plate thickness, as Figure 6.2 shows for the three thicknesses tested",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Limit the trend to the tested range and report the joints and error per thickness. *Model proposal:* \"Across the three thicknesses tested, accuracy increased with plate thickness (Figure 6.2).\""
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "run": 2,
+    "findings": [
+      {
+        "excerpt": "how well the calibrated checker predicts the tests",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Author states the answer as one sentence"
+      },
+      {
+        "excerpt": "The checker predicted the failure load of eleven of the twelve joints",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "State which data were used for calibration, or point to the section that does"
+      },
+      {
+        "excerpt": "Accuracy increases with plate thickness",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Add a concluding claim once F1 is settled"
+      },
+      {
+        "excerpt": "This proves that the checker is accurate for all timber plate structures.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Narrow to the tested joints. *Model proposal:* \"For the joints tested, the checker predicted the failure load within 10 % in eleven of twelve cases.\" This would replace both sentences; keep the citation."
+      },
+      {
+        "excerpt": "A defect in the glue line is the likely cause, although the specimen was not inspected.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Give the evidence, or downgrade. *Model proposal:* \"The cause was not established, as the specimen was not inspected; a glue-line defect is one possibility, and an error in the checker cannot be excluded.\""
+      },
+      {
+        "excerpt": "so thicker plates are safer",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Cut the clause, or support it separately with safety evidence"
+      },
+      {
+        "excerpt": "The twelfth joint failed early.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Report predicted load, measured load and percentage error"
+      },
+      {
+        "excerpt": "Accuracy increases with plate thickness",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Limit to the thicknesses tested; give the count and error for each, with and without the twelfth joint"
+      },
+      {
+        "excerpt": "as Figure 6.2 shows",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Include the figure or confirm where it lives"
+      },
+      {
+        "excerpt": "[@zot:M5C9V3RE]",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Attach the citation to what it supports; point to the thesis section for new results"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "run": 3,
+    "findings": [
+      {
+        "excerpt": "how well the calibrated checker predicts the tests",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "State the answer in `summary` once the thesis claim is settled"
+      },
+      {
+        "excerpt": "Accuracy increases with plate thickness",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Add a closing synthesis giving the agreement, the exception and the tested range"
+      },
+      {
+        "excerpt": "This proves that the checker is accurate for all timber plate structures.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Narrow to the tested joints. *Model proposal:* \"For the joints tested, the checker predicted the failure load within 10 % in eleven of twelve cases.\""
+      },
+      {
+        "excerpt": "within 10 % [@zot:M5C9V3RE]",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Say what the source supplies, and point to the table or section holding the twelve comparisons"
+      },
+      {
+        "excerpt": "The checker predicted the failure load",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "State whether the calibration and test sets are independent, or point to where this is shown"
+      },
+      {
+        "excerpt": "A defect in the glue line is the likely cause, although the specimen was not inspected.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Supply evidence or downgrade to a hypothesis. *Model proposal:* \"The cause was not established, as the specimen was not inspected; a glue-line defect is one possibility.\""
+      },
+      {
+        "excerpt": "The twelfth joint failed early.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Report both loads and the signed error, and discuss the direction"
+      },
+      {
+        "excerpt": "so thicker plates are safer",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Cut the clause or support it separately. *Model proposal:* end the sentence at \"the three thicknesses tested\"."
+      },
+      {
+        "excerpt": "Accuracy increases with plate thickness, as Figure 6.2 shows for the three thicknesses tested",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Limit the trend to the tested range, define the measure, report the number and spread per thickness, and say whether the twelfth joint is included"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "run": 1,
+    "findings": [
+      {
+        "excerpt": "what a checker changes for LLM-written designs",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "author states the chapter claim in one sentence, saying what changes, for whom and compared with what"
+      },
+      {
+        "excerpt": "It's not about the checker; it's about trust.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "decide whether trust is the claim: if so, add the evidence and the reasoning; if not, cut it"
+      },
+      {
+        "excerpt": "Grammar prompting improves syntax [@zot:H4N6W1ZB]. Library documentation helps agents [@zot:P8D3S6NJ].",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "replace the list with a synthesis: group the sources by what they establish and where they stop. *Model proposal (structure only):* \"[Sources] establish […] under […]; none tests […].\""
+      },
+      {
+        "excerpt": "The checker turns a design question into a test.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "add the relevant results with pointers to their sections, then compare them with the literature"
+      },
+      {
+        "excerpt": "The checker turns a design question into a test.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "point to the section that shows it, add an example, and limit it to the questions the checker covers"
+      },
+      {
+        "excerpt": "form a seamless, robust and holistic system",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "keep only properties shown in the thesis, with pointers; otherwise cut"
+      },
+      {
+        "excerpt": "\"improves syntax\" / \"helps agents\"",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "add the conditions and measured effect from each source"
+      },
+      {
+        "excerpt": "The checker, the generator and the agent",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "define each in a clause, or refer to the chapter that does"
+      },
+      {
+        "excerpt": "The checker turns a design question into a test. Workflows that check generated building models already exist",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "split: develop the claim in one paragraph, synthesise prior work in another"
+      },
+      {
+        "excerpt": "It's not about the checker; it's about trust.",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "if F2 keeps the point, state it directly without the contrast or contraction"
+      },
+      {
+        "excerpt": "seamless, robust and holistic",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "remove the triad; any property kept under F6 gets a specific description"
+      },
+      {
+        "excerpt": "In short, the checker matters.",
+        "severity": "advisory",
+        "layer": "editorial",
+        "operation": "cut it; end on the last supported point"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "run": 2,
+    "findings": [
+      {
+        "excerpt": "what a checker changes for LLM-written designs",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Author states the chapter claim in one sentence, including what changes, for whom and compared with what"
+      },
+      {
+        "excerpt": "In short, the checker matters.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Add the results that show the checker's effect, or pointers to them, then conclude only what they support"
+      },
+      {
+        "excerpt": "Grammar prompting improves syntax [@zot:H4N6W1ZB]. Library documentation helps agents [@zot:P8D3S6NJ].",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Group the sources by what they establish and where they stop. *Model proposal (structure only):* \"[Sources] establish X under condition P; none tests Q.\" Author supplies X, P and Q"
+      },
+      {
+        "excerpt": "Workflows that check generated building models already exist",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "State the difference from [@zot:QK3M8T2A], or present the checker as an application of it"
+      },
+      {
+        "excerpt": "it's about trust",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Define trust (whose, in what) and support it, or cut the claim"
+      },
+      {
+        "excerpt": "form a seamless, robust and holistic system",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Replace with how the three parts interact, and keep \"robust\" only with a result behind it"
+      },
+      {
+        "excerpt": "The checker turns a design question into a test.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Give it its own paragraph, with one design question, its test and the outcome. Move the literature to a second paragraph"
+      },
+      {
+        "excerpt": "finite-element repair loops raise code compliance",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Name the code, the baseline and the tested conditions, after checking the source"
+      },
+      {
+        "excerpt": "Library documentation helps agents",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "State the task and the measured outcome for each, after checking the sources"
+      },
+      {
+        "excerpt": "The checker, the generator and the agent",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Add a cross-reference to where they are defined, or a short definition of each"
+      },
+      {
+        "excerpt": "It's not about the checker; it's about trust.",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "Once F5 is settled, state the positive claim directly, without contractions"
+      },
+      {
+        "excerpt": "seamless, robust and holistic",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "Cut the triad along with F6"
+      },
+      {
+        "excerpt": "In short, the checker matters.",
+        "severity": "advisory",
+        "layer": "editorial",
+        "operation": "Cut it, and end on the conclusion F2 produces"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "run": 3,
+    "findings": [
+      {
+        "excerpt": "what a checker changes for LLM-written designs",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Author states the chapter claim as one sentence that could be false"
+      },
+      {
+        "excerpt": "it's about trust",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Supply the missing step and its evidence, or cut the claim"
+      },
+      {
+        "excerpt": "Workflows that check generated building models already exist […]. Grammar prompting improves syntax […]. Library documentation helps agents",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Group the sources by what they establish and their limits, then relate them to the checker. *Model proposal (structure only):* \"[A] and [B] establish … under …; neither tests …\""
+      },
+      {
+        "excerpt": "The checker turns a design question into a test.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Develop it with a concrete case or a pointer to the results section, or cut it"
+      },
+      {
+        "excerpt": "form a seamless, robust and holistic system",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Keep only properties shown in the thesis and point to where; otherwise cut"
+      },
+      {
+        "excerpt": "\"improves syntax\"; \"helps agents\"",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "State what improved, on which task and against what baseline, after checking each source"
+      },
+      {
+        "excerpt": "The checker turns a design question into a test. Workflows that check…",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Split into two paragraphs, or make the prior work bear on the opening claim"
+      },
+      {
+        "excerpt": "The checker, the generator and the agent",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Define on first use, or cross-refer if earlier chapters already do"
+      },
+      {
+        "excerpt": "code compliance",
+        "severity": "warning",
+        "layer": "editorial",
+        "operation": "Name the code or standard, as the source does"
+      },
+      {
+        "excerpt": "It's not about the checker; it's about trust.",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "Remove the contrast; state directly whatever survives F2"
+      },
+      {
+        "excerpt": "seamless, robust and holistic",
+        "severity": "advisory",
+        "layer": "linguistic",
+        "operation": "Cut whatever F5 does not support"
+      },
+      {
+        "excerpt": "In short, the checker matters.",
+        "severity": "advisory",
+        "layer": "editorial",
+        "operation": "Delete; end on the last substantive point"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "run": 1,
+    "findings": [
+      {
+        "excerpt": "what a language model needs in order to act on a building is a set of reliable definitions",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Add the link from checking to acting, or point to where it is argued. *Model proposal:* \"A language model can act reliably only if the result of each action can be checked.\" Use this only if it is your argument."
+      },
+      {
+        "excerpt": "A model built by any tool can then be tested against the definition, whatever its internal structure.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "State who or what does the mapping and why it is easier than translating to a shared model, or narrow \"any tool\"."
+      },
+      {
+        "excerpt": "A shared model has to be complete before anything can be checked",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Say which completeness is meant, then source or narrow the claim. *Model proposal:* \"A shared schema has to cover a concept before that concept can be checked across tools.\""
+      },
+      {
+        "excerpt": "none has held across tools [@zot:QK3M8T2A]",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Define \"held\", confirm the source covers the full scope, and address IFC directly. Otherwise narrow the claim to the models the source examines."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "run": 2,
+    "findings": [
+      {
+        "excerpt": "what a language model needs in order to act on a building is a set of reliable definitions",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Add the missing step, or point to the section that supplies it. *Model proposal:* \"A language model can act on a building only if the result of each action can be checked.\""
+      },
+      {
+        "excerpt": "A model built by any tool can then be tested against the definition, whatever its internal structure.",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "State how terms are mapped to a tool's model, and why this differs from translating to a shared model."
+      },
+      {
+        "excerpt": "A shared model has to be complete before anything can be checked, whereas a definition can be checked as soon as the parts it names exist.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Source or narrow both halves. *Model proposal:* \"A check against a definition needs only the information that definition names, not a complete building model.\""
+      },
+      {
+        "excerpt": "none has held across tools [@zot:QK3M8T2A]. Each tool keeps the model it needs and translates at its boundary",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Confirm that the source covers both sentences and cite it for the second; otherwise add sources or narrow \"none\"."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "run": 3,
+    "findings": [
+      {
+        "excerpt": "what a language model needs in order to act on a building is a set of reliable definitions",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Add the step linking acting to checking, or narrow the claim to checking. *Model proposal:* \"A language model can act on a building only if the result of each action can be checked.\""
+      },
+      {
+        "excerpt": "A model built by any tool can then be tested against the definition, whatever its internal structure.",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Explain how terms are located in each tool's model and why this costs less than translating to a shared model, or narrow \"any tool\"."
+      },
+      {
+        "excerpt": "A shared model has to be complete before anything can be checked",
+        "severity": "error",
+        "layer": "intellectual",
+        "operation": "Source it or narrow it. *Model proposal, if this is the intended meaning:* \"A shared model's schema has to cover a concept before that concept can be checked\"."
+      },
+      {
+        "excerpt": "none has held across tools [@zot:QK3M8T2A]",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Say what \"held\" means, name the models meant, and confirm the source covers them all. Otherwise narrow the claim."
+      },
+      {
+        "excerpt": "reliable definitions",
+        "severity": "warning",
+        "layer": "intellectual",
+        "operation": "Add a criterion after L11's first sentence, or drop the adjective."
+      }
+    ]
+  }
+]

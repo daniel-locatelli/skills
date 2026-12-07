@@ -1,0 +1,1311 @@
+[
+ {
+  "id": 1,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"why existing glue-path planners do not transfer to on-site joints\"",
+    "problem": "names a question, not its answer; no thesis claim to check it against",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "author states the reason in `summary` and settles the thesis claim"
+   },
+   {
+    "excerpt": "\"this fails on site\"",
+    "problem": "hypothesis with no evidence or source; no argument links it to the nominal model",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "supply the missing premise (what differs on site, and why that defeats a nominal path) with evidence, or keep it explicitly as a hypothesis to be tested"
+   },
+   {
+    "excerpt": "\"- one planner optimises the nozzle speed for bead width\"",
+    "problem": "one source per bullet, never connected; nothing says whether these are also offline planners",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "replace the list with prose grouping planners by what they assume about the workpiece and where they stop. *Model proposal for the grouping:* nominal model / scanned edge / demonstrations"
+   },
+   {
+    "excerpt": "\"[Haas et al., arXiv 2602.04321](https://arxiv.org/abs/2602.04321)\"",
+    "problem": "wrong record: the ID belongs to a lattice-theory paper by Gábor Czédli (details below)",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "find the intended paper, check it supports the claim, then cite it as `[@zot:KEY]`; otherwise drop the bullet"
+   },
+   {
+    "excerpt": "\"Scanning removes every source of error in gluing.\"",
+    "problem": "unsourced absolute; a scan of the edge does not by itself address errors such as bead width, which L13 treats separately",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cut, or narrow to the error the source shows scanning reduces. *Model proposal:* \"Scanning the edge can reduce errors caused by deviation from the nominal geometry [source needed].\""
+   },
+   {
+    "excerpt": "\"(`V3J7C5RP`)\"",
+    "problem": "Zotero key in backticks",
+    "severity": "error",
+    "layer": "editorial",
+    "operation": "change to `[@zot:V3J7C5RP]`"
+   },
+   {
+    "excerpt": "\"Only the introductions were read.\"",
+    "problem": "process note that also discloses a limit on the evidence",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "read the methods and results first, then remove it; until then, move it below the separator"
+   },
+   {
+    "excerpt": "\"nominal model\"",
+    "problem": "not defined; \"on site\" is also left unspecified",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "define each at first use"
+   },
+   {
+    "excerpt": "\"(2026-09-17)\"; \"On 2026-09-17 the planner literature was searched again.\"",
+    "problem": "dates record note-taking, not an event",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "drop the heading date; cut the search sentence, or move it to a method section if needed"
+   },
+   {
+    "excerpt": "\"Moreau's hypothesis:\"",
+    "problem": "author in the third person",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "use an impersonal form that **keeps the hypothesis status**, e.g. \"It is hypothesised that…\"; settle F2 first"
+   },
+   {
+    "excerpt": "\"**Offline planners assume a known workpiece.**\"",
+    "problem": "bold opener, largely repeated by the next sentence",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "remove the bold and merge the two sentences"
+   },
+   {
+    "excerpt": "\"TODO: ask whether the second one was tested outdoors.\"",
+    "problem": "to-do in thesis text",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "move below the separator as an open question; resolve it before finalising F3"
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"why existing glue-path planners do not transfer to on-site joints\" / \"Moreau's hypothesis: this fails on site.\"",
+    "problem": "The summary presupposes non-transfer as fact; the text only hypothesises it",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Decide whether it is a finding or a hypothesis, then align both. If a finding, add evidence; if a hypothesis, say where it is tested"
+   },
+   {
+    "excerpt": "\"Scanning removes every source of error in gluing.\"",
+    "problem": "Contradicts the chapter's claim for planners that scan",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Resolve together with F8: state what scanning does and does not solve on site"
+   },
+   {
+    "excerpt": "\"this fails on site\"",
+    "problem": "Missing step: nothing says how site conditions break the known-workpiece assumption, or what \"fails\" means",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Add the mechanism, its evidence and a failure criterion. *Model proposal, if it is what you mean:* \"On site, the joint may deviate from the nominal model, so a path computed from that model may miss it.\""
+   },
+   {
+    "excerpt": "\"one planner optimises…\" / \"a second one uses…\" / \"another learns…\"",
+    "problem": "One source per bullet, with no synthesis",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Replace with prose grouping the planners by what each assumes about the joint. You supply the synthesis after reading the papers"
+   },
+   {
+    "excerpt": "\"Offline planners assume a known workpiece.\"",
+    "problem": "Unclear whether the three listed planners are offline planners. One scans the edge, so it may not rely on the nominal model alone",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Define \"offline planner\" and say which listed works fall under it"
+   },
+   {
+    "excerpt": "\"(2026-09-17)\"",
+    "problem": "Records when the note was written, not an event",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Delete the date from the heading"
+   },
+   {
+    "excerpt": "\"Only the introductions were read.\"",
+    "problem": "Process narration that also discloses a thin evidence base",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Read the relevant methods and results first. Move the reading status below the separator as an open task, and the search record to a method section if needed"
+   },
+   {
+    "excerpt": "\"Scanning removes every source of error in gluing.\"",
+    "problem": "Universal claim, no source",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Cite and narrow, or cut. *Model proposal:* \"Scanning the edge can reduce errors caused by deviations from the nominal geometry\", with a source that shows it"
+   },
+   {
+    "excerpt": "\"(`V3J7C5RP`)\"",
+    "problem": "Zotero key in backticks",
+    "severity": "error",
+    "layer": "editorial",
+    "operation": "Change to `[@zot:V3J7C5RP]` after confirming the key"
+   },
+   {
+    "excerpt": "\"arXiv 2602.04321\"",
+    "problem": "Source cited as a link",
+    "severity": "error",
+    "layer": "editorial",
+    "operation": "Look the work up, add it to Zotero if absent, and cite as `[@zot:KEY]`"
+   },
+   {
+    "excerpt": "\"Offline planners compute the nozzle path… Moreau's hypothesis: this fails on site.\"",
+    "problem": "Two claims in one paragraph: how planners work, and that they fail on site",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Separate the literature claim from the hypothesis, and develop the latter under F3"
+   },
+   {
+    "excerpt": "\"Moreau's hypothesis:\"",
+    "problem": "Author in the third person",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "Recast impersonally, keeping the hypothesis status. *Model proposal:* \"It is hypothesised here that…\""
+   },
+   {
+    "excerpt": "\"**Offline planners assume a known workpiece.**\"",
+    "problem": "Bold topic sentence, partly repeated by the next sentence",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Remove the bold and merge the two sentences, keeping the citation on the part it supports"
+   },
+   {
+    "excerpt": "\"TODO: ask whether the second one was tested outdoors.\"",
+    "problem": "To-do in thesis text",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Move below the separator under Open questions, and check the paper before contacting its authors"
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"why existing glue-path planners do not transfer to on-site joints\"",
+    "problem": "names a question, not an answer",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "state the reason in `summary`; I propose none, as the claim is yours"
+   },
+   {
+    "excerpt": "\"Moreau's hypothesis: this fails on site.\"",
+    "problem": "the chapter's central point rests on opinion; no source, data or mechanism, and \"this\" is vague",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "say what differs on site and which planner assumption it breaks, with evidence; or mark it as a hypothesis and point to where it is tested"
+   },
+   {
+    "excerpt": "\"one planner optimises the nozzle speed for bead width\"",
+    "problem": "one source per bullet, never compared",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "replace the list with a synthesis: what the planners share and where they stop. *Model proposal, once the sources are read:* \"These planners differ in their input (nominal model, edge scan, demonstrations), but none is evaluated on on-site joints.\""
+   },
+   {
+    "excerpt": "\"a second one uses a laser scan of the edge\"",
+    "problem": "listed under offline planners that use the nominal model, yet it measures the part; L15 is similarly unclear",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "decide whether the L14 and L15 planners are offline; define \"offline\" and group by input"
+   },
+   {
+    "excerpt": "\"Scanning removes every source of error in gluing.\"",
+    "problem": "absolute and unsourced; a scan measures geometry, and nothing here shows it addresses other errors",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cite and narrow, or cut. *Model proposal:* \"Scanning can reduce errors caused by deviations between the nominal and actual edge [source needed].\""
+   },
+   {
+    "excerpt": "\"[Haas et al., arXiv 2602.04321](https://arxiv.org/abs/2602.04321)\"",
+    "problem": "the ID belongs to Czédli (2026), \"Lattices with congruence densities larger than 3/32\" ([arXiv 2602.04321](https://arxiv.org/abs/2602.04321)), not to Haas or gluing; also a link, not a citation",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "find the intended paper and cite it as `[@zot:KEY]`; if it can't be found, drop the bullet"
+   },
+   {
+    "excerpt": "\"(`V3J7C5RP`)\"",
+    "problem": "Zotero key in backticks",
+    "severity": "error",
+    "layer": "editorial",
+    "operation": "change to `[@zot:V3J7C5RP]` after confirming the key"
+   },
+   {
+    "excerpt": "\"Offline planners compute the nozzle path from the nominal model of the part [@zot:B4T8Y1KM].\"",
+    "problem": "a statement about all offline planners rests on one source; support not verified",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "confirm it supports the general claim, add sources, or narrow to that planner"
+   },
+   {
+    "excerpt": "\"Only the introductions were read.\"",
+    "problem": "process narration, which also reveals that the sources were not read in full",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "read the methods and evaluations first, **then** cut the sentence; cutting it alone would hide the weakness"
+   },
+   {
+    "excerpt": "\"On 2026-09-17 the planner literature was searched again.\"",
+    "problem": "dated process narration",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "cut; describe the search once in a method section if needed"
+   },
+   {
+    "excerpt": "\"## Glue-path planners (2026-09-17)\"",
+    "problem": "note date in the heading",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "remove the date"
+   },
+   {
+    "excerpt": "\"**Offline planners assume a known workpiece.**\"",
+    "problem": "bold opener, largely repeated by the next sentence",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "remove the bold and merge the two sentences, keeping the citation on the part it supports"
+   },
+   {
+    "excerpt": "\"Moreau's hypothesis:\"",
+    "problem": "author in the third person",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "recast impersonally once F2 is decided, keeping its status as a hypothesis"
+   },
+   {
+    "excerpt": "\"TODO: ask whether the second one was tested outdoors.\"",
+    "problem": "to-do in thesis text",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "move below the separator under Open questions, and resolve before writing F3"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"The planner must therefore measure the joint before it plans the path.\"",
+    "problem": "Non-sequitur: carrying a nozzle does not imply measuring first. No premise says that joint gaps vary on site, that the variation matters, or that a fixed path cannot absorb it.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Supply the missing premises with evidence. *Model proposal:* site tolerances make the gap vary → the gap sets the glue-line thickness → thickness governs strength → so the gap must be known before the path is planned."
+   },
+   {
+    "excerpt": "\"Mobile robots have placed timber plates on site\" / \"Mobile robots can carry a nozzle.\"",
+    "problem": "Robot capability is split by two paragraphs on joint quality.",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Reorder: site conditions → joint quality → robot capability → planner requirement."
+   },
+   {
+    "excerpt": "\"On site neither is controlled.\"",
+    "problem": "The section opens on temperature and humidity, then drops them. Measuring a joint does not address climate.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Connect climate to the argument, or open with joint geometry and limit climate to a scope remark."
+   },
+   {
+    "excerpt": "\"Glued joints between timber plates are usually made in a factory, where temperature and humidity are controlled. On site neither is controlled.\"",
+    "problem": "No source. \"Neither is controlled\" is also absolute, and enclosures or heating would be counterexamples.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Cite it and narrow the second sentence. *Model proposal:* \"On site, both are harder to control.\""
+   },
+   {
+    "excerpt": "\"They will replace every carpenter within a decade.\"",
+    "problem": "An unsourced, universal prediction. Placing plates does not support it.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Cut it."
+   },
+   {
+    "excerpt": "\"A glue line thicker than 0.3 mm loses half of its strength.\"",
+    "problem": "No source, adhesive, strength measure, reference thickness or test conditions. It reads as a sudden drop at 0.3 mm for every adhesive.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Cite it and state the adhesive, the conditions and what \"half\" is relative to. Otherwise remove the figure."
+   },
+   {
+    "excerpt": "\"The bead signature decides the quality of the joint.\"",
+    "problem": "No source, and \"decides\" makes one factor the sole cause. L11 has just presented glue-line thickness as critical.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Cite it or point to the section that shows it, weaken \"decides\" to match the evidence, and state how it relates to thickness."
+   },
+   {
+    "excerpt": "\"Mobile robots can carry a nozzle.\"",
+    "problem": "No source. Carrying a nozzle also does not show that a robot can apply adhesive accurately enough.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Cite a demonstration of on-site or mobile adhesive application, or present it as something the thesis will show."
+   },
+   {
+    "excerpt": "\"bead signature\"",
+    "problem": "The term is undefined here and absent from the style sheet's glossary.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Define it before first use. The meaning is yours to supply, so I propose none."
+   },
+   {
+    "excerpt": "\"Mobile robots have placed timber plates on site [@zot:G9X2L6HT].\"",
+    "problem": "The citation form is valid, but support is not verified.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Check all three against the source."
+   },
+   {
+    "excerpt": "\"Mobile robots have placed… They will replace… A glue line thicker than…\"",
+    "problem": "One paragraph holds three claims: robot capability, a labour forecast and adhesive strength.",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "After F5, move the glue-line sentence to the joint-quality paragraph."
+   },
+   {
+    "excerpt": "\"The planner\"",
+    "problem": "The planner appears with a definite article but was never introduced. It is also unclear whether it measures or uses a sensor's measurements.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Introduce what it plans, its inputs and what does the measuring."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"The planner must therefore measure the joint before it plans the path.\"",
+    "problem": "Non-sequitur: carrying a nozzle does not imply measuring the joint.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "State the missing premise, with evidence, or weaken the conclusion. *Model proposal:* the premise may be that joint gaps vary on site by more than the glue line tolerates, so the path cannot be planned from nominal geometry. Use it only if you hold it and can source it."
+   },
+   {
+    "excerpt": "\"On site neither is controlled.\"",
+    "problem": "Missing step: temperature and humidity are never linked to joint geometry or measurement.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Decide what climate does in the argument, then state the link or cut it."
+   },
+   {
+    "excerpt": "\"Mobile robots can carry a nozzle.\"",
+    "problem": "Robot capability is split across two paragraphs, with thickness and bead signature in between.",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Move this sentence next to the plate-placing sentence (L11), and place the joint-quality claims directly before the conclusion."
+   },
+   {
+    "excerpt": "\"On site neither is controlled.\"",
+    "problem": "Absolute and unsourced; heated or tented enclosures would be counterexamples.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Source it or narrow it. *Model proposal:* \"On site, neither is usually controlled to the same degree.\" This still needs a source."
+   },
+   {
+    "excerpt": "\"They will replace every carpenter within a decade.\"",
+    "problem": "Unsourced, absolute prediction; placing plates does not support it.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Cut it, or replace it with a sourced, bounded claim."
+   },
+   {
+    "excerpt": "\"A glue line thicker than 0.3 mm loses half of its strength.\"",
+    "problem": "No source, adhesive, strength measure, baseline or test conditions.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Cite the source and state its conditions, or remove the figure."
+   },
+   {
+    "excerpt": "\"Mobile robots have placed timber plates on site [@zot:G9X2L6HT].\"",
+    "problem": "Citation form is valid, but support is not verified.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Check the source for \"mobile\", \"timber plates\" and \"on site\"; add a page locator if it has one."
+   },
+   {
+    "excerpt": "\"Mobile robots have placed timber plates on site [@zot:G9X2L6HT]. They will replace every carpenter within a decade. A glue line thicker than 0.3 mm loses half of its strength.\"",
+    "problem": "Three claims in one paragraph: past work, labour forecast, joint strength.",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Split it: keep robots here and move the glue-line claim to the joint-quality paragraph."
+   },
+   {
+    "excerpt": "\"The bead signature decides the quality of the joint.\"",
+    "problem": "Unsourced, and \"decides\" makes it the only factor, in tension with the thickness claim in L11.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Source it, and state how it relates to thickness and climate, or narrow \"decides\" to what the evidence shows."
+   },
+   {
+    "excerpt": "\"bead signature\"",
+    "problem": "Undefined, and not in the style sheet's glossary.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Define it at first use and consider a glossary entry. I offer no definition, since the meaning is yours."
+   },
+   {
+    "excerpt": "\"Mobile robots can carry a nozzle.\"",
+    "problem": "Unsourced capability claim.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Cite a demonstration, or point to the section that shows it."
+   },
+   {
+    "excerpt": "\"The planner\"",
+    "problem": "First mention in the text, with a definite article and no introduction.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Introduce it before the conclusion, saying what it is and what it plans."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"why on-site gluing needs a planner that measures the joint first\"",
+    "problem": "names a question, not its answer",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "restate `summary` as a claim that includes the reason"
+   },
+   {
+    "excerpt": "\"The planner must therefore measure the joint before it plans the path.\"",
+    "problem": "non-sequitur: carrying a nozzle does not imply a need to measure",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "supply the missing premises before \"therefore\". *Model proposal:* joint gaps vary on site; gap variation changes glue-line thickness; thickness affects strength; the gap cannot be known without measuring. Each needs evidence"
+   },
+   {
+    "excerpt": "\"On site neither is controlled.\"",
+    "problem": "temperature and humidity are raised, then dropped; measuring a joint does not control either",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "either link climate to the need to measure, or open on geometric tolerances and keep climate as a stated limit"
+   },
+   {
+    "excerpt": "\"Glued joints between timber plates are usually made in a factory, where temperature and humidity are controlled. On site neither is controlled.\"",
+    "problem": "no source, and the second sentence is absolute: enclosures or local heating could control conditions",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cite current practice and narrow the second sentence. *Model proposal:* \"On site, neither is usually controlled to the same degree.\""
+   },
+   {
+    "excerpt": "\"They will replace every carpenter within a decade.\"",
+    "problem": "a universal forecast with no source; placing plates does not support it",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cut"
+   },
+   {
+    "excerpt": "\"A glue line thicker than 0.3 mm loses half of its strength.\"",
+    "problem": "no source; adhesive, type of strength, reference thickness and test conditions are missing",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cite the source and state its conditions; otherwise remove the figure"
+   },
+   {
+    "excerpt": "\"The bead signature decides the quality of the joint.\"",
+    "problem": "no source; \"decides\" makes one factor sufficient, in tension with the thickness (L11) and climate (L9) factors",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "source it and narrow \"decides\" to what the evidence shows, or cut it"
+   },
+   {
+    "excerpt": "\"Mobile robots can carry a nozzle.\"",
+    "problem": "no source or pointer; carrying a nozzle is also weaker than applying adhesive to the required quality",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cite a demonstration or point to the section that shows it, and state what was shown"
+   },
+   {
+    "excerpt": "\"bead signature\"",
+    "problem": "undefined",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "define it at first use, or move the claim to where it is defined"
+   },
+   {
+    "excerpt": "\"The planner\", \"measure the joint\", \"the path\"",
+    "problem": "no planner or path has been introduced, and the measured quantity is unstated",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "introduce the planner and its path, and name the quantity measured (gap, pose, surface?)"
+   },
+   {
+    "excerpt": "\"Mobile robots have placed timber plates on site […] A glue line thicker than 0.3 mm…\"",
+    "problem": "robot capability, a labour forecast and adhesive strength share one paragraph",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "split: join robot placement with the nozzle sentence (L15), and move the glue-line sentence next to the joint-quality claim (L13)"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"how the scanner that measures the joint was characterised\"",
+    "problem": "topic, not a claim; the body never mentions the joint",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "author states the chapter claim and links the edge test to joint measurement"
+   },
+   {
+    "excerpt": "\"the standard deviation of the measured gap was recorded\"",
+    "problem": "no result, pointer to results or acceptance criterion; standard deviation shows repeatability, not bias",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "add the results or a pointer, then state whether repeatability, accuracy or both are meant"
+   },
+   {
+    "excerpt": "\"The scanner mount is described in Section 3.2.\"",
+    "problem": "the set-up follows the procedure that depends on it",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "move the mount reference before L9"
+   },
+   {
+    "excerpt": "\"To repeat that description, the mount holds the scanner at 45° to the edge.\"",
+    "problem": "announced redundancy, if Section 3.2 gives the angle; that section is not in this file",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "check Section 3.2, then cut the sentence, or keep only the angle if needed here"
+   },
+   {
+    "excerpt": "\"In my opinion ten scans are sufficient.\"",
+    "problem": "sufficiency rests on opinion",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "justify by a target precision, a convergence check or a source, or drop the claim. *Model proposal, only if true:* \"Ten scans per distance were taken; the resulting uncertainty of the standard deviation is reported in Section X.\""
+   },
+   {
+    "excerpt": "\"it grounds every measurement\"",
+    "problem": "universal claim with no support; the text shows only one edge scanned at five distances",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cut, or state what the edge is a reference for and show its traceability"
+   },
+   {
+    "excerpt": "\"the measured gap\"",
+    "problem": "a gap needs two sides, but only one \"reference edge\" is described",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "define the gap and how it is extracted from a scan"
+   },
+   {
+    "excerpt": "\"five distances between 200 mm and 400 mm\"",
+    "problem": "the distances are not listed, nor is the range justified",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "list the five distances and give the reason for the range"
+   },
+   {
+    "excerpt": "\"with a matt spray before scanning\"",
+    "problem": "product and coating thickness are missing, as is any account of their effect",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "specify the spray and address its effect; confirm whether colour or reflectivity was the concern"
+   },
+   {
+    "excerpt": "\"The reference edge plays a pivotal role\"",
+    "problem": "the paragraph covers the edge's importance, then its surface preparation",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "keep the preparation and move it before the scanning procedure"
+   },
+   {
+    "excerpt": "\"We scanned a steel reference edge\"",
+    "problem": "first person; the style sheet requires impersonal voice",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "\"A steel reference edge was scanned\""
+   },
+   {
+    "excerpt": "\"In my opinion\"",
+    "problem": "first person",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "resolve through F5; rewording alone would hide the missing justification"
+   },
+   {
+    "excerpt": "\"The color of the steel was neutralized\"",
+    "problem": "US spelling",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "\"colour\", \"neutralised\""
+   },
+   {
+    "excerpt": "\"plays a pivotal role — it grounds every measurement — and stands as a testament to careful metrology\"",
+    "problem": "inflated significance, two stock words, paired dashes",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "cut the sentence, keeping any supported content from F6"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"how the scanner that measures the joint was characterised\"",
+    "problem": "A topic, not a claim",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Author states what the characterisation shows, once the thesis claim is settled"
+   },
+   {
+    "excerpt": "\"the standard deviation of the measured gap was recorded\"",
+    "problem": "No result, acceptance criterion or pointer to results. Standard deviation over repeated scans shows repeatability, not accuracy",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "State which property is characterised and the tolerance it must meet, and point to the results. If accuracy is also meant, add the comparison with a reference value"
+   },
+   {
+    "excerpt": "\"To repeat that description, the mount holds the scanner at 45° to the edge.\"",
+    "problem": "Announces its own redundancy with Section 3.2",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Cut \"To repeat that description\"; keep the angle only if this section needs it, merged with the cross-reference"
+   },
+   {
+    "excerpt": "\"The scanner mount is described in Section 3.2.\"",
+    "problem": "Setup and surface preparation follow the procedure that depends on them",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Reorder: mount and angle, edge and spray, then distances and repeats"
+   },
+   {
+    "excerpt": "\"In my opinion ten scans are sufficient.\"",
+    "problem": "Sufficiency rests on opinion; \"my\" also breaks the impersonal voice",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Support it with a precision target and the uncertainty of the standard deviation at n = 10, a pilot series, or a cited standard; otherwise drop it. *Model proposal:* \"Ten scans were taken at each distance.\""
+   },
+   {
+    "excerpt": "\"the measured gap\"",
+    "problem": "Ungrounded: the object scanned is an edge, and no gap has been introduced",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Define the gap: between which two features, and how it is extracted from a scan"
+   },
+   {
+    "excerpt": "\"five distances between 200 mm and 400 mm\"",
+    "problem": "The five values are not listed, and the range is not justified",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "List the distances and say why the range was chosen"
+   },
+   {
+    "excerpt": "\"We scanned a steel reference edge\"",
+    "problem": "First person breaks the impersonal voice",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "\"A steel reference edge was scanned…\""
+   },
+   {
+    "excerpt": "\"it grounds every measurement\"",
+    "problem": "Broad claim with no support; the text shows only repeated scans of the edge, not how later measurements depend on it",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Explain how measurements are referenced to the edge, or cut"
+   },
+   {
+    "excerpt": "\"The color of the steel was neutralized with a matt spray before scanning.\"",
+    "problem": "Second subject in a paragraph about the edge's importance",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Move it into the setup (see F4)"
+   },
+   {
+    "excerpt": "\"color\", \"neutralized\"",
+    "problem": "Not the style sheet's British spelling",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "\"colour\", \"neutralised\""
+   },
+   {
+    "excerpt": "\"plays a pivotal role\", \"stands as a testament to careful metrology\"",
+    "problem": "Inflated significance and stock words; the second phrase praises the work",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "Cut both phrases. If F9 is also cut, the whole sentence goes"
+   },
+   {
+    "excerpt": "\"— it grounds every measurement —\"",
+    "problem": "Dash pair: 2 dashes in 95 words. The density figure means little in so short a text",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "Resolved by F9 or F12; otherwise use commas or a separate sentence"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"how the scanner that measures the joint was characterised\"",
+    "problem": "topic, not a claim",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "author states what the characterisation establishes"
+   },
+   {
+    "excerpt": "\"the standard deviation of the measured gap was recorded\"",
+    "problem": "no values, result or pointer to them; standard deviation shows repeatability, not accuracy",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "report the standard deviation per distance or point to where it appears; state whether accuracy was assessed, and against what reference value"
+   },
+   {
+    "excerpt": "\"To repeat that description, the mount holds the scanner at 45° to the edge.\"",
+    "problem": "announced redundancy with Section 3.2",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "keep the cross-reference and cut this sentence, after confirming that 3.2 gives the 45° angle (3.2 is not in this file, so I could not check)"
+   },
+   {
+    "excerpt": "\"The scanner mount is described in Section 3.2.\"",
+    "problem": "setup follows the procedure",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "reorder: mount, edge and surface preparation, scan procedure, result"
+   },
+   {
+    "excerpt": "\"In my opinion ten scans are sufficient.\"",
+    "problem": "sufficiency rests on opinion; sufficient for what is not stated",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "justify it with a required precision, a convergence check, a standard or a cited precedent; otherwise cut it. *Model proposal:* \"Ten scans were made at each distance; [criterion] was used to set this number.\""
+   },
+   {
+    "excerpt": "\"it grounds every measurement\"",
+    "problem": "universal claim with no evidence or source; \"grounds\" is undefined",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "say what the edge is used for and narrow the scope, or cut. *Model proposal:* \"The edge served as the reference object for the repeatability test.\""
+   },
+   {
+    "excerpt": "\"the measured gap\"",
+    "problem": "\"gap\" is ungrounded: only one edge has been introduced",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "define the gap: between which surfaces, and how it is extracted from a scan"
+   },
+   {
+    "excerpt": "\"five distances between 200 mm and 400 mm\"",
+    "problem": "the distances are not listed, nor is the reason for the range",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "list all five and say why the range suits the joint measurement"
+   },
+   {
+    "excerpt": "\"neutralized with a matt spray before scanning\"",
+    "problem": "product and coating thickness are missing; it is unclear whether colour or gloss was the problem",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "name the spray, state the purpose, and give the thickness or argue that it is negligible"
+   },
+   {
+    "excerpt": "\"The reference edge plays a pivotal role\"",
+    "problem": "two subjects in one paragraph: the edge's role and surface preparation",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "after resolving F6, rebuild the paragraph around the edge and its preparation"
+   },
+   {
+    "excerpt": "\"We scanned a steel reference edge\"",
+    "problem": "breaks the impersonal voice",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "\"A steel reference edge was scanned…\""
+   },
+   {
+    "excerpt": "\"In my opinion\"",
+    "problem": "breaks the impersonal voice",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "resolve through F5; making it impersonal (\"it is considered that…\") would only hide the problem"
+   },
+   {
+    "excerpt": "\"The color of the steel was neutralized\"",
+    "problem": "American spelling",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "\"colour\", \"neutralised\""
+   },
+   {
+    "excerpt": "\"stands as a testament to careful metrology\"",
+    "problem": "inflated significance and stock word",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "cut"
+   },
+   {
+    "excerpt": "\"plays a pivotal role\"",
+    "problem": "inflated significance and stock word",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "replace with the function settled in F6"
+   },
+   {
+    "excerpt": "\"— it grounds every measurement —\"",
+    "problem": "paired dashes; 2 in 95 words (21.1 per 1,000; limit 4)",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "disappears if F6 is applied; otherwise use two sentences"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"how closely planned beads match the measured gap\"",
+    "problem": "No measured gap is reported; L9 compares bead width with planned width",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Add the gap comparison, or revise the summary and heading; the author decides which is out of date"
+   },
+   {
+    "excerpt": "\"how closely planned beads match the measured gap\"",
+    "problem": "States a topic, not a claim",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Author states the chapter's claim; no wording proposed"
+   },
+   {
+    "excerpt": "\"In nine of ten trials\" / \"Its data are excluded from the comparison.\"",
+    "problem": "If the tenth trial is excluded, the comparison covers nine trials, but L9 uses ten as its denominator",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "State trials run, completed and compared, and move the exclusion before the result. *Model proposal, if the stopped trial is the one not within 0.5 mm:* \"Ten trials were run on spruce plates. One was stopped when the nozzle clogged and is excluded. In all nine remaining trials the bead width was within 0.5 mm of the planned width.\""
+   },
+   {
+    "excerpt": "\"The planner therefore works for every timber species.\"",
+    "problem": "Generalises from spruce to all species; \"therefore\" does not follow",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Narrow to spruce and the tested conditions, or add trials on other species. *Model proposal:* \"On spruce plates, the planner predicted bead width to within 0.5 mm in the completed trials.\" (Subject to F3.)"
+   },
+   {
+    "excerpt": "\"within 0.5 mm of the planned width\"",
+    "problem": "The tolerance is not justified, and the planned widths and measurement method are not given",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Give the acceptance criterion and its basis, the planned widths and the measurement method, or point to the section that does"
+   },
+   {
+    "excerpt": "\"The planner\"",
+    "problem": "Not introduced in this file",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Add a short definition or a pointer to the chapter that introduces it"
+   },
+   {
+    "excerpt": "\"so warmth prevents gaps\"",
+    "problem": "Infers causation from an association across at most ten trials",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Report the association only, or add a controlled temperature test. *Model proposal:* \"Trials made on warmer days had fewer gaps in the bead (Table 6.1); the trials do not establish whether temperature was the cause.\""
+   },
+   {
+    "excerpt": "\"as Table 6.1 shows for the ten trials\"",
+    "problem": "Appears to conflict with L11, which excludes the tenth trial's data; \"the comparison\" may mean only the width comparison",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "State whether the tenth trial is in Table 6.1 and why, then align the text and table"
+   },
+   {
+    "excerpt": "\"Table 6.1\"",
+    "problem": "The table is not in this file",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Insert the table, or confirm that it is included from elsewhere"
+   },
+   {
+    "excerpt": "\"warmer days\"",
+    "problem": "No temperatures or threshold, and no statement of how gaps were counted",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Report temperature and gap count per trial, and define both measures"
+   },
+   {
+    "excerpt": "\"gap\" / \"gaps in the bead\"",
+    "problem": "\"Gap\" seems to mean the space being filled in the heading, but a break in the bead in L13",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Use separate terms, for example \"joint gap\" and \"bead discontinuity\" (*model proposal*), and add them to the glossary"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"how closely planned beads match the measured gap\"",
+    "problem": "The summary and the heading promise a comparison with the gap, but L9 compares bead width with planned width. No gap measurement is reported.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Decide which is out of date. Either report the bead-to-gap (or plan-to-gap) comparison, or change the summary and heading. Also state the summary as a claim."
+   },
+   {
+    "excerpt": "\"In nine of ten trials\" / \"Its data are excluded from the comparison.\" / \"for the ten trials\"",
+    "problem": "The tenth trial counts in the denominator at L9, is excluded at L11, and may be counted again at L13.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "State the number run, completed and analysed, and use the right one for each comparison. *Model proposal, if the tenth gave no valid width:* \"Ten trials were run and nine completed; in all nine, the bead width was within 0.5 mm of the planned width.\""
+   },
+   {
+    "excerpt": "\"The planner therefore works for every timber species.\"",
+    "problem": "It generalises from spruce plates to all species. \"Works\" is also undefined.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Narrow the claim to the tested spruce plates and say what \"works\" means, or add trials on other species. *Model proposal:* \"On the spruce plates tested, the planned bead width was reproduced to within 0.5 mm in the completed trials.\""
+   },
+   {
+    "excerpt": "\"so warmth prevents gaps\"",
+    "problem": "It infers cause from an association across at most ten trials. No control of other variables is described.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Report the association only, or add a controlled temperature test. *Model proposal:* \"Trials made on warmer days had fewer gaps in the bead; the trials do not establish whether temperature was the cause.\""
+   },
+   {
+    "excerpt": "\"as Table 6.1 shows\"",
+    "problem": "Table 6.1 is not in this file, so **support is not verified**.",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Insert the table or correct the pointer. Check that it gives temperature and gap count per trial."
+   },
+   {
+    "excerpt": "\"fewer gaps in the bead\"",
+    "problem": "\"Gap\" seems to mean the space to be filled in the summary and heading, but a break in the bead here. Neither is defined.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Define both meanings and use a separate term for each. *Model proposal:* \"gap\" for the joint and \"bead discontinuity\" for the defect."
+   },
+   {
+    "excerpt": "\"within 0.5 mm of the planned width\"",
+    "problem": "No reason is given for the 0.5 mm threshold, and neither the planned widths nor the deviations are reported.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Justify the threshold or point to where it is set, and report the planned widths and the deviation per trial."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"how closely planned beads match the measured gap\"",
+    "problem": "The summary and heading compare the bead with the gap, but L9 compares bead width with planned width.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Add the comparison with the measured gap, or change the summary and heading to match L9. You decide which is out of date."
+   },
+   {
+    "excerpt": "\"how closely planned beads match the measured gap\"",
+    "problem": "This is a topic, not a claim.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "State the chapter's answer in `summary` once F1 is settled. I propose no wording."
+   },
+   {
+    "excerpt": "\"Its data are excluded from the comparison.\"",
+    "problem": "L9 counts \"nine of ten trials\", although the tenth is excluded. L13 then uses \"the ten trials\".",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Move the exclusion before the result and give the count for each comparison. *Model proposal, if the nine are the completed trials:* \"Ten trials were made on spruce plates. One was stopped when the nozzle clogged and is excluded. In all nine completed trials the bead width was within 0.5 mm of the planned width.\""
+   },
+   {
+    "excerpt": "\"The planner therefore works for every timber species.\"",
+    "problem": "It generalises from spruce to all species.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Narrow to spruce, or add trials on other species. *Model proposal:* \"On spruce plates, the planned bead width was reproduced to within 0.5 mm in the completed trials.\""
+   },
+   {
+    "excerpt": "\"so warmth prevents gaps\"",
+    "problem": "It infers a cause from a correlation in at most ten trials.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Keep the observation and drop the causal clause, or support it with a controlled test. *Model proposal:* \"Trials made on warmer days had fewer gaps in the bead (Table 6.1); the trials do not isolate temperature as the cause.\" Keep the second clause only if temperature was not controlled."
+   },
+   {
+    "excerpt": "\"within 0.5 mm of the planned width\"",
+    "problem": "No reason is given for 0.5 mm as the criterion, and the planned widths are not given.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Justify the tolerance or point to the section that sets it, and report the planned widths and deviations."
+   },
+   {
+    "excerpt": "\"fewer gaps in the bead\"",
+    "problem": "\"Gap\" seems to mean both the space measured in the summary and heading, and a break in the bead.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Define each meaning and use a separate term for one of them. *Model proposal:* \"interruptions\" for breaks in the bead."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"what measuring the joint first changes for on-site gluing\"",
+    "problem": "Names a topic and does not say what changes",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Author states the change in one sentence, then checks it against L9"
+   },
+   {
+    "excerpt": "\"on-site gluing\"",
+    "problem": "The body never discusses site conditions",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Add the on-site argument, or narrow the `summary`"
+   },
+   {
+    "excerpt": "\"Force control keeps the nozzle in contact [@zot:F6D2N9WA].\"",
+    "problem": "This and the next two sentences do not support the opening claim: contact, glue detection and data storage are not linked to measuring first",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "State how each source bears on the claim, or move those that do not"
+   },
+   {
+    "excerpt": "\"it is a question of care\" / \"measurement is what counts\"",
+    "problem": "Two competing conclusions, with no stated relation between them",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Author chooses one or explains how they relate; if F10 and F11 remove both, this is resolved"
+   },
+   {
+    "excerpt": "\"Infrared cameras detect missing glue [@zot:V3J7C5RP]. Digital twins store the as-built state [@zot:B4T8Y1KM].\"",
+    "problem": "With the force-control sentence, one source per sentence: a list, not a synthesis",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Group the sources by what they establish and where they stop. *Model proposal, only if the sources bear it out:* \"Force control, infrared inspection and digital twins address contact, glue detection and as-built records respectively [@zot:F6D2N9WA; @zot:V3J7C5RP; @zot:B4T8Y1KM]; none measures the joint before gluing.\""
+   },
+   {
+    "excerpt": "\"Measuring the joint before gluing moves the tolerance problem from the plate to the planner.\"",
+    "problem": "The central claim has no citation, result or cross-reference",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Point to the chapter or result that shows it, cite it, or mark it as a hypothesis"
+   },
+   {
+    "excerpt": "\"the tolerance problem from the plate to the planner\"",
+    "problem": "\"Tolerance problem\" is undefined, and \"planner\" could be a person or planning software",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Author defines both terms before or at first use"
+   },
+   {
+    "excerpt": "\"Scanner, planner and nozzle work together in an elegant, efficient and resilient way.\"",
+    "problem": "No evidence for how the system performs",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Keep only the qualities shown, each with its result; otherwise cut the sentence"
+   },
+   {
+    "excerpt": "\"elegant, efficient and resilient\"",
+    "problem": "Forced triad; \"elegant\" is a value judgement",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "Drop the triad and describe the interaction, after F8 is decided"
+   },
+   {
+    "excerpt": "\"This is not a question of robots; it is a question of care.\"",
+    "problem": "\"Not X; it is Y\" rebuts a view nobody is cited as holding, and \"care\" is undefined",
+    "severity": "advisory",
+    "layer": "intellectual",
+    "operation": "Cut it, or have the author state what \"care\" means here as a direct claim"
+   },
+   {
+    "excerpt": "\"Ultimately, measurement is what counts.\"",
+    "problem": "One-line closer that adds no new point",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "Cut it and end on the last substantive point"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"what measuring the joint first changes for on-site gluing\"",
+    "problem": "The summary gives a topic, not a claim.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "State the change as one sentence. Decide whether L9's first sentence is that claim."
+   },
+   {
+    "excerpt": "\"on-site gluing\"",
+    "problem": "The text never mentions on-site conditions.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Add what is specific to on-site work, or narrow the summary."
+   },
+   {
+    "excerpt": "\"Force control keeps the nozzle in contact […]. Infrared cameras detect missing glue […]. Digital twins store the as-built state […].\"",
+    "problem": "Lists one source per sentence, with no synthesis.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Group the sources by what they establish and relate them to measuring first. *Model proposal, only if the sources bear it out:* \"Existing work controls contact during gluing, detects missing glue and records the as-built state; none of it measures the joint before planning.\""
+   },
+   {
+    "excerpt": "\"moves the tolerance problem from the plate to the planner\"",
+    "problem": "The steps from measurement to this shift are missing, as are its consequences and limits.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Add the mechanism, the supporting result, and what the planner must now absorb."
+   },
+   {
+    "excerpt": "\"Measuring the joint before gluing moves the tolerance problem from the plate to the planner.\"",
+    "problem": "The central claim has no citation or pointer to a result, and the three cited sentences don't visibly support it.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Point to the chapter or experiment that shows it, cite it, or mark it as a hypothesis."
+   },
+   {
+    "excerpt": "\"work together in an elegant, efficient and resilient way\"",
+    "problem": "Three evaluative claims without evidence, in a forced triad.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Keep only the properties the thesis measured, each with its result, and cut the rest."
+   },
+   {
+    "excerpt": "\"the tolerance problem\", \"the planner\"",
+    "problem": "Neither term is defined here. \"Planner\" could be a person or software.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Define both at first use, or point to the earlier definition if one exists."
+   },
+   {
+    "excerpt": "\"it is a question of care\"",
+    "problem": "\"Care\" is undefined and connects to neither measurement nor tolerance.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Say what \"care\" means in technical terms, or cut the sentence (see F9)."
+   },
+   {
+    "excerpt": "\"This is not a question of robots; it is a question of care.\"",
+    "problem": "\"Not X but Y\": it rebuts a view nobody is shown to hold.",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "Cut it, unless F8 yields a specific claim to state directly."
+   },
+   {
+    "excerpt": "\"Ultimately, measurement is what counts.\"",
+    "problem": "One-line closer that restates the theme more strongly than anything shown.",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "Cut it. End on the last substantive point, once F4 supplies one."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"what measuring the joint first changes for on-site gluing\"",
+    "problem": "a topic, not a claim",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "author states what changes, for whom and under what conditions"
+   },
+   {
+    "excerpt": "\"Force control keeps the nozzle in contact [@zot:F6D2N9WA]. Infrared cameras detect missing glue [@zot:V3J7C5RP]. Digital twins store the as-built state [@zot:B4T8Y1KM].\"",
+    "problem": "lists sources without synthesis; none is tied to measuring before gluing",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "author decides what they jointly show and where they stop. Option (*model proposal*, to check against the sources): \"Force control acts during gluing, infrared inspection checks the result, and digital twins record the as-built state; none of these, as cited here, plans the glue path from a joint measured beforehand.\""
+   },
+   {
+    "excerpt": "\"Measuring the joint before gluing moves the tolerance problem from the plate to the planner.\"",
+    "problem": "central claim has no citation, result or cross-reference",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "point to the chapter or data that shows it, cite it, or mark it as a hypothesis"
+   },
+   {
+    "excerpt": "\"Scanner, planner and nozzle work together in an elegant, efficient and resilient way.\"",
+    "problem": "unsupported evaluation; no measure, baseline or test",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "replace with the results that show them, or cut the adjectives without evidence"
+   },
+   {
+    "excerpt": "\"the tolerance problem from the plate to the planner\"",
+    "problem": "\"tolerance problem\" and \"planner\" are undefined here; \"planner\" could be a person or software",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "define both at first use, or refer to the earlier definition if one exists"
+   },
+   {
+    "excerpt": "\"This is not a question of robots; it is a question of care.\"",
+    "problem": "\"not X but Y\" against a view no one is cited as holding; \"care\" is undefined",
+    "severity": "advisory",
+    "layer": "intellectual",
+    "operation": "cut, or author states what \"care\" means in practice (who does what, and to what effect)"
+   },
+   {
+    "excerpt": "\"elegant, efficient and resilient\"",
+    "problem": "forced triad",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "keep only what survives F4"
+   },
+   {
+    "excerpt": "\"Ultimately, measurement is what counts.\"",
+    "problem": "one-line closer that adds no new point",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "cut; end on the last substantive point"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 1,
+  "findings": []
+ },
+ {
+  "id": 6,
+  "run": 2,
+  "findings": []
+ },
+ {
+  "id": 6,
+  "run": 3,
+  "findings": []
+ }
+]

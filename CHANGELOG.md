@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.15.0 — 2026-12-02
+## 1.15.0 — 2026-12-07
 
 New `writing-thesis` in `skills/research/`, stage 1: Review mode. It reads the prose above a chapter's separator heading (default `## Infrastructure`) and reports findings top-down — chapter claim, sections, paragraphs, notebook residue, AI-prose tells — each with a severity, a layer (intellectual, editorial, linguistic) and a proposed operation; intellectual findings are always left to the author, and Review writes nothing. `scripts/lint.py` (stdlib) checks citation form (`[@zot:KEY]`), dates and process narration, third-person self-reference, voice and British spelling against a style sheet's flow-style YAML frontmatter, and counts `ai:` provenance markers without treating them as findings. The AI-tells reference adapts blader/humanizer (MIT, `a32f244`) for academic text. Evals: six synthetic chapters with 25 planted defects and an already-clean control, run with `claude -p` against a no-skill baseline. Edit and Draft follow in later releases.
 

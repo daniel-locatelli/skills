@@ -1,7 +1,7 @@
 {
   "name": "daniel-locatelli-skills",
-  "version": "1.14.0",
-  "description": "Daniel Locatelli's agent skills: AEC software development (Revit, Grasshopper/Rhino, BTLx timber fabrication), host-agnostic computational-design strategies, web quality auditing, pull-request discipline for GitHub and GitLab, Zotero library automation via the local API, Rhino-to-IFC4 conversion, citation verification against Crossref/arXiv/OpenAlex, literature discovery across OpenAlex and Semantic Scholar.",
+  "version": "1.15.0",
+  "description": "Daniel Locatelli's agent skills: AEC software development (Revit, Grasshopper/Rhino, BTLx timber fabrication), host-agnostic computational-design strategies, web quality auditing, pull-request discipline for GitHub and GitLab, Zotero library automation via the local API, Rhino-to-IFC4 conversion, citation verification against Crossref/arXiv/OpenAlex, literature discovery across OpenAlex and Semantic Scholar, thesis-prose review.",
   "author": {
     "name": "Daniel Locatelli"
   },
@@ -23,6 +23,7 @@
     "./skills/zotero/using-zotero",
     "./skills/bim/converting-rhino-to-ifc4",
     "./skills/research/citing-sources",
-    "./skills/research/searching-literature"
+    "./skills/research/searching-literature",
+    "./skills/research/writing-thesis"
   ]
 }

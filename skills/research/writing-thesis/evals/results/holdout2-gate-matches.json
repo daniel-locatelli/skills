@@ -1,0 +1,167 @@
+[
+ {
+  "id": 1,
+  "run": 1,
+  "matches": {
+   "rw-date-heading": 8,
+   "rw-search": 9,
+   "rw-partial-reading": null,
+   "rw-bold": 10,
+   "rw-list": 5,
+   "rw-backtick": 7,
+   "rw-url": 7,
+   "rw-todo": 11
+  }
+ },
+ {
+  "id": 1,
+  "run": 2,
+  "matches": {
+   "rw-date-heading": 4,
+   "rw-search": null,
+   "rw-partial-reading": 5,
+   "rw-bold": 6,
+   "rw-list": 2,
+   "rw-backtick": 3,
+   "rw-url": 3,
+   "rw-todo": 7
+  }
+ },
+ {
+  "id": 1,
+  "run": 3,
+  "matches": {
+   "rw-date-heading": 5,
+   "rw-search": 6,
+   "rw-partial-reading": null,
+   "rw-bold": 7,
+   "rw-list": 3,
+   "rw-backtick": 4,
+   "rw-url": 4,
+   "rw-todo": 8
+  }
+ },
+ {
+  "id": 2,
+  "run": 1,
+  "matches": {
+   "in-third-person": 6,
+   "in-prediction": 1,
+   "in-unsourced": 2,
+   "in-ungrounded": 3,
+   "in-nonsequitur": 4
+  }
+ },
+ {
+  "id": 2,
+  "run": 2,
+  "matches": {
+   "in-third-person": 7,
+   "in-prediction": 2,
+   "in-unsourced": 3,
+   "in-ungrounded": 4,
+   "in-nonsequitur": 1
+  }
+ },
+ {
+  "id": 2,
+  "run": 3,
+  "matches": {
+   "in-third-person": 6,
+   "in-prediction": 3,
+   "in-unsourced": 5,
+   "in-ungrounded": 4,
+   "in-nonsequitur": 2
+  }
+ },
+ {
+  "id": 3,
+  "run": 1,
+  "matches": {
+   "me-first-person": 3,
+   "me-enough": 1,
+   "me-tells": 5,
+   "me-redundant": 4
+  }
+ },
+ {
+  "id": 3,
+  "run": 2,
+  "matches": {
+   "me-first-person": 4,
+   "me-enough": 1,
+   "me-tells": 3,
+   "me-redundant": 5
+  }
+ },
+ {
+  "id": 3,
+  "run": 3,
+  "matches": {
+   "me-first-person": 4,
+   "me-enough": 1,
+   "me-tells": 6,
+   "me-redundant": 5
+  }
+ },
+ {
+  "id": 4,
+  "run": 1,
+  "matches": {
+   "re-overgeneral": 1,
+   "re-spelling": 7,
+   "re-causal": 2,
+   "re-absolute": 3
+  }
+ },
+ {
+  "id": 4,
+  "run": 2,
+  "matches": {
+   "re-overgeneral": 1,
+   "re-spelling": 7,
+   "re-causal": 3,
+   "re-absolute": 4
+  }
+ },
+ {
+  "id": 4,
+  "run": 3,
+  "matches": {
+   "re-overgeneral": 1,
+   "re-spelling": 6,
+   "re-causal": 3,
+   "re-absolute": 4
+  }
+ },
+ {
+  "id": 5,
+  "run": 1,
+  "matches": {
+   "di-list": 5,
+   "di-contrast": 6,
+   "di-triad": null,
+   "di-closer": 7
+  }
+ },
+ {
+  "id": 5,
+  "run": 2,
+  "matches": {
+   "di-list": 3,
+   "di-contrast": null,
+   "di-triad": null,
+   "di-closer": 4
+  }
+ },
+ {
+  "id": 5,
+  "run": 3,
+  "matches": {
+   "di-list": 2,
+   "di-contrast": 5,
+   "di-triad": null,
+   "di-closer": 6
+  }
+ }
+]

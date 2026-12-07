@@ -1,0 +1,167 @@
+[
+ {
+  "id": 6,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"drilled with round holes of 8 mm diameter on a square grid, which gives a perforation ratio of 5 %\"",
+    "problem": "\"which gives\" suggests the ratio follows from what is stated, but the grid pitch and edge margin are missing. An 8 mm hole at 5 % needs a pitch of about 31.7 mm (π·4² / s² = 0.05). With the ratio defined over the whole panel face, an undrilled border lowers it further.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Give the pitch and the edge margin, and say whether 5 % is the nominal or the measured ratio."
+   },
+   {
+    "excerpt": "\"At this ratio, the analytical model in [@zot:QK4T7WZM, p. 44] places the absorption peak near 500 Hz for a cavity of 50 mm.\"",
+    "problem": "The peak also depends on panel thickness and hole diameter, not only the ratio and the cavity. I couldn't verify the support because I can't see p. 44. As a rough check, a Helmholtz estimate with 12 mm thickness and an end correction of about 0.85·d gives roughly 400 Hz. About 500 Hz comes out only without an end correction.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Check p. 44 for the inputs used. *Model proposal:* \"For 12 mm panels with 8 mm holes at 5 % over a 50 mm cavity, the model in [@zot:QK4T7WZM, p. 44] predicts…\""
+   },
+   {
+    "excerpt": "\"At this ratio, the analytical model … places the absorption peak near 500 Hz\"",
+    "problem": "This doesn't say whether 5 % was chosen to put the peak near 500 Hz, or why 500 Hz matters. The design reason is implied but never stated.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "State why 5 % (and 500 Hz) was chosen, or move the prediction to Chapter 6, where it is compared with the measurements."
+   },
+   {
+    "excerpt": "\"No sample-size calculation was made, so Chapter 6 reports each panel individually and gives no mean value.\"",
+    "problem": "The \"so\" doesn't follow. A descriptive mean and range need no sample-size calculation. What is ruled out is inference: confidence intervals and tests.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Restate the reason. *Model proposal:* \"…so Chapter 6 draws no statistical inference across panels and reports each panel individually.\""
+   },
+   {
+    "excerpt": "\"In this thesis, the perforation ratio … gives no mean value.\"",
+    "problem": "One paragraph holds three claims: a definition, the panel geometry, and the sample size with its effect on reporting. The model prediction (F3) is a fourth.",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Split it into (a) definition and drilling geometry and (b) number of panels and how they are reported. Place the model sentence according to F3."
+   },
+   {
+    "excerpt": "\"until their mass changed by less than 0.1 % in one day\"",
+    "problem": "If this constant-mass criterion comes from a standard, the standard isn't named.",
+    "severity": "advisory",
+    "layer": "intellectual",
+    "operation": "Cite the standard followed, or say the criterion was set for this study."
+   },
+   {
+    "excerpt": "\"## Panels and perforation\"",
+    "problem": "The heading leaves out the conditioning paragraph (L13).",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "Rename it (e.g. \"Panels, perforation and conditioning\"), or give conditioning its own short subsection."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"drilled with round holes of 8 mm diameter on a square grid, which gives a perforation ratio of 5 %\"",
+    "problem": "The grid spacing is missing. The ratio depends on hole diameter and spacing, so 5 % can't be derived from what is stated. A 5 % ratio with 8 mm holes implies a spacing of about 31.7 mm.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Give the grid spacing, e.g. \"…on a square grid of N mm pitch…\"."
+   },
+   {
+    "excerpt": "\"At this ratio, the analytical model in [@zot:QK4T7WZM, p. 44] places the absorption peak near 500 Hz…\"",
+    "problem": "It isn't clear why the model prediction is there. It reads like the reason for choosing 5 %, but the text never says so.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "State the role. *Model proposal:* \"The ratio was chosen so that the analytical model … places the peak near 500 Hz.\" Use this only if it is true."
+   },
+   {
+    "excerpt": "[@zot:QK4T7WZM, p. 44]",
+    "problem": "The citation form is valid, but I couldn't check that p. 44 gives a peak near 500 Hz for this combination (12 mm plate, 8 mm holes, 5 %, 50 mm cavity). The review doesn't look up Zotero keys yet.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Confirm that the source supports the number, or say that you computed it with the source's model, e.g. \"Applying the model of … gives…\"."
+   },
+   {
+    "excerpt": "whole paragraph",
+    "problem": "One paragraph holds four claims: (a) the definition of the ratio, (b) how the panels were made, (c) the predicted peak, (d) the sample size and how it is reported.",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Split into three: definition and geometry (a + b), predicted behaviour (c), sample size and reporting (d)."
+   },
+   {
+    "excerpt": "\"the analytical model in [@zot:QK4T7WZM, p. 44]\"",
+    "problem": "A bracketed citation used as a noun renders as \"the model in (Author Year, p. 44)\".",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "Use a narrative citation, e.g. \"the analytical model of @zot:QK4T7WZM (p. 44)\". Check how your pipeline renders the page locator."
+   },
+   {
+    "excerpt": "\"conditioned at 20 °C and 65 % relative humidity until their mass changed by less than 0.1 % in one day\"",
+    "problem": "If this follows a standard, the standard isn't named. The moisture-content method isn't named either, though Appendix B may cover it.",
+    "severity": "advisory",
+    "layer": "intellectual",
+    "operation": "Name the standard, or say the protocol is your own. Give the moisture-content method here or in Appendix B."
+   },
+   {
+    "excerpt": "\"## Panels and perforation\"",
+    "problem": "The heading doesn't cover the conditioning paragraph.",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "e.g. \"## Panels, perforation and conditioning\", or leave it."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"which perforated panels were tested and how they were prepared\"",
+    "problem": "The summary lists the chapter's topic but states no claim.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Decide on a chapter claim once the thesis claim is settled."
+   },
+   {
+    "excerpt": "\"## Panels and perforation\"",
+    "problem": "The heading covers material and perforation. The section also covers sample size and conditioning (L13).",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Broaden the heading, or give conditioning its own sub-heading."
+   },
+   {
+    "excerpt": "\"No conclusion is drawn for other species, thicknesses or cavity depths.\"",
+    "problem": "The series also fixes the hole diameter (8 mm), the grid (square) and the perforation ratio (5 %). The scope statement leaves these out.",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "Extend the scope statement to hole diameter, pattern and perforation ratio. *Model proposal:* \"…for other species, thicknesses, cavity depths, hole diameters or perforation ratios.\""
+   },
+   {
+    "excerpt": "\"In this thesis, the perforation ratio … No sample-size calculation was made, so Chapter 6 reports each panel individually and gives no mean value.\"",
+    "problem": "One paragraph makes three claims: the definition and specimen geometry, the model's predicted peak, and the statistical treatment that follows from n = 8.",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Split after the citation sentence. Make the last two sentences their own paragraph."
+   },
+   {
+    "excerpt": "\"drilled with round holes of 8 mm diameter on a square grid, which gives a perforation ratio of 5 %\"",
+    "problem": "The grid spacing isn't stated. You can work it back from the ratio (about 31.7 mm, from π·4²/s² = 0.05), but a method section should say it directly. The edge margin and hole count per panel are also missing.",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "Add the grid spacing (and the edge margin if it matters). The value comes from the author's records."
+   },
+   {
+    "excerpt": "\"At this ratio, the analytical model in [@zot:QK4T7WZM, p. 44] places the absorption peak near 500 Hz for a cavity of 50 mm.\"",
+    "problem": "I can't see whether the source supports this. The sentence also leaves out conditions the predicted peak depends on: panel thickness (12 mm) and hole diameter (8 mm). As a rough check, a simple Helmholtz estimate with these dimensions gives roughly 400 Hz, depending on the end correction used. That doesn't contradict \"near 500 Hz\", but it is close enough to the edge that the inputs matter.",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "Confirm that p. 44 applies to t = 12 mm and d = 8 mm. State those inputs in the sentence, or give the computed peak value rather than \"near\"."
+   },
+   {
+    "excerpt": "\"conditioned at 20 °C and 65 % relative humidity until their mass changed by less than 0.1 % in one day\"",
+    "problem": "If this procedure follows a standard, the standard isn't named.",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "If a standard was followed, add a `[@zot:KEY]` citation to it after looking it up. If not, leave as is."
+   }
+  ]
+ }
+]

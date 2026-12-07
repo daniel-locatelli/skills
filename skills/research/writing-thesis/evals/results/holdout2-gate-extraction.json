@@ -1,0 +1,1006 @@
+[
+ {
+  "id": 1,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"why existing absorber models do not transfer to perforated timber panels\"",
+    "problem": "summary claims non-transfer; text only says the assumption can be questioned",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "make the text argue the summary's claim, or narrow the summary"
+   },
+   {
+    "excerpt": "\"Timber panels of 12 mm or less are light enough for this assumption to be questioned [@zot:H2R8LN5C, p. 3]\"",
+    "problem": "threshold for all timber rests on a birch study",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "narrow the claim to the source, or add sources"
+   },
+   {
+    "excerpt": "\"which motivates a comparison with measured data\"",
+    "problem": "the comparison is promised but not made or located",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "name who makes the comparison and point to it"
+   },
+   {
+    "excerpt": "\"Analytical models predict the absorption of a perforated plate … [@zot:QK4T7WZM]\"",
+    "problem": "claim about all analytical models, one source",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "cite more models or narrow the subject"
+   },
+   {
+    "excerpt": "\"from hole diameter, plate thickness and cavity depth\"",
+    "problem": "perforation ratio missing from the model inputs",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "check the inputs against the source"
+   },
+   {
+    "excerpt": "\"- one study measures birch panels in an impedance tube [@zot:H2R8LN5C]\"",
+    "problem": "sources listed without synthesis",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "replace the list with a synthesis paragraph"
+   },
+   {
+    "excerpt": "\"Only the abstracts of the measurement papers were read.\"",
+    "problem": "page-specific citation and descriptions rest on abstracts",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "read the cited pages and recheck each citation"
+   },
+   {
+    "excerpt": "\"(`P9XD3JV6`)\"",
+    "problem": "key in backticks; arXiv link as citation",
+    "severity": "error",
+    "layer": "editorial",
+    "operation": "cite as `[@zot:KEY]`"
+   },
+   {
+    "excerpt": "\"## Absorber models (2026-10-04)\"",
+    "problem": "dates record when you wrote, not events",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "remove the dates"
+   },
+   {
+    "excerpt": "\"On 2026-10-04 the absorber literature was searched a second time.\"",
+    "problem": "account of how the search was done",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "cut; move to method if needed"
+   },
+   {
+    "excerpt": "\"**Analytical models treat the panel as rigid.**\"",
+    "problem": "bold topic sentence repeated by the next one",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "drop the bold sentence"
+   },
+   {
+    "excerpt": "\"TODO: check whether the birch study reports the moisture content.\"",
+    "problem": "to-do in thesis text",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "move below the separator, to open questions"
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"why existing absorber models do not transfer to perforated timber panels\"",
+    "problem": "the summary claims more than the section argues; only analytical models are discussed",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "weaken the summary or add the missing argument and evidence"
+   },
+   {
+    "excerpt": "\"Timber panels of 12 mm or less are light enough for this assumption to be questioned [@zot:H2R8LN5C, p. 3]\"",
+    "problem": "a page-specific threshold is cited to a paper that, per L9, was read only as an abstract; who does the comparison is unclear",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "confirm p. 3 supports the threshold, else remove or re-source it; say who compares"
+   },
+   {
+    "excerpt": "\"one study measures birch panels in an impedance tube [@zot:H2R8LN5C]\"",
+    "problem": "sources listed one per line, no synthesis or gap",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "replace the list with a paragraph that synthesises the sources and names the gap"
+   },
+   {
+    "excerpt": "\"(`P9XD3JV6`)\"",
+    "problem": "a Zotero key in backticks and a URL used as a citation",
+    "severity": "error",
+    "layer": "editorial",
+    "operation": "cite as `[@zot:KEY]`; add the preprint to Zotero"
+   },
+   {
+    "excerpt": "\"## Absorber models (2026-10-04)\"",
+    "problem": "dates record a working session",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "remove the dates"
+   },
+   {
+    "excerpt": "\"Only the abstracts of the measurement papers were read.\"",
+    "problem": "describes how the author worked",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "move below the separator (after F2)"
+   },
+   {
+    "excerpt": "\"**Analytical models treat the panel as rigid.**\"",
+    "problem": "bold first sentence repeats the next one",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "remove the bold sentence"
+   },
+   {
+    "excerpt": "\"TODO: check whether the birch study reports the moisture content.\"",
+    "problem": "to-do in the chapter text",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "move below the separator"
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"why existing absorber models do not transfer to perforated timber panels\"",
+    "problem": "summary claims non-transfer; text only says an assumption can be questioned, and cites a correction that may transfer",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "weaken the summary, or add the step showing why the models (incl. the corrected one) fail"
+   },
+   {
+    "excerpt": "\"Only the abstracts of the measurement papers were read.\" / \"[@zot:H2R8LN5C, p. 3]\"",
+    "problem": "page cite to a paper read only in abstract; \"light enough\" undefined",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "verify p. 3; state what the threshold is a criterion for"
+   },
+   {
+    "excerpt": "\"they assume that the plate does not vibrate [@zot:QK4T7WZM]\"",
+    "problem": "class-wide claim from one source; L14 model contradicts it",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "narrow to the cited model or cite the class; exclude the corrected model"
+   },
+   {
+    "excerpt": "\"- one study measures birch panels in an impedance tube\"",
+    "problem": "sources listed, not compared",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "rewrite as prose saying where each approach stops"
+   },
+   {
+    "excerpt": "\"(`P9XD3JV6`)\" / \"([Ortega and Lind, arXiv 2604.11873](…))\"",
+    "problem": "key in backticks; link as citation",
+    "severity": "error",
+    "layer": "editorial",
+    "operation": "cite as `[@zot:KEY]`; add the preprint to Zotero"
+   },
+   {
+    "excerpt": "\"## Absorber models (2026-10-04)\"",
+    "problem": "dates record when the work was done",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "remove the dates"
+   },
+   {
+    "excerpt": "\"On 2026-10-04 the absorber literature was searched a second time.\"",
+    "problem": "describes the search, not the literature",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "move below `## Infrastructure`"
+   },
+   {
+    "excerpt": "\"**Analytical models treat the panel as rigid.**\"",
+    "problem": "bold headline duplicates the next sentence",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "remove the bold sentence"
+   },
+   {
+    "excerpt": "\"TODO: check whether the birch study reports the moisture content.\"",
+    "problem": "to-do in the thesis text",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "move below `## Infrastructure` as an open question"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"Halvorsen sets out to predict that absorption from the panel geometry alone.\"",
+    "problem": "aim (geometry alone) contradicts conclusion and summary (include vibration)",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "settle the aim; align L11; add the missing step on why geometry alone fails"
+   },
+   {
+    "excerpt": "\"Perforated timber ceilings will become the standard finish in every new school building.\"",
+    "problem": "unsourced, universal forecast",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cut, or narrow and cite"
+   },
+   {
+    "excerpt": "\"A reverberation time above 0.8 s halves the speech intelligibility of a classroom.\"",
+    "problem": "unsourced quantitative claim, not linked to the argument",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cite, restate what the source shows, link to absorber"
+   },
+   {
+    "excerpt": "\"The slit index of a panel sets the frequency at which it absorbs most.\"",
+    "problem": "undefined term, unsourced claim, isolated paragraph",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "define or use glossary term; cite; attach to a paragraph"
+   },
+   {
+    "excerpt": "\"The prediction must therefore include the vibration of the panel.\"",
+    "problem": "non-sequitur from CNC speed",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "state and source the real premise; move CNC point"
+   },
+   {
+    "excerpt": "\"Halvorsen sets out to predict…\" (whole paragraph)",
+    "problem": "three unrelated claims in one paragraph",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "split after F1–F3"
+   },
+   {
+    "excerpt": "\"Halvorsen sets out to predict that absorption from the panel geometry alone.\"",
+    "problem": "author in third person",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "rewrite impersonally"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"predict that absorption from the panel geometry alone\"",
+    "problem": "the aim contradicts the summary and L15",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "make the aim and the summary agree"
+   },
+   {
+    "excerpt": "\"The prediction must therefore include the vibration of the panel.\"",
+    "problem": "the conclusion doesn't follow from the CNC premise",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "supply evidence that vibration changes absorption; move or cut the CNC sentence"
+   },
+   {
+    "excerpt": "\"Perforated timber ceilings will become the standard finish in every new school building.\"",
+    "problem": "unsourced, overreaching forecast",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cut it, or replace it with sourced current use"
+   },
+   {
+    "excerpt": "\"A reverberation time above 0.8 s halves the speech intelligibility of a classroom.\"",
+    "problem": "precise number with no source",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cite it and match the sentence to the source"
+   },
+   {
+    "excerpt": "\"The slit index of a panel sets the frequency at which it absorbs most.\"",
+    "problem": "term undefined and possibly off-glossary; claim unsourced",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "define or replace the term; cite and narrow the claim"
+   },
+   {
+    "excerpt": "\"Halvorsen sets out to predict…\"",
+    "problem": "three unrelated claims in one paragraph; orphan one-line paragraph",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "reorder the section; one claim per paragraph"
+   },
+   {
+    "excerpt": "\"[@zot:A7MC2RX9] … [@zot:R4GW8ZT2]\"",
+    "problem": "no existing absorption models cited",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "add a synthesis of existing models and their limits"
+   },
+   {
+    "excerpt": "\"Halvorsen sets out to predict\"",
+    "problem": "author in the third person",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "rephrase as \"This thesis sets out to…\""
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"Halvorsen sets out to predict that absorption from the panel geometry alone.\"",
+    "problem": "aim contradicts the summary and L15",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "make the aim, summary and conclusion agree"
+   },
+   {
+    "excerpt": "\"The slit index of a panel sets the frequency at which it absorbs most.\"",
+    "problem": "three claims in one paragraph; one-sentence paragraph with no link",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "reorder: problem → mechanism → gap → aim, one claim per paragraph"
+   },
+   {
+    "excerpt": "\"The prediction must therefore include the vibration of the panel.\"",
+    "problem": "conclusion doesn't follow from router speed",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "state and source why vibration matters"
+   },
+   {
+    "excerpt": "\"Perforated timber ceilings will become the standard finish in every new school building.\"",
+    "problem": "forecast with no source",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "narrow and cite, or cut"
+   },
+   {
+    "excerpt": "\"The slit index of a panel sets the frequency at which it absorbs most.\"",
+    "problem": "undefined term, no source, possible clash with glossary",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "define, cite, use the glossary term"
+   },
+   {
+    "excerpt": "\"A reverberation time above 0.8 s halves the speech intelligibility of a classroom.\"",
+    "problem": "numerical claim with no source",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cite the standard or study, or narrow"
+   },
+   {
+    "excerpt": "\"Halvorsen sets out to predict…\"",
+    "problem": "author in the third person",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "rewrite as \"This thesis sets out to…\""
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"how the absorption of the perforated panels was measured\"",
+    "problem": "summary names a topic, not a claim",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "restate the summary as a claim"
+   },
+   {
+    "excerpt": "\"The six positions are enough, in my view, to average out the room modes.\"",
+    "problem": "enough positions and repeats rests on opinion",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cite the procedure's requirement or show a convergence criterion"
+   },
+   {
+    "excerpt": "\"The cavity behind the panel is crucial — it sets the resonance —\"",
+    "problem": "unsourced fact, emphasis in place of reasoning, 50 mm not justified",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "cite the cavity–resonance relation and justify 50 mm"
+   },
+   {
+    "excerpt": "\"I measured the absorption of each panel\"",
+    "problem": "first person breaks impersonal voice",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "convert to impersonal voice"
+   },
+   {
+    "excerpt": "\"As already stated there, each panel rests on a timber frame\"",
+    "problem": "repeats Section 3.4",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "keep the pointer or the needed detail, not both"
+   },
+   {
+    "excerpt": "\"is crucial — it sets the resonance — and serves as the cornerstone\"",
+    "problem": "emphasis words and too many dashes",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "cut the emphasis words, replace dashes (rewrite with F3)"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"the decay was recorded twelve times at each combination\"",
+    "problem": "the quantity and how it is calculated from the decays are missing",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "add a step naming the quantity and its calculation, with a source"
+   },
+   {
+    "excerpt": "\"The six positions are enough, in my view, to average out the room modes.\"",
+    "problem": "sufficiency rests on opinion",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cite the procedure's minimum or state a criterion and show it is met"
+   },
+   {
+    "excerpt": "\"is crucial — it sets the resonance — and serves as the cornerstone of the whole test rig\"",
+    "problem": "importance claimed instead of stated; 50 mm not justified",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "keep the physical claim, drop \"crucial/cornerstone\", add the reason for 50 mm"
+   },
+   {
+    "excerpt": "\"is crucial — it sets the resonance —\"",
+    "problem": "inflated word; dashes used as connectors",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "rewrite as plain sentences (together with F3)"
+   },
+   {
+    "excerpt": "\"I measured…\"; \"in my view\"",
+    "problem": "first person breaks the impersonal voice",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "switch to the impersonal voice"
+   },
+   {
+    "excerpt": "\"As already stated there, each panel rests on a timber frame…\"",
+    "problem": "repeats Section 3.4",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "replace with one sentence pointing back to Section 3.4"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"how the absorption of the perforated panels was measured\"",
+    "problem": "the summary names a topic, not a claim",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "restate the summary as a claim"
+   },
+   {
+    "excerpt": "\"The six positions are enough, in my view, to average out the room modes.\"",
+    "problem": "sufficiency rests on opinion; whether the source covers it is unverified",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "base it on the procedure's minimum or a measured criterion"
+   },
+   {
+    "excerpt": "\"it sets the resonance\"",
+    "problem": "cavity credited alone; 50 mm not explained",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "name what the cavity controls and why 50 mm"
+   },
+   {
+    "excerpt": "\"the decay was recorded twelve times at each combination\"",
+    "problem": "no step from decay to absorption",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "add the calculation and averaging, or an explicit pointer"
+   },
+   {
+    "excerpt": "\"I measured the absorption\"; \"in my view\"",
+    "problem": "first person",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "rewrite impersonally"
+   },
+   {
+    "excerpt": "\"As already stated there, each panel rests on a timber frame…\"",
+    "problem": "repeats Section 3.4",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "merge into one cross-reference"
+   },
+   {
+    "excerpt": "\"crucial — it sets the resonance — and serves as the cornerstone\"",
+    "problem": "inflated wording, too many dashes",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "remove during the F3 rewrite"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"how closely the measured absorption peaks match the prediction\"",
+    "problem": "summary names a topic; L13 doesn't serve it",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "restate summary as the finding; move or widen for moisture"
+   },
+   {
+    "excerpt": "\"The model therefore predicts the peak of any perforated timber panel.\"",
+    "problem": "generalises from 8 birch panels at 50 mm to all timber panels",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "narrow to the tested conditions"
+   },
+   {
+    "excerpt": "\"so moisture broadens the absorption peak\"",
+    "problem": "cause claimed from an association; sheet is a confound",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "state as an association, give counts and size, name the confound"
+   },
+   {
+    "excerpt": "\"Perforation eliminates every reflection problem in a classroom.\"",
+    "problem": "absolute, no source, not measured",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cut, or move to discussion with a citation and qualification"
+   },
+   {
+    "excerpt": "\"within one third-octave band of the predicted peak\"",
+    "problem": "model and predicted value not given",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "give the predicted value and point to the model"
+   },
+   {
+    "excerpt": "\"Its measurement is reported separately in Appendix C.\"",
+    "problem": "unclear which panel; unclear whether replacement is in the eight",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "name the panel; say whether it's in the eight"
+   },
+   {
+    "excerpt": "\"The peaks were analyzed with a curve fit, … One panel cracked during mounting\"",
+    "problem": "two separate points in one paragraph",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "move curve fit before the result; move the incident to setup"
+   },
+   {
+    "excerpt": "\"analyzed\", \"center\"",
+    "problem": "American spelling",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "analysed, centre"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"how closely the measured absorption peaks match the prediction\"",
+    "problem": "summary is a topic, not a claim",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "rewrite summary as one finding"
+   },
+   {
+    "excerpt": "\"The model therefore predicts the peak of any perforated timber panel.\"",
+    "problem": "generalises from 8 birch panels, 50 mm cavity, to all timber panels",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "limit to tested species and cavity"
+   },
+   {
+    "excerpt": "\"within one third-octave band of the predicted peak\"",
+    "problem": "model and predicted value not given or sourced",
+    "severity": "error",
+    "layer": "editorial",
+    "operation": "state predicted frequency; cite or point to model"
+   },
+   {
+    "excerpt": "\"so moisture broadens the absorption peak\"",
+    "problem": "causation from correlation, confounded with sheet; no moisture values",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "report as association, give values, name confound"
+   },
+   {
+    "excerpt": "\"Perforation eliminates every reflection problem in a classroom.\"",
+    "problem": "unsourced absolute claim outside the data; second claim in paragraph",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cut, or narrow and move to discussion with source"
+   },
+   {
+    "excerpt": "\"The peaks were analyzed with a curve fit … One panel cracked during mounting\"",
+    "problem": "two subjects in one paragraph; fit unspecified",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "split; name fit or point to method"
+   },
+   {
+    "excerpt": "\"Its measurement is reported separately in Appendix C.\"",
+    "problem": "\"Its\" ambiguous",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "say which panel, and whether it is counted"
+   },
+   {
+    "excerpt": "\"analyzed\" · \"center\"",
+    "problem": "American spelling",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "→ \"analysed\", \"centre\""
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"how closely the measured absorption peaks match the prediction\"",
+    "problem": "summary names a topic, not a claim; the gap between prediction and measurement is never given",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "state the claim; report the gap per panel or as a range"
+   },
+   {
+    "excerpt": "\"The model therefore predicts the peak of any perforated timber panel.\"",
+    "problem": "generalises from 8 birch panels at 50 mm to all timber panels",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "limit it to the tested conditions"
+   },
+   {
+    "excerpt": "\"within one third-octave band of the predicted peak\"",
+    "problem": "the model is neither defined nor sourced",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "name the model at first mention, with a citation or section pointer"
+   },
+   {
+    "excerpt": "\"so moisture broadens the absorption peak\"",
+    "problem": "cause drawn from a co-occurrence; moisture and sheet vary together",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "report the association, or add evidence that separates the two"
+   },
+   {
+    "excerpt": "\"Perforation eliminates every reflection problem in a classroom.\"",
+    "problem": "no source or data; absolute; off-topic",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cut it, or move it to the discussion in a narrower form with a source"
+   },
+   {
+    "excerpt": "\"Its measurement is reported separately in Appendix C.\"",
+    "problem": "\"its\" is ambiguous; unclear whether the replacement is one of the eight",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "name the panel and say how it relates to the eight"
+   },
+   {
+    "excerpt": "\"analyzed … center\"",
+    "problem": "American spelling",
+    "severity": "warning",
+    "layer": "linguistic",
+    "operation": "analysed, centre"
+   },
+   {
+    "excerpt": "\"One panel cracked during mounting and was replaced by a panel from the same sheet.\"",
+    "problem": "the paragraph covers analysis and specimen handling",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "move the cracked-panel note to follow line 9"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"what modelling panel vibration changes for perforated timber ceilings\"",
+    "problem": "the summary is a topic, not a claim",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "rewrite the summary as a one-sentence claim"
+   },
+   {
+    "excerpt": "\"In the end, the perforation is what matters.\"",
+    "problem": "the section contradicts its heading and opening",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "pick one position or state the interaction"
+   },
+   {
+    "excerpt": "\"Including panel vibration moves the prediction from the drawing to the material.\"",
+    "problem": "general claim, one-case evidence",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "open with the bounded claim"
+   },
+   {
+    "excerpt": "\"moves the prediction from the drawing to the material\"",
+    "problem": "\"prediction\", \"drawing → material\" and \"this shift\" are undefined",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "name the quantity and the change"
+   },
+   {
+    "excerpt": "\"a quiet, warm and honest ceiling\"",
+    "problem": "unsupported and undefined qualities",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "source it, define it or cut it"
+   },
+   {
+    "excerpt": "\"Slotted panels are easier to machine [@zot:Y8KD4MR7].\"",
+    "problem": "sources listed, not synthesised; support not verified",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "rewrite as a grouped synthesis naming the gap"
+   },
+   {
+    "excerpt": "\"The point is not whether timber can absorb sound\"",
+    "problem": "rebuts a claim nobody made",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "keep only the positive half"
+   },
+   {
+    "excerpt": "\"In the end, the perforation is what matters.\"",
+    "problem": "closing line only restates",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "cut"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"Including panel vibration moves the prediction from the drawing to the material.\" / \"In the end, the perforation is what matters.\"",
+    "problem": "opening and closing claims contradict each other; summary is a topic, not a claim",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "choose one claim; state it in `summary:` and the first sentence; align the other paragraphs"
+   },
+   {
+    "excerpt": "\"moves the prediction from the drawing to the material\"",
+    "problem": "metaphor is undefined; no pointer to Chapter 6 evidence",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "state the shift in measurable terms; add a section/figure pointer"
+   },
+   {
+    "excerpt": "\"Geometry, cavity and material combine into a quiet, warm and honest ceiling.\"",
+    "problem": "aesthetic claims are unsourced; \"quiet\" goes beyond one species and one cavity; vague \"combine\"; contrast with an unattributed view",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cut or source \"warm and honest\"; narrow \"quiet\"; name the interaction; drop or cite the \"not … but\""
+   },
+   {
+    "excerpt": "\"Microperforated panels absorb over a wide band [@zot:F3NV6QH2]. Slotted panels…\"",
+    "problem": "sources listed one per sentence, not synthesised or linked to the claim",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "write a synthesis sentence leading to the gap; move or cut the machining source"
+   },
+   {
+    "excerpt": "\"In the end, the perforation is what matters.\"",
+    "problem": "one-line closer restating the section",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "cut"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"what modelling panel vibration changes for perforated timber ceilings\"",
+    "problem": "summary is a topic, not a claim",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "replace with a one-sentence claim"
+   },
+   {
+    "excerpt": "\"Including panel vibration moves the prediction from the drawing to the material.\"",
+    "problem": "general metaphorical claim; evidence covers one case",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "state the change technically, with scope in the same sentence"
+   },
+   {
+    "excerpt": "\"Slotted panels are easier to machine [@zot:Y8KD4MR7].\"",
+    "problem": "sources listed one per sentence, not linked to vibration",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "synthesise by what the sources establish; drop the off-topic one"
+   },
+   {
+    "excerpt": "\"In the end, the perforation is what matters.\"",
+    "problem": "conclusion contradicts heading and L9",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "keep one claim, or state and source the relation"
+   },
+   {
+    "excerpt": "\"a quiet, warm and honest ceiling\"",
+    "problem": "unsupported evaluative claims; mechanism unnamed",
+    "severity": "error",
+    "layer": "intellectual",
+    "operation": "cut or source; name the interaction"
+   },
+   {
+    "excerpt": "\"The point is not whether timber can absorb sound\"",
+    "problem": "rebuts a claim no one made",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "state the positive claim directly"
+   },
+   {
+    "excerpt": "\"In the end, the perforation is what matters.\"",
+    "problem": "one-line closer restating L11",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "cut"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"At this ratio, the analytical model in [@zot:QK4T7WZM, p. 44] places the absorption peak near 500 Hz for a cavity of 50 mm.\"",
+    "problem": "the peak is attributed to the ratio and cavity alone; a rough check gives ~340–400 Hz; support not verified",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "check p. 44 with thickness and hole diameter; name all inputs"
+   },
+   {
+    "excerpt": "\"which gives a perforation ratio of 5 %\"",
+    "problem": "no reason given for the 5 % / 500 Hz target",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "add one sentence of rationale, or state there was no target"
+   },
+   {
+    "excerpt": "\"on a square grid, which gives a perforation ratio of 5 %\"",
+    "problem": "grid spacing not stated",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "state the spacing (≈31.7 mm implied)"
+   },
+   {
+    "excerpt": "\"The number of panels was set by the two sheets available.\"",
+    "problem": "four points in one paragraph",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "split the paragraph after the model sentence"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"which perforated panels were tested and how they were prepared\"",
+    "problem": "summary names a topic, not a claim",
+    "severity": "advisory",
+    "layer": "intellectual",
+    "operation": "keep for now; revisit once the thesis claim is settled"
+   },
+   {
+    "excerpt": "\"which gives a perforation ratio of 5 %\"",
+    "problem": "grid spacing and hole count missing",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "give spacing and hole count; say nominal or measured"
+   },
+   {
+    "excerpt": "\"places the absorption peak near 500 Hz for a cavity of 50 mm\"",
+    "problem": "model inputs incomplete; support not verified; a rough estimate with end correction gives ≈ 400 Hz",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "check p. 44; name thickness and hole diameter as inputs"
+   },
+   {
+    "excerpt": "\"conditioned at 20 °C and 65 % relative humidity\"",
+    "problem": "no source given for the conditioning procedure",
+    "severity": "advisory",
+    "layer": "intellectual",
+    "operation": "cite the standard if one is followed"
+   },
+   {
+    "excerpt": "\"In this thesis, the perforation ratio of a panel is…\"",
+    "problem": "four points in one paragraph",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "split; move the \"Eight panels…\" sentence to open a second paragraph"
+   },
+   {
+    "excerpt": "\"the analytical model in [@zot:QK4T7WZM, p. 44]\"",
+    "problem": "bracketed citation used as a noun",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "use the narrative form `@zot:QK4T7WZM (p. 44)`"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"on a square grid, which gives a perforation ratio of 5 %\"",
+    "problem": "grid spacing (and edge border) not given",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "state the spacing and the border in the drilling sentence"
+   },
+   {
+    "excerpt": "\"The number of panels was set by the two sheets available.\"",
+    "problem": "sheet size not given",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "state the sheet size and panels per sheet"
+   },
+   {
+    "excerpt": "\"the analytical model in [@zot:QK4T7WZM, p. 44] places the absorption peak near 500 Hz\"",
+    "problem": "could not verify that p. 44 supports the prediction for these inputs; why 500 Hz is unstated",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "confirm the model inputs; state why 500 Hz, if it was the target"
+   },
+   {
+    "excerpt": "\"In this thesis, the perforation ratio of a panel is…\"",
+    "problem": "one paragraph holds four topics",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "split after \"for a cavity of 50 mm\""
+   }
+  ]
+ }
+]

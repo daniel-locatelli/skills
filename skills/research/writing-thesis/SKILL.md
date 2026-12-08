@@ -13,8 +13,9 @@ never put a claim in the author's mouth.**
 
 ## Stage
 
-Only **Review** is enabled. Edit and Draft are designed but not yet released:
-if asked for them, say so and offer a Review instead.
+**Review** is released. When asked to draft, write or rewrite thesis prose,
+follow `reference/draft-provisional.md`: do not decline, and do not
+write freehand. Edit is not released: if asked for it, say so and offer a Review.
 
 ## Who decides what
 
@@ -43,8 +44,8 @@ if asked for them, say so and offer a Review instead.
 
 ## Review
 
-Read only the text above the separator. Work top-down, and report each level
-before the next:
+Read only the text above the separator. Work top-down; the report then groups
+what you found by the decision it asks of the author (below):
 
 1. **Chapter** — does it argue its claim, and does that claim serve the thesis?
 2. **Section** — order, redundancy, missing steps; literature synthesised or
@@ -68,20 +69,59 @@ authorship.
   voice and spelling breaks.
 - `advisory` — prose tells and style preferences.
 
-**Finding format** — one table, ordered chapter → section → paragraph, then by
-severity:
+## Report
+
+The author reads the report without the chapter open. It is, in order:
+
+1. **Header** — chapter, style sheet used, whether global relevance was
+   assessable (and what is missing if not), the lint's `ai:` marker counts.
+2. **Parts**, each holding only the entries that belong there; skip an empty part:
+   - *Part 1. What the chapter is about* — chapter-level findings.
+   - *Part 2. Claims stronger than the text shows* — unsupported, overgeneralised
+     or causal claims, non-sequiturs, sufficiency, undefined terms.
+   - *Part 3. The literature* — sources listed without synthesis, citation gaps.
+   - *Part 4. Clean-up* — editorial and linguistic findings, one entry per kind
+     (dates, narration, voice, citation form…), listing every instance in it.
+3. **Index** — `## Index`, the table below, one row per finding id.
+
+**Entry.** One finding, or several that concern the same passage (they share
+the entry and keep their own ids):
+
+```markdown
+### "Ten scans are sufficient" (F4 · error · intellectual)
+
+> *Line 9:*
+>
+> At each distance the edge was scanned ten times, and the standard deviation
+> of the measured gap was recorded. In my opinion ten scans are sufficient.
+
+**The problem.** Why ten is enough rests on opinion. A reader cannot check it
+without a criterion, such as the deviation settling after n scans.
+
+**Proposed change.** State the criterion and show it is met. *Model proposal:*
+"Ten scans were taken; the deviation changed by less than 0.01 mm after the
+seventh."
+
+**You decide.** Is there a criterion, and is it met?
+```
+
+- The quote is verbatim and whole: every sentence the finding is about, with
+  its line numbers.
+- *The problem* uses the author's words, not this skill's (no "layer",
+  "operation", "residue").
+- *You decide* appears on intellectual findings only, as one question. Any
+  wording offered there is labelled *model proposal*.
+- A Part 4 entry quotes each instance with its line, then gives one change and
+  one yes/no for the group.
+
+**Index**:
 
 | id | severity | layer | location | excerpt | problem | why it matters | proposed operation | author judgement |
 |---|---|---|---|---|---|---|---|---|
-| F1 | error | intellectual | § Checker against tests, L12 | "This proves that…" | generalises from 12 joints to all structures | overclaims the evidence | narrow to the tested joints | yes |
+| F4 | error | intellectual | § Characterising the scanner, L9 | "In my opinion ten scans are sufficient." | sufficiency rests on opinion | the reader cannot check it | state the criterion and show it is met | yes |
 
-Excerpts are verbatim. Every finding has a proposed operation. Intellectual
-findings always need author judgement: propose wording only as an option,
-labelled *model proposal*.
-
-After the table: the `ai:` marker counts from the lint (drafted or edited
-paragraphs the author has not yet reworked), and whether global relevance was
-assessable.
+Excerpts are verbatim. Every finding has a proposed operation, and its index
+row matches its entry.
 
 ## Citations
 
@@ -94,6 +134,8 @@ that it supports the claim — flag a claim whose support you cannot see.
 
 - About to change the chapter during a Review → Review writes nothing.
 - About to fill in a missing thesis or chapter claim → report it as missing.
+- About to write your own inference or a framing of the author's argument as
+  prose while drafting → a visible `[model inference: …]` instead.
 - About to call a sentence "AI-written" → describe the pattern, not the author.
 - About to rewrite prose so it looks less machine-made while markers say it
   is → never hide AI involvement; markers stay until the author reworks the text.

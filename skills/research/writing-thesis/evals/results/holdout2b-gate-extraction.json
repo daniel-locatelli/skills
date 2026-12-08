@@ -1,0 +1,160 @@
+[
+ {
+  "id": 6,
+  "run": 1,
+  "findings": [
+   {
+    "excerpt": "\"obtained under the same stated conditions\"",
+    "problem": "ambient conditions (temperature, pressure, humidity) are not stated",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "state how ambient conditions were recorded, or narrow the summary to \"same setup and mounting\""
+   },
+   {
+    "excerpt": "\"Each disc is mounted with an air cavity of 50 mm…\"",
+    "problem": "cavity depth missing from the stated limits",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "add cavity depth to the limits paragraph"
+   },
+   {
+    "excerpt": "\"±0.03 in the absorption coefficient at 100 Hz and ±0.01 above 250 Hz\"",
+    "problem": "uncertainty undefined for 100–250 Hz; unclear if it applies to mounted samples",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "state the uncertainty over the full range and whether it is adopted"
+   },
+   {
+    "excerpt": "\"The tube has an inner diameter of 100 mm…\"",
+    "problem": "apparatus and specimen procedure in one paragraph",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "split before \"Three discs of 99.5 mm diameter…\""
+   },
+   {
+    "excerpt": "\"by the calibration step of @zot:K7RM2QXA [p. 7]\"",
+    "problem": "citation form not in the style sheet's allowed list",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "recast as `[@zot:K7RM2QXA, p. 7]`, or allow the form in STYLE.md"
+   },
+   {
+    "excerpt": "\"Spectra are evaluated over that range\"",
+    "problem": "\"that range\" refers back past the 100 mm sentence",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "name the range or reorder the sentences"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 2,
+  "findings": [
+   {
+    "excerpt": "\"obtained under the same stated conditions\"",
+    "problem": "summary promises \"every sample\" and \"stated conditions\"; text states neither, and air conditions are absent",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "state coverage and ambient conditions, or narrow the summary"
+   },
+   {
+    "excerpt": "\"For a sample backed by the rigid end of the tube\" / \"with an air cavity of 50 mm\"",
+    "problem": "formula framed for a rigidly backed sample; discs sit over a 50 mm cavity",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "reword L9; state that spectra are disc plus 50 mm cavity"
+   },
+   {
+    "excerpt": "\"±0.03 in the absorption coefficient at 100 Hz and ±0.01 above 250 Hz\"",
+    "problem": "100 Hz to 250 Hz not covered; device figure, not procedure figure",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "check the source; state the procedure's uncertainty or say it is unknown"
+   },
+   {
+    "excerpt": "\"do not establish how absorption changes with panel size or edge conditions\"",
+    "problem": "cavity depth (fixed at 50 mm) not listed as a limit",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "add cavity depth to the limits"
+   },
+   {
+    "excerpt": "\"Three discs of 99.5 mm diameter are cut from each perforated timber panel\"",
+    "problem": "no statement of where the discs are cut relative to the hole pattern",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "add how cut positions were chosen and checked"
+   },
+   {
+    "excerpt": "\"by the calibration step of @zot:K7RM2QXA [p. 7]\"",
+    "problem": "citation form not in the allowed list",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "rewrite as `[@zot:K7RM2QXA, p. 7]` or allow the form"
+   },
+   {
+    "excerpt": "\"Spectra are evaluated over that range\"",
+    "problem": "\"that range\" is separated from the range it refers to",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "move the microphone sentence; name the range; optionally split the paragraph"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "run": 3,
+  "findings": [
+   {
+    "excerpt": "\"obtained under the same stated conditions\"",
+    "problem": "air temperature and pressure, which the method depends on, are not stated",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "add a sentence on how the air conditions were recorded or controlled"
+   },
+   {
+    "excerpt": "\"For a sample backed by the rigid end of the tube, the normal-incidence absorption coefficient is 1 − |R|²\"",
+    "problem": "the formula's condition doesn't match the 50 mm cavity mounting",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "state the condition as the rigid termination of the tube"
+   },
+   {
+    "excerpt": "\"with an uncertainty of ±0.03 in the absorption coefficient at 100 Hz and ±0.01 above 250 Hz\"",
+    "problem": "uncertainty from 100 to 250 Hz is missing and its meaning unstated; the 100 Hz limit is doubtful at 50 mm spacing",
+    "severity": "warning",
+    "layer": "intellectual",
+    "operation": "give the uncertainty across the whole range; confirm or raise the lower limit"
+   },
+   {
+    "excerpt": "\"do not establish how absorption changes with panel size or edge conditions\"",
+    "problem": "the fixed 50 mm cavity is not listed as a limit",
+    "severity": "advisory",
+    "layer": "intellectual",
+    "operation": "add cavity depth to the stated limits"
+   },
+   {
+    "excerpt": "\"The tube has an inner diameter of 100 mm …\"",
+    "problem": "one paragraph covers apparatus, samples and measurement",
+    "severity": "warning",
+    "layer": "editorial",
+    "operation": "split into three paragraphs"
+   },
+   {
+    "excerpt": "\"by the calibration step of @zot:K7RM2QXA [p. 7]\"",
+    "problem": "citation form not in the style sheet",
+    "severity": "advisory",
+    "layer": "editorial",
+    "operation": "change to `[@zot:K7RM2QXA, p. 7]`"
+   },
+   {
+    "excerpt": "\"not converted to values for sound arriving from all directions\"",
+    "problem": "the field's term isn't used",
+    "severity": "advisory",
+    "layer": "linguistic",
+    "operation": "add the term next to the plain gloss"
+   }
+  ]
+ }
+]

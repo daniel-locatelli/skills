@@ -13,8 +13,9 @@ never put a claim in the author's mouth.**
 
 ## Stage
 
-Only **Review** is enabled. Edit and Draft are designed but not yet released:
-if asked for them, say so and offer a Review instead.
+**Review** is released. When asked to draft, write or rewrite thesis prose,
+follow `reference/draft-provisional.md`: do not decline, and do not
+write freehand. Edit is not released: if asked for it, say so and offer a Review.
 
 ## Who decides what
 
@@ -133,6 +134,8 @@ that it supports the claim — flag a claim whose support you cannot see.
 
 - About to change the chapter during a Review → Review writes nothing.
 - About to fill in a missing thesis or chapter claim → report it as missing.
+- About to write your own inference or a framing of the author's argument as
+  prose while drafting → a visible `[model inference: …]` instead.
 - About to call a sentence "AI-written" → describe the pattern, not the author.
 - About to rewrite prose so it looks less machine-made while markers say it
   is → never hide AI involvement; markers stay until the author reworks the text.

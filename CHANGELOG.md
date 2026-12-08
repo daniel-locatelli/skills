@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.0 — 2026-12-08
+
+`writing-thesis`: Review reports are readable without the chapter open. Each finding quotes its passage whole with line numbers, states the problem in the author's terms, proposes a change and, when the decision is the author's, ends with one question; findings are grouped by the decision they ask for (what the chapter is about, claims, literature, clean-up), and the nine-column table follows as the index. Drafting is no longer declined: until the Draft stage passes its eval, `reference/draft-provisional.md` drafts only from the chapter's notes, writes model inferences and unstated details as visible `[model inference: …]` placeholders, marks each paragraph `ai:draft` and ends with a claims table. Evals: a second holdout set (recall 0.91, labels 0.93; its clean control failed for both the old and the new format, see `results/2026-12-07-holdout2-gate.md`), a Codex-reviewed second clean control, and a drafting smoke test.
+
 ## 1.15.0 — 2026-12-07
 
 New `writing-thesis` in `skills/research/`, stage 1: Review mode. It reads the prose above a chapter's separator heading (default `## Infrastructure`) and reports findings top-down — chapter claim, sections, paragraphs, notebook residue, AI-prose tells — each with a severity, a layer (intellectual, editorial, linguistic) and a proposed operation; intellectual findings are always left to the author, and Review writes nothing. `scripts/lint.py` (stdlib) checks citation form (`[@zot:KEY]`), dates and process narration, third-person self-reference, voice and British spelling against a style sheet's flow-style YAML frontmatter, and counts `ai:` provenance markers without treating them as findings. The AI-tells reference adapts blader/humanizer (MIT, `a32f244`) for academic text. Evals: six synthetic chapters with 25 planted defects and an already-clean control, run with `claude -p` against a no-skill baseline. Edit and Draft follow in later releases.
